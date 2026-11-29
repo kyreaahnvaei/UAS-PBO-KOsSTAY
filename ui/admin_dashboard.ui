@@ -168,7 +168,7 @@ QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }
          <string/>
         </property>
         <property name="pixmap">
-         <pixmap>../../../../../Downloads/WhatsApp Image 2026-11-26 at 15.35.21.jpeg</pixmap>
+         <pixmap>../images/logo.png</pixmap>
         </property>
         <property name="scaledContents">
          <bool>true</bool>
@@ -416,7 +416,7 @@ QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }
      <string/>
     </property>
     <property name="pixmap">
-     <pixmap>images/mascot_5.png</pixmap>
+     <pixmap>../images/mascot_5.png</pixmap>
     </property>
     <property name="scaledContents">
      <bool>true</bool>
