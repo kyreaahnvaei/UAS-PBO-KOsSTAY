@@ -237,8 +237,8 @@ QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }
        <widget class="QLabel" name="label11">
         <property name="geometry">
          <rect>
-          <x>10</x>
-          <y>560</y>
+          <x>20</x>
+          <y>550</y>
           <width>191</width>
           <height>35</height>
          </rect>
@@ -264,6 +264,9 @@ QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }
         </property>
         <property name="pixmap">
          <pixmap>../icon/mascot_6.png</pixmap>
+        </property>
+        <property name="mascot_6.png" stdset="0">
+         <pixmap/>
         </property>
        </widget>
       </widget>
@@ -302,22 +305,6 @@ QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }
          <string>subtitle</string>
         </property>
        </widget>
-       <widget class="QLabel" name="lblRoleHint">
-        <property name="geometry">
-         <rect>
-          <x>50</x>
-          <y>450</y>
-          <width>471</width>
-          <height>70</height>
-         </rect>
-        </property>
-        <property name="text">
-         <string>🔐  Role (User / Admin) terdeteksi otomatis dari akun kamu.</string>
-        </property>
-        <property name="role" stdset="0">
-         <string>muted</string>
-        </property>
-       </widget>
        <widget class="QLabel" name="lblError">
         <property name="geometry">
          <rect>
@@ -331,7 +318,7 @@ QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }
          <bool>true</bool>
         </property>
         <property name="text">
-         <string>⚠️  Username atau password salah.</string>
+         <string/>
         </property>
         <property name="role" stdset="0">
          <string>error</string>
@@ -341,7 +328,7 @@ QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }
         <property name="geometry">
          <rect>
           <x>52</x>
-          <y>531</y>
+          <y>450</y>
           <width>108</width>
           <height>23</height>
          </rect>
@@ -354,7 +341,7 @@ QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }
         <property name="geometry">
          <rect>
           <x>52</x>
-          <y>564</y>
+          <y>510</y>
           <width>391</width>
           <height>46</height>
          </rect>
