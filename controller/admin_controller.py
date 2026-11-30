@@ -19,18 +19,88 @@ class AdminController:
         ui.btnAdminLogout.clicked.connect(self.router.logout)
         return w,ui
     def dashboard(self):
-        w,u=self.page('admin_dashboard',Ui_Win_admin_dashboard)
+        w, u = self.page(
+            'admin_dashboard',
+            Ui_Win_admin_dashboard
+        )
+
         try:
-            s=self.model.dashboard_stats(); u.label330.setText(str(s['total_kamar'])); u.label340.setText(str(s['pending'])); u.label335.setText(str(s['terisi'])); u.label345.setText('Rp {:,.0f}'.format(s['pemasukan']).replace(',','.'))
-            rows=self.model.list_pending_payments()[:5]
+            s = self.model.dashboard_stats()
+
+            # Statistik kamar
+            u.label330.setText(str(s['total_kamar']))
+            u.label335.setText(str(s['terisi']))
+            u.label331.setText(
+                f"{s['tersedia']} kamar tersedia"
+            )
+
+            # Statistik pembayaran
+            u.label340.setText(str(s['pending']))
+            u.label341.setText(
+                f"Lunas: {s['lunas']} | Ditolak: {s['ditolak']}"
+            )
+
+            # Statistik pemasukan
+            u.label345.setText(
+                'Rp {:,.0f}'.format(
+                    s['pemasukan']
+                ).replace(',', '.')
+            )
+            u.label346.setText(
+                "Berdasarkan pembayaran lunas bulan ini"
+            )
+
+            # Aktivitas pembayaran terbaru
+            rows = self.model.list_pending_payments()[:5]
+
             u.listAdminRecent.clear()
-            for r in rows: u.listAdminRecent.addItem(f"{r['nama']} - {r['nama_kamar']} - Rp {r['jumlah']:,.0f}")
+
+            if rows:
+                for r in rows:
+                    u.listAdminRecent.addItem(
+                        f"{r['nama']} - {r['nama_kamar']} "
+                        f"- Rp {r['jumlah']:,.0f}"
+                    )
+            else:
+                u.listAdminRecent.addItem(
+                    "Belum ada pembayaran menunggu validasi"
+                )
+
+            # Tabel pembayaran pending
+            u.tblPending.clearContents()
             u.tblPending.setRowCount(0)
+            u.tblPending.setColumnCount(3)
+            u.tblPending.setHorizontalHeaderLabels(
+                ['ID Pembayaran', 'Penyewa', 'Jumlah']
+            )
+
+            from PyQt5.QtWidgets import QTableWidgetItem
+
             for r in rows:
-                n=u.tblPending.rowCount(); u.tblPending.insertRow(n)
-                for c,v in enumerate([r['nama'],r['nama_kamar'],r['jumlah'],r['status']]): u.tblPending.setItem(n,c,__import__('PyQt5.QtWidgets',fromlist=['QTableWidgetItem']).QTableWidgetItem(str(v)))
-            u.btnBukaValidasi.clicked.connect(lambda:self.router.open_page('admin_validasi'))
-        except Exception as e: error(w,e)
+                n = u.tblPending.rowCount()
+                u.tblPending.insertRow(n)
+
+                values = [
+                    r['id_pembayaran'],
+                    r['nama'],
+                    'Rp {:,.0f}'.format(
+                        r['jumlah']
+                    ).replace(',', '.')
+                ]
+
+                for c, value in enumerate(values):
+                    u.tblPending.setItem(
+                        n, c,
+                        QTableWidgetItem(str(value))
+                    )
+
+            u.btnBukaValidasi.clicked.connect(
+                lambda: self.router.open_page('admin_validasi')
+            )
+
+        except Exception as e:
+            error(w, e)
+
         return w
     def kamar(self):
         w,u=self.page('admin_kamar',Ui_Win_admin_kamar)
@@ -82,16 +152,88 @@ class AdminController:
             rid=selected_id(u.tblUser)
             if rid and confirm(w,'Nonaktifkan user yang dipilih?'): self.model.delete_user(rid); load()
         u.txtCariUser.textChanged.connect(lambda _:load()); u.btnTambahUser.clicked.connect(lambda:form()); u.btnEditUser.clicked.connect(edit); u.btnLihatUser.clicked.connect(edit); u.btnHapusUser.clicked.connect(delete); load(); return w
+
     def validasi(self):
-        w,u=self.page('admin_validasi',Ui_Win_admin_validasi)
-        def load(): fill_table(u.tblValidasi,self.model.list_pending_payments(),[('id_pembayaran','ID Bayar'),('nama','Penyewa'),('nama_kamar','Kamar'),('tanggal_bayar','Tanggal'),('periode_bulan','Periode'),('jumlah','Jumlah'),('metode','Metode'),('status','Status')])
-        def decide(ok):
-            pid=selected_id(u.tblValidasi)
-            if not pid: info(w,'Pilih pembayaran terlebih dahulu.'); return
-            if confirm(w,'Yakin '+('menerima' if ok else 'menolak')+' pembayaran ini?'):
-                try: self.model.validate_payment(pid,ok); load(); info(w,'Pembayaran berhasil diperbarui.')
-                except Exception as e: error(w,e)
-        u.btnTerimaBayar.clicked.connect(lambda:decide(True)); u.btnTolakBayar.clicked.connect(lambda:decide(False)); load(); return w
+        w, u = self.page(
+            'admin_validasi',
+            Ui_Win_admin_validasi
+        )
+
+        def load():
+            # Ambil statistik pembayaran dari database
+            stats = self.model.get_payment_stats()
+
+            u.label475.setText(str(stats['pending'] or 0))
+            u.label479.setText(str(stats['diterima'] or 0))
+            u.label483.setText(str(stats['ditolak'] or 0))
+
+            # Ambil pembayaran yang menunggu validasi
+            rows = self.model.list_pending_payments()
+
+            # Kosongkan tabel contoh dari Qt Designer
+            u.tblValidasi.setRowCount(0)
+
+            for data in rows:
+                r = u.tblValidasi.rowCount()
+                u.tblValidasi.insertRow(r)
+
+                values = [
+                    data.get('id_pembayaran', ''),
+                    data.get('nama', ''),
+                    data.get('nama_kamar', ''),
+                    data.get('jumlah', ''),
+                    data.get('tanggal_bayar', ''),
+                    data.get('status', '')
+                ]
+
+                for col, value in enumerate(values):
+                    from PyQt5.QtWidgets import QTableWidgetItem
+                    item = QTableWidgetItem(str(value or ''))
+                    u.tblValidasi.setItem(r, col, item)
+
+        load()
+
+        # Hubungkan tombol validasi
+        u.btnTerimaBayar.clicked.connect(
+            lambda: self.terima_pembayaran(u, load)
+        )
+
+        u.btnTolakBayar.clicked.connect(
+            lambda: self.tolak_pembayaran(u, load)
+        )
+
+        return w
+
+    def terima_pembayaran(self, u, load):
+        payment_id = selected_id(u.tblValidasi)
+
+        if not payment_id:
+            info(u.tblValidasi, 'Pilih pembayaran terlebih dahulu.')
+            return
+
+        if confirm(u.tblValidasi, 'Apakah kamu yakin ingin menerima pembayaran ini?'):
+            try:
+                self.model.validate_payment(payment_id, True)
+                info(u.tblValidasi, 'Pembayaran berhasil diterima dan divalidasi.')
+                load()
+            except Exception as e:
+                error(u.tblValidasi, e)
+
+        def tolak_pembayaran(self, u, load):
+            payment_id = selected_id(u.tblValidasi)
+
+            if not payment_id:
+                info(u.tblValidasi, 'Pilih pembayaran terlebih dahulu.')
+                return
+
+            if confirm(u.tblValidasi, 'Apakah kamu yakin ingin menolak pembayaran ini?'):
+                try:
+                    self.model.validate_payment(payment_id, False)
+                    info(u.tblValidasi, 'Pembayaran berhasil ditolak.')
+                    load()
+                except Exception as e:
+                    error(u.tblValidasi, e)
+
     def laporan(self):
         w,u=self.page('admin_laporan',Ui_Win_admin_laporan)
         def load():

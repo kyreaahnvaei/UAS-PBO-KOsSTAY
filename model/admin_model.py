@@ -8,12 +8,54 @@ class AdminModel(BaseModel):
             return row
         return None
 
+    
+    def get_payment_stats(self):
+        return self.fetch_one("""
+            SELECT
+                COUNT(*) AS total,
+                COALESCE(SUM(status = 'Menunggu Validasi'), 0) AS pending,
+                COALESCE(SUM(status = 'Lunas'), 0) AS diterima,
+                COALESCE(SUM(status = 'Ditolak'), 0) AS ditolak
+            FROM pembayaran
+        """)
+
+
     def dashboard_stats(self):
+        kamar = self.fetch_one("""
+            SELECT
+                COUNT(*) AS total_kamar,
+                COALESCE(SUM(status = 'Terisi'), 0) AS terisi,
+                COALESCE(SUM(status = 'Tersedia'), 0) AS tersedia
+            FROM kamar
+        """)
+
+        pembayaran = self.fetch_one("""
+            SELECT
+                COUNT(*) AS total_pembayaran,
+                COALESCE(SUM(status = 'Menunggu Validasi'), 0) AS pending,
+                COALESCE(SUM(status = 'Lunas'), 0) AS lunas,
+                COALESCE(SUM(status = 'Ditolak'), 0) AS ditolak,
+                COALESCE(SUM(
+                    CASE
+                        WHEN status = 'Lunas'
+                        AND MONTH(tanggal_bayar) = MONTH(CURDATE())
+                        AND YEAR(tanggal_bayar) = YEAR(CURDATE())
+                        THEN jumlah
+                        ELSE 0
+                    END
+                ), 0) AS pemasukan
+            FROM pembayaran
+        """)
+
         return {
-            'total_kamar': self.fetch_one("SELECT COUNT(*) n FROM kamar")['n'],
-            'pending': self.fetch_one("SELECT COUNT(*) n FROM pembayaran WHERE status='Menunggu Validasi'")['n'],
-            'terisi': self.fetch_one("SELECT COUNT(*) n FROM kamar WHERE status='Terisi'")['n'],
-            'pemasukan': self.fetch_one("SELECT COALESCE(SUM(jumlah),0) n FROM pembayaran WHERE status='Lunas' AND MONTH(tanggal_bayar)=MONTH(CURDATE()) AND YEAR(tanggal_bayar)=YEAR(CURDATE())")['n'],
+            'total_kamar': kamar['total_kamar'],
+            'terisi': kamar['terisi'],
+            'tersedia': kamar['tersedia'],
+            'total_pembayaran': pembayaran['total_pembayaran'],
+            'pending': pembayaran['pending'],
+            'lunas': pembayaran['lunas'],
+            'ditolak': pembayaran['ditolak'],
+            'pemasukan': pembayaran['pemasukan']
         }
 
     def list_users(self, keyword=''):
