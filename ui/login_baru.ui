@@ -165,37 +165,6 @@ QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }
          <string>section</string>
         </property>
        </widget>
-       <widget class="QLabel" name="label3">
-        <property name="geometry">
-         <rect>
-          <x>130</x>
-          <y>30</y>
-          <width>300</width>
-          <height>209</height>
-         </rect>
-        </property>
-        <property name="minimumSize">
-         <size>
-          <width>300</width>
-          <height>209</height>
-         </size>
-        </property>
-        <property name="maximumSize">
-         <size>
-          <width>300</width>
-          <height>209</height>
-         </size>
-        </property>
-        <property name="text">
-         <string/>
-        </property>
-        <property name="pixmap">
-         <pixmap>C:/Users/REDMI/Downloads/kostay ui terbaru/images/logo.png</pixmap>
-        </property>
-        <property name="scaledContents">
-         <bool>true</bool>
-        </property>
-       </widget>
        <widget class="QLabel" name="label7">
         <property name="geometry">
          <rect>
@@ -221,7 +190,7 @@ QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }
          <string/>
         </property>
         <property name="pixmap">
-         <pixmap>C:/Users/REDMI/Downloads/kostay ui terbaru/images/mascot_2.png</pixmap>
+         <pixmap>../../../../../REDMI/Downloads/kostay ui terbaru/images/mascot_2.png</pixmap>
         </property>
         <property name="scaledContents">
          <bool>true</bool>
@@ -268,8 +237,8 @@ QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }
        <widget class="QLabel" name="label11">
         <property name="geometry">
          <rect>
-          <x>20</x>
-          <y>562</y>
+          <x>10</x>
+          <y>560</y>
           <width>191</width>
           <height>35</height>
          </rect>
@@ -282,6 +251,19 @@ QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }
         </property>
         <property name="role" stdset="0">
          <string>chip_mint</string>
+        </property>
+       </widget>
+       <widget class="QLabel" name="label">
+        <property name="geometry">
+         <rect>
+          <x>100</x>
+          <y>30</y>
+          <width>321</width>
+          <height>441</height>
+         </rect>
+        </property>
+        <property name="pixmap">
+         <pixmap>../icon/mascot_6.png</pixmap>
         </property>
        </widget>
       </widget>
@@ -298,7 +280,7 @@ QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }
          </rect>
         </property>
         <property name="text">
-         <string>Selamat Datang 👋</string>
+         <string>Selamat Datang !!</string>
         </property>
         <property name="role" stdset="0">
          <string>title</string>
@@ -323,7 +305,7 @@ QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }
        <widget class="QLabel" name="lblRoleHint">
         <property name="geometry">
          <rect>
-          <x>10</x>
+          <x>50</x>
           <y>450</y>
           <width>471</width>
           <height>70</height>
