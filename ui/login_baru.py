@@ -133,7 +133,7 @@ class Ui_Win_login(object):
         self.label13.setAlignment(QtCore.Qt.AlignCenter)
         self.label13.setObjectName("label13")
         self.label11 = QtWidgets.QLabel(self.brandPanel)
-        self.label11.setGeometry(QtCore.QRect(20, 550, 191, 35))
+        self.label11.setGeometry(QtCore.QRect(20, 560, 191, 35))
         self.label11.setAlignment(QtCore.Qt.AlignCenter)
         self.label11.setObjectName("label11")
         self.label = QtWidgets.QLabel(self.brandPanel)
