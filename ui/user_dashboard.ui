@@ -904,7 +904,7 @@ QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }
      </rect>
     </property>
     <property name="text">
-     <string>Halo, Penghuni KOSTAY! 👋</string>
+     <string>Halo, Penghuni KOSTAY! </string>
     </property>
     <property name="role" stdset="0">
      <string>title</string>
