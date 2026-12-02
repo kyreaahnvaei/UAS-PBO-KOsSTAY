@@ -992,7 +992,7 @@ QScrollArea#scrollMain QScrollBar::add-line, QScrollArea#scrollMain QScrollBar::
             <widget class="QLineEdit" name="txtNamaKamar">
              <property name="minimumSize">
               <size>
-               <width>90</width>
+               <width>768</width>
                <height>49</height>
               </size>
              </property>
@@ -1077,7 +1077,7 @@ QScrollArea#scrollMain QScrollBar::add-line, QScrollArea#scrollMain QScrollBar::
             <widget class="QComboBox" name="cmbTipeKamar">
              <property name="minimumSize">
               <size>
-               <width>90</width>
+               <width>768</width>
                <height>49</height>
               </size>
              </property>
@@ -1168,7 +1168,7 @@ QScrollArea#scrollMain QScrollBar::add-line, QScrollArea#scrollMain QScrollBar::
             <widget class="QLineEdit" name="txtFasilitas">
              <property name="minimumSize">
               <size>
-               <width>90</width>
+               <width>768</width>
                <height>49</height>
               </size>
              </property>
@@ -1247,7 +1247,7 @@ QScrollArea#scrollMain QScrollBar::add-line, QScrollArea#scrollMain QScrollBar::
             <widget class="QSpinBox" name="spinHarga">
              <property name="minimumSize">
               <size>
-               <width>90</width>
+               <width>768</width>
                <height>49</height>
               </size>
              </property>
@@ -1344,7 +1344,7 @@ QScrollArea#scrollMain QScrollBar::add-line, QScrollArea#scrollMain QScrollBar::
             <widget class="QComboBox" name="cmbStatusKamar">
              <property name="minimumSize">
               <size>
-               <width>90</width>
+               <width>760</width>
                <height>49</height>
               </size>
              </property>

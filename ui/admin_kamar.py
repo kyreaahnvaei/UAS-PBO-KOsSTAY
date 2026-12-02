@@ -356,7 +356,7 @@ class Ui_Win_admin_kamar(object):
         self.ly16.setSpacing(0)
         self.ly16.setObjectName("ly16")
         self.txtCariKamar = QtWidgets.QLineEdit(self.contentMain)
-        self.txtCariKamar.setMinimumSize(QtCore.QSize(90, 43))
+        self.txtCariKamar.setMinimumSize(QtCore.QSize(144, 43))
         self.txtCariKamar.setMaximumSize(QtCore.QSize(16777215, 43))
         sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Fixed)
         sizePolicy.setHorizontalStretch(0)

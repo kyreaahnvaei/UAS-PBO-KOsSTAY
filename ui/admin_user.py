@@ -340,7 +340,7 @@ class Ui_Win_admin_user(object):
         self.ly15.setSpacing(0)
         self.ly15.setObjectName("ly15")
         self.txtCariUser = QtWidgets.QLineEdit(self.contentMain)
-        self.txtCariUser.setMinimumSize(QtCore.QSize(90, 43))
+        self.txtCariUser.setMinimumSize(QtCore.QSize(110, 43))
         self.txtCariUser.setMaximumSize(QtCore.QSize(16777215, 43))
         sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Fixed)
         sizePolicy.setHorizontalStretch(0)

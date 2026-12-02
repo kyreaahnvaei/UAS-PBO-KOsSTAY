@@ -1665,7 +1665,7 @@ QScrollArea#scrollMain QScrollBar::add-line, QScrollArea#scrollMain QScrollBar::
                 <widget class="QDateEdit" name="dateMulai">
                  <property name="minimumSize">
                   <size>
-                   <width>90</width>
+                   <width>136</width>
                    <height>43</height>
                   </size>
                  </property>
@@ -1716,7 +1716,7 @@ QScrollArea#scrollMain QScrollBar::add-line, QScrollArea#scrollMain QScrollBar::
                 <widget class="QSpinBox" name="spinDurasi">
                  <property name="minimumSize">
                   <size>
-                   <width>90</width>
+                   <width>144</width>
                    <height>43</height>
                   </size>
                  </property>
