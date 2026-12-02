@@ -1,20 +1,20 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <ui version="4.0">
  <class>Win_user_katalog</class>
  <widget class="QMainWindow" name="Win_user_katalog">
+  <property name="minimumSize">
+   <size>
+    <width>900</width>
+    <height>560</height>
+   </size>
+  </property>
   <property name="geometry">
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>1262</width>
-    <height>874</height>
-   </rect>
-  </property>
-  <property name="minimumSize">
-   <size>
     <width>1180</width>
-    <height>700</height>
-   </size>
+    <height>720</height>
+   </rect>
   </property>
   <property name="windowTitle">
    <string>KOSTAY - Katalog Kamar</string>
@@ -34,53 +34,53 @@ QWidget#centralwidgetLogin { background: qlineargradient(x1:0,y1:0,x2:1,y2:1, st
 QFrame#sidebarUser, QFrame#sidebarAdmin { background: qlineargradient(x1:0,y1:0,x2:0,y2:1, stop:0 #1B2735, stop:1 #0B5D73); }
 QFrame#sidebarUser QLabel, QFrame#sidebarAdmin QLabel { color: #FFFFFF; }
 QFrame#logoCard { background: #FFFFFF; border-radius: 18px; }
-QLabel[role=&quot;roleBadge&quot;] { background: #F7A823; color: #1B2735; border-radius: 10px; padding: 4px 12px; font-weight: 800; letter-spacing: 2px; }
-QFrame#sidebarUser QLabel[role=&quot;roleBadge&quot;], QFrame#sidebarAdmin QLabel[role=&quot;roleBadge&quot;] { color: #1B2735; }
-QLabel[role=&quot;menuHint&quot;] { color: #9FC3CB; font-size: 9pt; }
-QPushButton[nav=&quot;true&quot;] { color: #CFE3E6; text-align: left; padding: 13px 18px; border: none; border-radius: 12px; font-weight: 600; background: transparent; }
-QPushButton[nav=&quot;true&quot;]:hover { background: rgba(255,255,255,0.10); color: #FFFFFF; }
-QPushButton[nav=&quot;true&quot;]:checked { background: qlineargradient(x1:0,y1:0,x2:1,y2:0, stop:0 #12A87B, stop:1 #2DBE7E); color: #FFFFFF; }
-QPushButton[nav=&quot;logout&quot;] { color: #FFD9A0; text-align: left; padding: 12px 18px; border: 1px solid rgba(247,168,35,0.7); border-radius: 12px; font-weight: 700; background: transparent; }
-QPushButton[nav=&quot;logout&quot;]:hover { background: #F7A823; color: #1B2735; }
+QLabel[role="roleBadge"] { background: #F7A823; color: #1B2735; border-radius: 10px; padding: 4px 12px; font-weight: 800; letter-spacing: 2px; }
+QFrame#sidebarUser QLabel[role="roleBadge"], QFrame#sidebarAdmin QLabel[role="roleBadge"] { color: #1B2735; }
+QLabel[role="menuHint"] { color: #9FC3CB; font-size: 9pt; }
+QPushButton[nav="true"] { color: #CFE3E6; text-align: left; padding: 13px 18px; border: none; border-radius: 12px; font-weight: 600; background: transparent; }
+QPushButton[nav="true"]:hover { background: rgba(255,255,255,0.10); color: #FFFFFF; }
+QPushButton[nav="true"]:checked { background: qlineargradient(x1:0,y1:0,x2:1,y2:0, stop:0 #12A87B, stop:1 #2DBE7E); color: #FFFFFF; }
+QPushButton[nav="logout"] { color: #FFD9A0; text-align: left; padding: 12px 18px; border: 1px solid rgba(247,168,35,0.7); border-radius: 12px; font-weight: 700; background: transparent; }
+QPushButton[nav="logout"]:hover { background: #F7A823; color: #1B2735; }
 
-QFrame[card=&quot;white&quot;] { background: #FFFFFF; border: 1px solid #E1ECE9; border-radius: 18px; }
-QFrame[card=&quot;mint&quot;] { background: qlineargradient(x1:0,y1:0,x2:1,y2:1, stop:0 #E3F7EF, stop:1 #D2EEF3); border: none; border-radius: 18px; }
-QFrame[card=&quot;green&quot;] { background: qlineargradient(x1:0,y1:0,x2:1,y2:1, stop:0 #12A87B, stop:1 #2DBE7E); border-radius: 18px; }
-QFrame[card=&quot;navy&quot;] { background: qlineargradient(x1:0,y1:0,x2:1,y2:1, stop:0 #1B2735, stop:1 #0B5D73); border-radius: 18px; }
-QFrame[card=&quot;orange&quot;] { background: qlineargradient(x1:0,y1:0,x2:1,y2:1, stop:0 #F7A823, stop:1 #FFC857); border-radius: 18px; }
-QFrame[card=&quot;teal&quot;] { background: qlineargradient(x1:0,y1:0,x2:1,y2:1, stop:0 #0B5D73, stop:1 #12A87B); border-radius: 18px; }
-QFrame[card=&quot;green&quot;] QLabel, QFrame[card=&quot;navy&quot;] QLabel, QFrame[card=&quot;teal&quot;] QLabel { color: #FFFFFF; }
-QFrame[card=&quot;orange&quot;] QLabel { color: #1B2735; }
+QFrame[card="white"] { background: #FFFFFF; border: 1px solid #E1ECE9; border-radius: 18px; }
+QFrame[card="mint"] { background: qlineargradient(x1:0,y1:0,x2:1,y2:1, stop:0 #E3F7EF, stop:1 #D2EEF3); border: none; border-radius: 18px; }
+QFrame[card="green"] { background: qlineargradient(x1:0,y1:0,x2:1,y2:1, stop:0 #12A87B, stop:1 #2DBE7E); border-radius: 18px; }
+QFrame[card="navy"] { background: qlineargradient(x1:0,y1:0,x2:1,y2:1, stop:0 #1B2735, stop:1 #0B5D73); border-radius: 18px; }
+QFrame[card="orange"] { background: qlineargradient(x1:0,y1:0,x2:1,y2:1, stop:0 #F7A823, stop:1 #FFC857); border-radius: 18px; }
+QFrame[card="teal"] { background: qlineargradient(x1:0,y1:0,x2:1,y2:1, stop:0 #0B5D73, stop:1 #12A87B); border-radius: 18px; }
+QFrame[card="green"] QLabel, QFrame[card="navy"] QLabel, QFrame[card="teal"] QLabel { color: #FFFFFF; }
+QFrame[card="orange"] QLabel { color: #1B2735; }
 
-QLabel[role=&quot;title&quot;] { font-size: 22pt; font-weight: 800; color: #1B2735; }
-QLabel[role=&quot;subtitle&quot;] { font-size: 10.5pt; color: #6B7B8C; }
-QLabel[role=&quot;section&quot;] { font-size: 13pt; font-weight: 700; color: #1B2735; }
-QLabel[role=&quot;statlabel&quot;] { font-size: 10pt; font-weight: 600; }
-QLabel[role=&quot;statvalue&quot;] { font-size: 22pt; font-weight: 800; }
-QLabel[role=&quot;statsub&quot;] { font-size: 9pt; }
-QLabel[role=&quot;price&quot;] { font-size: 14pt; font-weight: 800; color: #12A87B; }
-QLabel[role=&quot;roomname&quot;] { font-size: 12pt; font-weight: 700; color: #1B2735; }
-QLabel[role=&quot;muted&quot;] { color: #6B7B8C; }
-QLabel[role=&quot;error&quot;] { background: #FDECEC; color: #D64545; border-radius: 10px; padding: 8px 12px; font-weight: 600; }
-QLabel[role=&quot;fieldlabel&quot;] { font-weight: 600; color: #1B2735; }
-QLabel[role=&quot;emoji&quot;] { font-size: 40pt; }
-QLabel[role=&quot;chip_mint&quot;] { background: #DFF5EC; color: #0B6B55; border-radius: 12px; padding: 6px 12px; font-weight: 600; }
-QLabel[role=&quot;chip_green&quot;] { background: #12A87B; color: #FFFFFF; border-radius: 12px; padding: 5px 12px; font-weight: 700; }
-QLabel[role=&quot;chip_orange&quot;] { background: #FFF0D2; color: #A8680A; border-radius: 12px; padding: 5px 12px; font-weight: 700; }
-QLabel[role=&quot;chip_navy&quot;] { background: #E4EAF0; color: #1B2735; border-radius: 12px; padding: 5px 12px; font-weight: 700; }
-QFrame[card=&quot;roomimg&quot;] { background: qlineargradient(x1:0,y1:0,x2:1,y2:1, stop:0 #D9F3EA, stop:1 #BFE6EE); border-radius: 14px; border: none; }
-QFrame[card=&quot;roomimg&quot;] QLabel { color: #0B5D73; }
+QLabel[role="title"] { font-size: 22pt; font-weight: 800; color: #1B2735; }
+QLabel[role="subtitle"] { font-size: 10.5pt; color: #6B7B8C; }
+QLabel[role="section"] { font-size: 13pt; font-weight: 700; color: #1B2735; }
+QLabel[role="statlabel"] { font-size: 10pt; font-weight: 600; }
+QLabel[role="statvalue"] { font-size: 22pt; font-weight: 800; }
+QLabel[role="statsub"] { font-size: 9pt; }
+QLabel[role="price"] { font-size: 14pt; font-weight: 800; color: #12A87B; }
+QLabel[role="roomname"] { font-size: 12pt; font-weight: 700; color: #1B2735; }
+QLabel[role="muted"] { color: #6B7B8C; }
+QLabel[role="error"] { background: #FDECEC; color: #D64545; border-radius: 10px; padding: 8px 12px; font-weight: 600; }
+QLabel[role="fieldlabel"] { font-weight: 600; color: #1B2735; }
+QLabel[role="emoji"] { font-size: 40pt; }
+QLabel[role="chip_mint"] { background: #DFF5EC; color: #0B6B55; border-radius: 12px; padding: 6px 12px; font-weight: 600; }
+QLabel[role="chip_green"] { background: #12A87B; color: #FFFFFF; border-radius: 12px; padding: 5px 12px; font-weight: 700; }
+QLabel[role="chip_orange"] { background: #FFF0D2; color: #A8680A; border-radius: 12px; padding: 5px 12px; font-weight: 700; }
+QLabel[role="chip_navy"] { background: #E4EAF0; color: #1B2735; border-radius: 12px; padding: 5px 12px; font-weight: 700; }
+QFrame[card="roomimg"] { background: qlineargradient(x1:0,y1:0,x2:1,y2:1, stop:0 #D9F3EA, stop:1 #BFE6EE); border-radius: 14px; border: none; }
+QFrame[card="roomimg"] QLabel { color: #0B5D73; }
 
-QPushButton[variant=&quot;primary&quot;] { background: qlineargradient(x1:0,y1:0,x2:1,y2:0, stop:0 #0B5D73, stop:1 #12A87B); color: #FFFFFF; border: none; border-radius: 12px; padding: 11px 22px; font-weight: 700; }
-QPushButton[variant=&quot;primary&quot;]:hover { background: qlineargradient(x1:0,y1:0,x2:1,y2:0, stop:0 #0E7390, stop:1 #1FC490); }
-QPushButton[variant=&quot;accent&quot;] { background: #F7A823; color: #1B2735; border: none; border-radius: 12px; padding: 11px 22px; font-weight: 700; }
-QPushButton[variant=&quot;accent&quot;]:hover { background: #FFB93F; }
-QPushButton[variant=&quot;danger&quot;] { background: #FDECEC; color: #D64545; border: 1px solid #F5BCBC; border-radius: 12px; padding: 11px 22px; font-weight: 700; }
-QPushButton[variant=&quot;danger&quot;]:hover { background: #D64545; color: #FFFFFF; }
-QPushButton[variant=&quot;ghost&quot;] { background: transparent; color: #0B5D73; border: 1.5px solid #0B5D73; border-radius: 12px; padding: 10px 22px; font-weight: 700; }
-QPushButton[variant=&quot;ghost&quot;]:hover { background: #0B5D73; color: #FFFFFF; }
-QPushButton[variant=&quot;link&quot;] { background: transparent; color: #12A87B; border: none; font-weight: 700; }
-QPushButton[variant=&quot;link&quot;]:hover { color: #0B5D73; text-decoration: underline; }
+QPushButton[variant="primary"] { background: qlineargradient(x1:0,y1:0,x2:1,y2:0, stop:0 #0B5D73, stop:1 #12A87B); color: #FFFFFF; border: none; border-radius: 12px; padding: 11px 22px; font-weight: 700; }
+QPushButton[variant="primary"]:hover { background: qlineargradient(x1:0,y1:0,x2:1,y2:0, stop:0 #0E7390, stop:1 #1FC490); }
+QPushButton[variant="accent"] { background: #F7A823; color: #1B2735; border: none; border-radius: 12px; padding: 11px 22px; font-weight: 700; }
+QPushButton[variant="accent"]:hover { background: #FFB93F; }
+QPushButton[variant="danger"] { background: #FDECEC; color: #D64545; border: 1px solid #F5BCBC; border-radius: 12px; padding: 11px 22px; font-weight: 700; }
+QPushButton[variant="danger"]:hover { background: #D64545; color: #FFFFFF; }
+QPushButton[variant="ghost"] { background: transparent; color: #0B5D73; border: 1.5px solid #0B5D73; border-radius: 12px; padding: 10px 22px; font-weight: 700; }
+QPushButton[variant="ghost"]:hover { background: #0B5D73; color: #FFFFFF; }
+QPushButton[variant="link"] { background: transparent; color: #12A87B; border: none; font-weight: 700; }
+QPushButton[variant="link"]:hover { color: #0B5D73; text-decoration: underline; }
 
 QLineEdit, QComboBox, QSpinBox, QDateEdit, QTextEdit { background: #FFFFFF; border: 1.5px solid #D5E3E0; border-radius: 12px; padding: 10px 14px; selection-background-color: #12A87B; }
 QLineEdit:focus, QComboBox:focus, QSpinBox:focus, QDateEdit:focus, QTextEdit:focus { border: 1.5px solid #12A87B; }
@@ -96,1351 +96,3585 @@ QListWidget::item { padding: 14px; border-bottom: 1px solid #EEF3F2; border-radi
 QListWidget::item:selected { background: #D9F3EA; color: #1B2735; }
 QProgressBar { background: rgba(255,255,255,0.25); border: none; border-radius: 6px; }
 QProgressBar::chunk { background: #F7A823; border-radius: 6px; }
-QFrame[card=&quot;white&quot;] QProgressBar { background: #E1ECE9; }
-QFrame[card=&quot;white&quot;] QProgressBar::chunk { background: #12A87B; }
+QFrame[card="white"] QProgressBar { background: #E1ECE9; }
+QFrame[card="white"] QProgressBar::chunk { background: #12A87B; }
 QScrollBar:vertical { background: transparent; width: 10px; }
 QScrollBar::handle:vertical { background: #BFD6D1; border-radius: 5px; min-height: 30px; }
 QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }
+QScrollArea#scrollMain { background: transparent; border: none; }
+QWidget#contentMain { background: transparent; }
+QScrollArea#scrollMain QScrollBar:vertical { background: transparent; width: 10px; margin: 0; }
+QScrollArea#scrollMain QScrollBar::handle:vertical { background: #C3D3D1; border-radius: 5px; min-height: 30px; }
+QScrollArea#scrollMain QScrollBar:horizontal { background: transparent; height: 10px; margin: 0; }
+QScrollArea#scrollMain QScrollBar::handle:horizontal { background: #C3D3D1; border-radius: 5px; min-width: 30px; }
+QScrollArea#scrollMain QScrollBar::add-line, QScrollArea#scrollMain QScrollBar::sub-line { width: 0; height: 0; }
 </string>
   </property>
   <widget class="QWidget" name="centralwidget">
-   <widget class="QFrame" name="sidebarUser">
-    <property name="geometry">
-     <rect>
-      <x>0</x>
-      <y>0</y>
-      <width>256</width>
-      <height>671</height>
-     </rect>
+   <layout class="QHBoxLayout" name="rootLayout" stretch="0,1">
+    <property name="spacing">
+     <number>0</number>
     </property>
-    <property name="minimumSize">
-     <size>
-      <width>256</width>
-      <height>0</height>
-     </size>
+    <property name="leftMargin">
+     <number>0</number>
     </property>
-    <property name="maximumSize">
-     <size>
-      <width>256</width>
-      <height>16777215</height>
-     </size>
+    <property name="topMargin">
+     <number>0</number>
     </property>
-    <widget class="QFrame" name="logoCard">
-     <property name="geometry">
-      <rect>
-       <x>18</x>
-       <y>22</y>
-       <width>196</width>
-       <height>143</height>
-      </rect>
-     </property>
-     <layout class="QVBoxLayout" name="lay155">
-      <property name="spacing">
-       <number>0</number>
-      </property>
-      <property name="leftMargin">
-       <number>10</number>
-      </property>
-      <property name="topMargin">
-       <number>10</number>
-      </property>
-      <property name="rightMargin">
-       <number>10</number>
-      </property>
-      <property name="bottomMargin">
-       <number>10</number>
-      </property>
-      <item>
-       <widget class="QLabel" name="label154">
-        <property name="minimumSize">
-         <size>
-          <width>176</width>
-          <height>123</height>
-         </size>
-        </property>
-        <property name="maximumSize">
-         <size>
-          <width>176</width>
-          <height>123</height>
-         </size>
-        </property>
-        <property name="text">
-         <string/>
-        </property>
-        <property name="pixmap">
-         <pixmap>../icon/logo.png</pixmap>
-        </property>
-        <property name="scaledContents">
-         <bool>true</bool>
-        </property>
-       </widget>
-      </item>
-     </layout>
-    </widget>
-    <widget class="QLabel" name="label156">
-     <property name="geometry">
-      <rect>
-       <x>18</x>
-       <y>171</y>
-       <width>57</width>
-       <height>25</height>
-      </rect>
-     </property>
-     <property name="maximumSize">
-      <size>
-       <width>90</width>
-       <height>16777215</height>
-      </size>
-     </property>
-     <property name="text">
-      <string>USER</string>
-     </property>
-     <property name="alignment">
-      <set>Qt::AlignCenter</set>
-     </property>
-     <property name="role" stdset="0">
-      <string>roleBadge</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="label157">
-     <property name="geometry">
-      <rect>
-       <x>18</x>
-       <y>202</y>
-       <width>101</width>
-       <height>16</height>
-      </rect>
-     </property>
-     <property name="text">
-      <string>Menu setelah login</string>
-     </property>
-     <property name="role" stdset="0">
-      <string>menuHint</string>
-     </property>
-    </widget>
-    <widget class="QPushButton" name="btnUserDashboard">
-     <property name="geometry">
-      <rect>
-       <x>18</x>
-       <y>223</y>
-       <width>132</width>
-       <height>43</height>
-      </rect>
-     </property>
-     <property name="cursor">
-      <cursorShape>PointingHandCursor</cursorShape>
-     </property>
-     <property name="text">
-      <string>🏠   Dashboard</string>
-     </property>
-     <property name="checkable">
-      <bool>true</bool>
-     </property>
-     <property name="autoExclusive">
-      <bool>true</bool>
-     </property>
-     <property name="nav" stdset="0">
-      <string>true</string>
-     </property>
-    </widget>
-    <widget class="QPushButton" name="btnUserKatalog">
-     <property name="geometry">
-      <rect>
-       <x>18</x>
-       <y>272</y>
-       <width>157</width>
-       <height>43</height>
-      </rect>
-     </property>
-     <property name="cursor">
-      <cursorShape>PointingHandCursor</cursorShape>
-     </property>
-     <property name="text">
-      <string>🛏️   Katalog Kamar</string>
-     </property>
-     <property name="checkable">
-      <bool>true</bool>
-     </property>
-     <property name="checked">
-      <bool>true</bool>
-     </property>
-     <property name="autoExclusive">
-      <bool>true</bool>
-     </property>
-     <property name="nav" stdset="0">
-      <string>true</string>
-     </property>
-    </widget>
-    <widget class="QPushButton" name="btnUserPenyewaan">
-     <property name="geometry">
-      <rect>
-       <x>18</x>
-       <y>321</y>
-       <width>165</width>
-       <height>43</height>
-      </rect>
-     </property>
-     <property name="cursor">
-      <cursorShape>PointingHandCursor</cursorShape>
-     </property>
-     <property name="text">
-      <string>📋   Penyewaan Saya</string>
-     </property>
-     <property name="checkable">
-      <bool>true</bool>
-     </property>
-     <property name="autoExclusive">
-      <bool>true</bool>
-     </property>
-     <property name="nav" stdset="0">
-      <string>true</string>
-     </property>
-    </widget>
-    <widget class="QPushButton" name="btnUserPembayaran">
-     <property name="geometry">
-      <rect>
-       <x>18</x>
-       <y>370</y>
-       <width>143</width>
-       <height>43</height>
-      </rect>
-     </property>
-     <property name="cursor">
-      <cursorShape>PointingHandCursor</cursorShape>
-     </property>
-     <property name="text">
-      <string>💳   Pembayaran</string>
-     </property>
-     <property name="checkable">
-      <bool>true</bool>
-     </property>
-     <property name="autoExclusive">
-      <bool>true</bool>
-     </property>
-     <property name="nav" stdset="0">
-      <string>true</string>
-     </property>
-    </widget>
-    <widget class="QPushButton" name="btnUserNotifikasi">
-     <property name="geometry">
-      <rect>
-       <x>18</x>
-       <y>419</y>
-       <width>125</width>
-       <height>43</height>
-      </rect>
-     </property>
-     <property name="cursor">
-      <cursorShape>PointingHandCursor</cursorShape>
-     </property>
-     <property name="text">
-      <string>🔔   Notifikasi</string>
-     </property>
-     <property name="checkable">
-      <bool>true</bool>
-     </property>
-     <property name="autoExclusive">
-      <bool>true</bool>
-     </property>
-     <property name="nav" stdset="0">
-      <string>true</string>
-     </property>
-    </widget>
-    <widget class="QPushButton" name="btnUserProfil">
-     <property name="geometry">
-      <rect>
-       <x>18</x>
-       <y>468</y>
-       <width>98</width>
-       <height>43</height>
-      </rect>
-     </property>
-     <property name="cursor">
-      <cursorShape>PointingHandCursor</cursorShape>
-     </property>
-     <property name="text">
-      <string>👤   Profil</string>
-     </property>
-     <property name="checkable">
-      <bool>true</bool>
-     </property>
-     <property name="autoExclusive">
-      <bool>true</bool>
-     </property>
-     <property name="nav" stdset="0">
-      <string>true</string>
-     </property>
-    </widget>
-    <widget class="QPushButton" name="btnUserLogout">
-     <property name="geometry">
-      <rect>
-       <x>18</x>
-       <y>563</y>
-       <width>109</width>
-       <height>43</height>
-      </rect>
-     </property>
-     <property name="cursor">
-      <cursorShape>PointingHandCursor</cursorShape>
-     </property>
-     <property name="text">
-      <string>🚪   Logout</string>
-     </property>
-     <property name="nav" stdset="0">
-      <string>logout</string>
-     </property>
-    </widget>
-   </widget>
-   <widget class="QFrame" name="roomCard4">
-    <property name="geometry">
-     <rect>
-      <x>290</x>
-      <y>560</y>
-      <width>301</width>
-      <height>300</height>
-     </rect>
+    <property name="rightMargin">
+     <number>0</number>
     </property>
-    <property name="card" stdset="0">
-     <string>white</string>
+    <property name="bottomMargin">
+     <number>0</number>
     </property>
-    <widget class="QFrame" name="roomImg4">
-     <property name="geometry">
-      <rect>
-       <x>17</x>
-       <y>17</y>
-       <width>271</width>
-       <height>120</height>
-      </rect>
-     </property>
-     <property name="minimumSize">
-      <size>
-       <width>0</width>
-       <height>120</height>
-      </size>
-     </property>
-     <property name="card" stdset="0">
-      <string>roomimg</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="label117">
-     <property name="geometry">
-      <rect>
-       <x>17</x>
-       <y>182</y>
-       <width>241</width>
-       <height>17</height>
-      </rect>
-     </property>
-     <property name="text">
-      <string>🛜 WiFi   ❄️ AC   📺 TV   🚿 Water Heater</string>
-     </property>
-     <property name="role" stdset="0">
-      <string>muted</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="label118">
-     <property name="geometry">
-      <rect>
-       <x>17</x>
-       <y>207</y>
-       <width>191</width>
-       <height>25</height>
-      </rect>
-     </property>
-     <property name="text">
-      <string>Rp 2.000.000 / bulan</string>
-     </property>
-     <property name="role" stdset="0">
-      <string>price</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="label113">
-     <property name="geometry">
-      <rect>
-       <x>18</x>
-       <y>146</y>
-       <width>135</width>
-       <height>21</height>
-      </rect>
-     </property>
-     <property name="text">
-      <string>Kamar B-02 • VIP</string>
-     </property>
-     <property name="role" stdset="0">
-      <string>roomname</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="label115">
-     <property name="geometry">
-      <rect>
-       <x>200</x>
-       <y>146</y>
-       <width>77</width>
-       <height>27</height>
-      </rect>
-     </property>
-     <property name="text">
-      <string>Tersedia</string>
-     </property>
-     <property name="alignment">
-      <set>Qt::AlignCenter</set>
-     </property>
-     <property name="role" stdset="0">
-      <string>chip_green</string>
-     </property>
-    </widget>
-    <widget class="QPushButton" name="btnDetail4">
-     <property name="geometry">
-      <rect>
-       <x>18</x>
-       <y>241</y>
-       <width>85</width>
-       <height>41</height>
-      </rect>
-     </property>
-     <property name="cursor">
-      <cursorShape>PointingHandCursor</cursorShape>
-     </property>
-     <property name="text">
-      <string>Detail</string>
-     </property>
-     <property name="variant" stdset="0">
-      <string>ghost</string>
-     </property>
-    </widget>
-    <widget class="QPushButton" name="btnSewa4">
-     <property name="geometry">
-      <rect>
-       <x>111</x>
-       <y>242</y>
-       <width>76</width>
-       <height>39</height>
-      </rect>
-     </property>
-     <property name="cursor">
-      <cursorShape>PointingHandCursor</cursorShape>
-     </property>
-     <property name="text">
-      <string>Sewa</string>
-     </property>
-     <property name="variant" stdset="0">
-      <string>primary</string>
-     </property>
-    </widget>
-   </widget>
-   <widget class="QFrame" name="cardFilter">
-    <property name="geometry">
-     <rect>
-      <x>340</x>
-      <y>150</y>
-      <width>861</width>
-      <height>71</height>
-     </rect>
-    </property>
-    <property name="card" stdset="0">
-     <string>white</string>
-    </property>
-    <widget class="QSpinBox" name="spinHargaMin">
-     <property name="geometry">
-      <rect>
-       <x>180</x>
-       <y>14</y>
-       <width>191</width>
-       <height>43</height>
-      </rect>
-     </property>
-     <property name="prefix">
-      <string>Min Rp </string>
-     </property>
-     <property name="minimum">
-      <number>0</number>
-     </property>
-     <property name="maximum">
-      <number>10000000</number>
-     </property>
-     <property name="singleStep">
-      <number>100000</number>
-     </property>
-     <property name="value">
-      <number>0</number>
-     </property>
-    </widget>
-    <widget class="QComboBox" name="cmbFilterTipe">
-     <property name="geometry">
-      <rect>
-       <x>30</x>
-       <y>14</y>
-       <width>129</width>
-       <height>43</height>
-      </rect>
-     </property>
-     <item>
-      <property name="text">
-       <string>Semua Tipe</string>
+    <item>
+     <widget class="QFrame" name="sidebarUser">
+      <property name="minimumSize">
+       <size>
+        <width>256</width>
+        <height>0</height>
+       </size>
       </property>
-     </item>
-     <item>
-      <property name="text">
-       <string>Standard</string>
+      <property name="maximumSize">
+       <size>
+        <width>256</width>
+        <height>16777215</height>
+       </size>
       </property>
-     </item>
-     <item>
-      <property name="text">
-       <string>Deluxe</string>
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Fixed" vsizetype="Expanding">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
       </property>
-     </item>
-     <item>
-      <property name="text">
-       <string>VIP</string>
-      </property>
-     </item>
-    </widget>
-    <widget class="QSpinBox" name="spinHargaMax">
-     <property name="geometry">
-      <rect>
-       <x>390</x>
-       <y>14</y>
-       <width>181</width>
-       <height>43</height>
-      </rect>
-     </property>
-     <property name="prefix">
-      <string>Max Rp </string>
-     </property>
-     <property name="minimum">
-      <number>0</number>
-     </property>
-     <property name="maximum">
-      <number>10000000</number>
-     </property>
-     <property name="singleStep">
-      <number>100000</number>
-     </property>
-     <property name="value">
-      <number>3000000</number>
-     </property>
-    </widget>
-    <widget class="QPushButton" name="btnFilter">
-     <property name="geometry">
-      <rect>
-       <x>590</x>
-       <y>16</y>
-       <width>149</width>
-       <height>39</height>
-      </rect>
-     </property>
-     <property name="cursor">
-      <cursorShape>PointingHandCursor</cursorShape>
-     </property>
-     <property name="text">
-      <string>🔍  Filter Kamar</string>
-     </property>
-     <property name="variant" stdset="0">
-      <string>primary</string>
-     </property>
-    </widget>
-    <widget class="QPushButton" name="btnResetFilter">
-     <property name="geometry">
-      <rect>
-       <x>760</x>
-       <y>15</y>
-       <width>82</width>
-       <height>41</height>
-      </rect>
-     </property>
-     <property name="cursor">
-      <cursorShape>PointingHandCursor</cursorShape>
-     </property>
-     <property name="text">
-      <string>Reset</string>
-     </property>
-     <property name="variant" stdset="0">
-      <string>ghost</string>
-     </property>
-    </widget>
-   </widget>
-   <widget class="QScrollArea" name="scrollarea145">
-    <property name="geometry">
-     <rect>
-      <x>288</x>
-      <y>237</y>
-      <width>961</width>
-      <height>631</height>
-     </rect>
-    </property>
-    <property name="frameShape">
-     <enum>QFrame::NoFrame</enum>
-    </property>
-    <property name="horizontalScrollBarPolicy">
-     <enum>Qt::ScrollBarAlwaysOff</enum>
-    </property>
-    <property name="widgetResizable">
-     <bool>true</bool>
-    </property>
-    <widget class="QWidget" name="scrollInner144">
-     <property name="geometry">
-      <rect>
-       <x>0</x>
-       <y>0</y>
-       <width>961</width>
-       <height>631</height>
-      </rect>
-     </property>
-     <property name="styleSheet">
-      <string notr="true">QWidget#scrollInner144 { background: transparent; }</string>
-     </property>
-     <widget class="QFrame" name="roomCard2">
-      <property name="geometry">
-       <rect>
-        <x>320</x>
-        <y>0</y>
-        <width>331</width>
-        <height>300</height>
-       </rect>
-      </property>
-      <property name="card" stdset="0">
-       <string>white</string>
-      </property>
-      <widget class="QFrame" name="roomImg2">
-       <property name="geometry">
-        <rect>
-         <x>17</x>
-         <y>17</y>
-         <width>301</width>
-         <height>120</height>
-        </rect>
+      <layout class="QVBoxLayout" name="sidebarLayout" stretch="0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0">
+       <property name="spacing">
+        <number>0</number>
        </property>
+       <property name="leftMargin">
+        <number>18</number>
+       </property>
+       <property name="topMargin">
+        <number>22</number>
+       </property>
+       <property name="rightMargin">
+        <number>18</number>
+       </property>
+       <property name="bottomMargin">
+        <number>22</number>
+       </property>
+       <item>
+        <widget class="QFrame" name="logoCard">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>143</height>
+          </size>
+         </property>
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Preferred" vsizetype="Minimum">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <layout class="QVBoxLayout" name="lay155">
+          <property name="spacing">
+           <number>0</number>
+          </property>
+          <property name="leftMargin">
+           <number>10</number>
+          </property>
+          <property name="topMargin">
+           <number>10</number>
+          </property>
+          <property name="rightMargin">
+           <number>10</number>
+          </property>
+          <property name="bottomMargin">
+           <number>10</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="label154">
+            <property name="minimumSize">
+             <size>
+              <width>176</width>
+              <height>123</height>
+             </size>
+            </property>
+            <property name="maximumSize">
+             <size>
+              <width>176</width>
+              <height>123</height>
+             </size>
+            </property>
+            <property name="text">
+             <string />
+            </property>
+            <property name="pixmap">
+             <pixmap>../icon/logo.png</pixmap>
+            </property>
+            <property name="scaledContents">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <spacer name="sp77">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeType">
+          <enum>QSizePolicy::Fixed</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>6</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item alignment="Qt::AlignLeft">
+        <widget class="QLabel" name="label156">
+         <property name="minimumSize">
+          <size>
+           <width>57</width>
+           <height>25</height>
+          </size>
+         </property>
+         <property name="maximumSize">
+          <size>
+           <width>16777215</width>
+           <height>25</height>
+          </size>
+         </property>
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="text">
+          <string>USER</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+         <property name="role" stdset="0">
+          <string>roleBadge</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="sp78">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeType">
+          <enum>QSizePolicy::Fixed</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>6</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QLabel" name="label157">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>16</height>
+          </size>
+         </property>
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Preferred" vsizetype="Minimum">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="text">
+          <string>Menu setelah login</string>
+         </property>
+         <property name="role" stdset="0">
+          <string>menuHint</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="sp79">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeType">
+          <enum>QSizePolicy::Fixed</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>5</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnUserDashboard">
+         <property name="minimumSize">
+          <size>
+           <width>132</width>
+           <height>43</height>
+          </size>
+         </property>
+         <property name="maximumSize">
+          <size>
+           <width>16777215</width>
+           <height>43</height>
+          </size>
+         </property>
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="cursor">
+          <cursorShape>PointingHandCursor</cursorShape>
+         </property>
+         <property name="text">
+          <string>🏠   Dashboard</string>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+         <property name="autoExclusive">
+          <bool>true</bool>
+         </property>
+         <property name="nav" stdset="0">
+          <string>true</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="sp80">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeType">
+          <enum>QSizePolicy::Fixed</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>6</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnUserKatalog">
+         <property name="minimumSize">
+          <size>
+           <width>157</width>
+           <height>43</height>
+          </size>
+         </property>
+         <property name="maximumSize">
+          <size>
+           <width>16777215</width>
+           <height>43</height>
+          </size>
+         </property>
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="cursor">
+          <cursorShape>PointingHandCursor</cursorShape>
+         </property>
+         <property name="text">
+          <string>🛏️   Katalog Kamar</string>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+         <property name="checked">
+          <bool>true</bool>
+         </property>
+         <property name="autoExclusive">
+          <bool>true</bool>
+         </property>
+         <property name="nav" stdset="0">
+          <string>true</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="sp81">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeType">
+          <enum>QSizePolicy::Fixed</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>6</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnUserPenyewaan">
+         <property name="minimumSize">
+          <size>
+           <width>165</width>
+           <height>43</height>
+          </size>
+         </property>
+         <property name="maximumSize">
+          <size>
+           <width>16777215</width>
+           <height>43</height>
+          </size>
+         </property>
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="cursor">
+          <cursorShape>PointingHandCursor</cursorShape>
+         </property>
+         <property name="text">
+          <string>📋   Penyewaan Saya</string>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+         <property name="autoExclusive">
+          <bool>true</bool>
+         </property>
+         <property name="nav" stdset="0">
+          <string>true</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="sp82">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeType">
+          <enum>QSizePolicy::Fixed</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>6</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnUserPembayaran">
+         <property name="minimumSize">
+          <size>
+           <width>143</width>
+           <height>43</height>
+          </size>
+         </property>
+         <property name="maximumSize">
+          <size>
+           <width>16777215</width>
+           <height>43</height>
+          </size>
+         </property>
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="cursor">
+          <cursorShape>PointingHandCursor</cursorShape>
+         </property>
+         <property name="text">
+          <string>💳   Pembayaran</string>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+         <property name="autoExclusive">
+          <bool>true</bool>
+         </property>
+         <property name="nav" stdset="0">
+          <string>true</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="sp83">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeType">
+          <enum>QSizePolicy::Fixed</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>6</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnUserNotifikasi">
+         <property name="minimumSize">
+          <size>
+           <width>125</width>
+           <height>43</height>
+          </size>
+         </property>
+         <property name="maximumSize">
+          <size>
+           <width>16777215</width>
+           <height>43</height>
+          </size>
+         </property>
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="cursor">
+          <cursorShape>PointingHandCursor</cursorShape>
+         </property>
+         <property name="text">
+          <string>🔔   Notifikasi</string>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+         <property name="autoExclusive">
+          <bool>true</bool>
+         </property>
+         <property name="nav" stdset="0">
+          <string>true</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="sp84">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeType">
+          <enum>QSizePolicy::Fixed</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>6</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnUserProfil">
+         <property name="minimumSize">
+          <size>
+           <width>98</width>
+           <height>43</height>
+          </size>
+         </property>
+         <property name="maximumSize">
+          <size>
+           <width>16777215</width>
+           <height>43</height>
+          </size>
+         </property>
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="cursor">
+          <cursorShape>PointingHandCursor</cursorShape>
+         </property>
+         <property name="text">
+          <string>👤   Profil</string>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+         <property name="autoExclusive">
+          <bool>true</bool>
+         </property>
+         <property name="nav" stdset="0">
+          <string>true</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="sp85">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeType">
+          <enum>QSizePolicy::Expanding</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>10</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnUserLogout">
+         <property name="minimumSize">
+          <size>
+           <width>109</width>
+           <height>43</height>
+          </size>
+         </property>
+         <property name="maximumSize">
+          <size>
+           <width>16777215</width>
+           <height>43</height>
+          </size>
+         </property>
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="cursor">
+          <cursorShape>PointingHandCursor</cursorShape>
+         </property>
+         <property name="text">
+          <string>🚪   Logout</string>
+         </property>
+         <property name="nav" stdset="0">
+          <string>logout</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QScrollArea" name="scrollMain">
+      <property name="frameShape">
+       <enum>QFrame::NoFrame</enum>
+      </property>
+      <property name="widgetResizable">
+       <bool>true</bool>
+      </property>
+      <widget class="StyledContent" name="contentMain">
        <property name="minimumSize">
         <size>
-         <width>0</width>
-         <height>120</height>
+         <width>640</width>
+         <height>0</height>
         </size>
        </property>
-       <property name="card" stdset="0">
-        <string>roomimg</string>
-       </property>
-      </widget>
-      <widget class="QLabel" name="label97">
-       <property name="geometry">
-        <rect>
-         <x>17</x>
-         <y>182</y>
-         <width>182</width>
-         <height>17</height>
-        </rect>
-       </property>
-       <property name="text">
-        <string>🛜 WiFi   🌀 Kipas   🚿 KM Luar</string>
-       </property>
-       <property name="role" stdset="0">
-        <string>muted</string>
-       </property>
-      </widget>
-      <widget class="QLabel" name="label98">
-       <property name="geometry">
-        <rect>
-         <x>17</x>
-         <y>207</y>
-         <width>174</width>
-         <height>25</height>
-        </rect>
-       </property>
-       <property name="text">
-        <string>Rp 850.000 / bulan</string>
-       </property>
-       <property name="role" stdset="0">
-        <string>price</string>
-       </property>
-      </widget>
-      <widget class="QLabel" name="label93">
-       <property name="geometry">
-        <rect>
-         <x>18</x>
-         <y>146</y>
-         <width>180</width>
-         <height>21</height>
-        </rect>
-       </property>
-       <property name="text">
-        <string>Kamar A-02 • Standard</string>
-       </property>
-       <property name="role" stdset="0">
-        <string>roomname</string>
-       </property>
-      </widget>
-      <widget class="QLabel" name="label95">
-       <property name="geometry">
-        <rect>
-         <x>210</x>
-         <y>146</y>
-         <width>77</width>
-         <height>27</height>
-        </rect>
-       </property>
-       <property name="text">
-        <string>Tersedia</string>
-       </property>
-       <property name="alignment">
-        <set>Qt::AlignCenter</set>
-       </property>
-       <property name="role" stdset="0">
-        <string>chip_green</string>
-       </property>
-      </widget>
-      <widget class="QPushButton" name="btnDetail2">
-       <property name="geometry">
-        <rect>
-         <x>18</x>
-         <y>241</y>
-         <width>85</width>
-         <height>41</height>
-        </rect>
-       </property>
-       <property name="cursor">
-        <cursorShape>PointingHandCursor</cursorShape>
-       </property>
-       <property name="text">
-        <string>Detail</string>
-       </property>
-       <property name="variant" stdset="0">
-        <string>ghost</string>
-       </property>
-      </widget>
-      <widget class="QPushButton" name="btnSewa2">
-       <property name="geometry">
-        <rect>
-         <x>111</x>
-         <y>242</y>
-         <width>76</width>
-         <height>39</height>
-        </rect>
-       </property>
-       <property name="cursor">
-        <cursorShape>PointingHandCursor</cursorShape>
-       </property>
-       <property name="text">
-        <string>Sewa</string>
-       </property>
-       <property name="variant" stdset="0">
-        <string>primary</string>
-       </property>
+       <layout class="QVBoxLayout" name="contentLayout" stretch="0,0,0,0,631">
+        <property name="spacing">
+         <number>0</number>
+        </property>
+        <property name="leftMargin">
+         <number>32</number>
+        </property>
+        <property name="topMargin">
+         <number>24</number>
+        </property>
+        <property name="rightMargin">
+         <number>32</number>
+        </property>
+        <property name="bottomMargin">
+         <number>24</number>
+        </property>
+        <item>
+         <layout class="QHBoxLayout" name="ly91" stretch="796,1,0">
+          <property name="spacing">
+           <number>0</number>
+          </property>
+          <property name="leftMargin">
+           <number>0</number>
+          </property>
+          <property name="topMargin">
+           <number>0</number>
+          </property>
+          <property name="rightMargin">
+           <number>0</number>
+          </property>
+          <property name="bottomMargin">
+           <number>0</number>
+          </property>
+          <item>
+           <layout class="QVBoxLayout" name="ly92">
+            <property name="spacing">
+             <number>0</number>
+            </property>
+            <property name="leftMargin">
+             <number>0</number>
+            </property>
+            <property name="topMargin">
+             <number>0</number>
+            </property>
+            <property name="rightMargin">
+             <number>0</number>
+            </property>
+            <property name="bottomMargin">
+             <number>0</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="label146">
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>40</height>
+               </size>
+              </property>
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Preferred" vsizetype="Minimum">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
+              <property name="text">
+               <string>Katalog Kamar 🛏️</string>
+              </property>
+              <property name="role" stdset="0">
+               <string>title</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="sp93">
+              <property name="orientation">
+               <enum>Qt::Vertical</enum>
+              </property>
+              <property name="sizeType">
+               <enum>QSizePolicy::Fixed</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>4</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QLabel" name="label147">
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>19</height>
+               </size>
+              </property>
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Preferred" vsizetype="Minimum">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
+              <property name="text">
+               <string>Temukan kamar yang pas, filter berdasarkan tipe dan harga.</string>
+              </property>
+              <property name="role" stdset="0">
+               <string>subtitle</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <spacer name="sp94">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeType">
+             <enum>QSizePolicy::Expanding</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>10</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item alignment="Qt::AlignVCenter">
+           <widget class="QLabel" name="label151">
+            <property name="minimumSize">
+             <size>
+              <width>76</width>
+              <height>110</height>
+             </size>
+            </property>
+            <property name="maximumSize">
+             <size>
+              <width>76</width>
+              <height>110</height>
+             </size>
+            </property>
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
+            <property name="text">
+             <string />
+            </property>
+            <property name="pixmap">
+             <pixmap>../icon/mascot_4.png</pixmap>
+            </property>
+            <property name="scaledContents">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <spacer name="sp95">
+          <property name="orientation">
+           <enum>Qt::Vertical</enum>
+          </property>
+          <property name="sizeType">
+           <enum>QSizePolicy::Fixed</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>20</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+        <item>
+         <widget class="QFrame" name="cardFilter">
+          <property name="minimumSize">
+           <size>
+            <width>0</width>
+            <height>71</height>
+           </size>
+          </property>
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Preferred" vsizetype="Minimum">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="card" stdset="0">
+           <string>white</string>
+          </property>
+          <layout class="QHBoxLayout" name="ly86" stretch="129,0,191,0,181,0,0,0,0">
+           <property name="spacing">
+            <number>0</number>
+           </property>
+           <property name="leftMargin">
+            <number>30</number>
+           </property>
+           <property name="topMargin">
+            <number>14</number>
+           </property>
+           <property name="rightMargin">
+            <number>19</number>
+           </property>
+           <property name="bottomMargin">
+            <number>14</number>
+           </property>
+           <item alignment="Qt::AlignVCenter">
+            <widget class="QComboBox" name="cmbFilterTipe">
+             <property name="minimumSize">
+              <size>
+               <width>90</width>
+               <height>43</height>
+              </size>
+             </property>
+             <property name="maximumSize">
+              <size>
+               <width>16777215</width>
+               <height>43</height>
+              </size>
+             </property>
+             <property name="sizePolicy">
+              <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+               <horstretch>0</horstretch>
+               <verstretch>0</verstretch>
+              </sizepolicy>
+             </property>
+             <item>
+              <property name="text">
+               <string>Semua Tipe</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>Standard</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>Deluxe</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>VIP</string>
+              </property>
+             </item>
+            </widget>
+           </item>
+           <item>
+            <spacer name="sp87">
+             <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+             </property>
+             <property name="sizeType">
+              <enum>QSizePolicy::Fixed</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>21</width>
+               <height>20</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+           <item alignment="Qt::AlignVCenter">
+            <widget class="QSpinBox" name="spinHargaMin">
+             <property name="minimumSize">
+              <size>
+               <width>90</width>
+               <height>43</height>
+              </size>
+             </property>
+             <property name="maximumSize">
+              <size>
+               <width>16777215</width>
+               <height>43</height>
+              </size>
+             </property>
+             <property name="sizePolicy">
+              <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+               <horstretch>0</horstretch>
+               <verstretch>0</verstretch>
+              </sizepolicy>
+             </property>
+             <property name="prefix">
+              <string>Min Rp </string>
+             </property>
+             <property name="minimum">
+              <number>0</number>
+             </property>
+             <property name="maximum">
+              <number>10000000</number>
+             </property>
+             <property name="singleStep">
+              <number>100000</number>
+             </property>
+             <property name="value">
+              <number>0</number>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="sp88">
+             <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+             </property>
+             <property name="sizeType">
+              <enum>QSizePolicy::Fixed</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>19</width>
+               <height>20</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+           <item alignment="Qt::AlignVCenter">
+            <widget class="QSpinBox" name="spinHargaMax">
+             <property name="minimumSize">
+              <size>
+               <width>90</width>
+               <height>43</height>
+              </size>
+             </property>
+             <property name="maximumSize">
+              <size>
+               <width>16777215</width>
+               <height>43</height>
+              </size>
+             </property>
+             <property name="sizePolicy">
+              <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+               <horstretch>0</horstretch>
+               <verstretch>0</verstretch>
+              </sizepolicy>
+             </property>
+             <property name="prefix">
+              <string>Max Rp </string>
+             </property>
+             <property name="minimum">
+              <number>0</number>
+             </property>
+             <property name="maximum">
+              <number>10000000</number>
+             </property>
+             <property name="singleStep">
+              <number>100000</number>
+             </property>
+             <property name="value">
+              <number>3000000</number>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="sp89">
+             <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+             </property>
+             <property name="sizeType">
+              <enum>QSizePolicy::Fixed</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>19</width>
+               <height>20</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+           <item alignment="Qt::AlignVCenter">
+            <widget class="QPushButton" name="btnFilter">
+             <property name="minimumSize">
+              <size>
+               <width>149</width>
+               <height>39</height>
+              </size>
+             </property>
+             <property name="maximumSize">
+              <size>
+               <width>16777215</width>
+               <height>39</height>
+              </size>
+             </property>
+             <property name="sizePolicy">
+              <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+               <horstretch>0</horstretch>
+               <verstretch>0</verstretch>
+              </sizepolicy>
+             </property>
+             <property name="cursor">
+              <cursorShape>PointingHandCursor</cursorShape>
+             </property>
+             <property name="text">
+              <string>🔍  Filter Kamar</string>
+             </property>
+             <property name="variant" stdset="0">
+              <string>primary</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="sp90">
+             <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+             </property>
+             <property name="sizeType">
+              <enum>QSizePolicy::Fixed</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>21</width>
+               <height>20</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+           <item alignment="Qt::AlignVCenter">
+            <widget class="QPushButton" name="btnResetFilter">
+             <property name="minimumSize">
+              <size>
+               <width>82</width>
+               <height>41</height>
+              </size>
+             </property>
+             <property name="maximumSize">
+              <size>
+               <width>16777215</width>
+               <height>41</height>
+              </size>
+             </property>
+             <property name="sizePolicy">
+              <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+               <horstretch>0</horstretch>
+               <verstretch>0</verstretch>
+              </sizepolicy>
+             </property>
+             <property name="cursor">
+              <cursorShape>PointingHandCursor</cursorShape>
+             </property>
+             <property name="text">
+              <string>Reset</string>
+             </property>
+             <property name="variant" stdset="0">
+              <string>ghost</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <spacer name="sp96">
+          <property name="orientation">
+           <enum>Qt::Vertical</enum>
+          </property>
+          <property name="sizeType">
+           <enum>QSizePolicy::Fixed</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>16</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+        <item>
+         <widget class="QScrollArea" name="scrollarea145">
+          <property name="minimumSize">
+           <size>
+            <width>220</width>
+            <height>140</height>
+           </size>
+          </property>
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="frameShape">
+           <enum>QFrame::NoFrame</enum>
+          </property>
+          <property name="horizontalScrollBarPolicy">
+           <enum>Qt::ScrollBarAlwaysOff</enum>
+          </property>
+          <widget class="QWidget" name="scrollInner144">
+           <property name="styleSheet">
+            <string notr="true">QWidget#scrollInner144 { background: transparent; }</string>
+           </property>
+           <layout class="QVBoxLayout" name="ly67" stretch="0,0,0,1">
+            <property name="spacing">
+             <number>0</number>
+            </property>
+            <property name="leftMargin">
+             <number>16</number>
+            </property>
+            <property name="topMargin">
+             <number>14</number>
+            </property>
+            <property name="rightMargin">
+             <number>16</number>
+            </property>
+            <property name="bottomMargin">
+             <number>14</number>
+            </property>
+            <item>
+             <layout class="QHBoxLayout" name="ly68" stretch="303,0,331,0,281">
+              <property name="spacing">
+               <number>0</number>
+              </property>
+              <property name="leftMargin">
+               <number>0</number>
+              </property>
+              <property name="topMargin">
+               <number>0</number>
+              </property>
+              <property name="rightMargin">
+               <number>0</number>
+              </property>
+              <property name="bottomMargin">
+               <number>0</number>
+              </property>
+              <item>
+               <widget class="QFrame" name="roomCard1">
+                <property name="minimumSize">
+                 <size>
+                  <width>0</width>
+                  <height>300</height>
+                 </size>
+                </property>
+                <property name="sizePolicy">
+                 <sizepolicy hsizetype="Preferred" vsizetype="Minimum">
+                  <horstretch>0</horstretch>
+                  <verstretch>0</verstretch>
+                 </sizepolicy>
+                </property>
+                <property name="card" stdset="0">
+                 <string>white</string>
+                </property>
+                <layout class="QVBoxLayout" name="ly34" stretch="0,0,0,0,0,0,0,0,0,1">
+                 <property name="spacing">
+                  <number>0</number>
+                 </property>
+                 <property name="leftMargin">
+                  <number>17</number>
+                 </property>
+                 <property name="topMargin">
+                  <number>17</number>
+                 </property>
+                 <property name="rightMargin">
+                  <number>16</number>
+                 </property>
+                 <property name="bottomMargin">
+                  <number>18</number>
+                 </property>
+                 <item>
+                  <widget class="QFrame" name="roomImg1">
+                   <property name="minimumSize">
+                    <size>
+                     <width>0</width>
+                     <height>120</height>
+                    </size>
+                   </property>
+                   <property name="maximumSize">
+                    <size>
+                     <width>16777215</width>
+                     <height>120</height>
+                    </size>
+                   </property>
+                   <property name="sizePolicy">
+                    <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+                     <horstretch>0</horstretch>
+                     <verstretch>0</verstretch>
+                    </sizepolicy>
+                   </property>
+                   <property name="card" stdset="0">
+                    <string>roomimg</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <spacer name="sp37">
+                   <property name="orientation">
+                    <enum>Qt::Vertical</enum>
+                   </property>
+                   <property name="sizeType">
+                    <enum>QSizePolicy::Fixed</enum>
+                   </property>
+                   <property name="sizeHint" stdset="0">
+                    <size>
+                     <width>20</width>
+                     <height>9</height>
+                    </size>
+                   </property>
+                  </spacer>
+                 </item>
+                 <item>
+                  <layout class="QHBoxLayout" name="ly35" stretch="178,0,0">
+                   <property name="spacing">
+                    <number>0</number>
+                   </property>
+                   <property name="leftMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="topMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="rightMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="bottomMargin">
+                    <number>0</number>
+                   </property>
+                   <item alignment="Qt::AlignVCenter">
+                    <widget class="QLabel" name="label83">
+                     <property name="minimumSize">
+                      <size>
+                       <width>0</width>
+                       <height>21</height>
+                      </size>
+                     </property>
+                     <property name="sizePolicy">
+                      <sizepolicy hsizetype="Preferred" vsizetype="Minimum">
+                       <horstretch>0</horstretch>
+                       <verstretch>0</verstretch>
+                      </sizepolicy>
+                     </property>
+                     <property name="text">
+                      <string>Kamar A-01 • Standard</string>
+                     </property>
+                     <property name="role" stdset="0">
+                      <string>roomname</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <spacer name="sp36">
+                     <property name="orientation">
+                      <enum>Qt::Horizontal</enum>
+                     </property>
+                     <property name="sizeType">
+                      <enum>QSizePolicy::Fixed</enum>
+                     </property>
+                     <property name="sizeHint" stdset="0">
+                      <size>
+                       <width>12</width>
+                       <height>20</height>
+                      </size>
+                     </property>
+                    </spacer>
+                   </item>
+                   <item alignment="Qt::AlignVCenter">
+                    <widget class="QLabel" name="label85">
+                     <property name="minimumSize">
+                      <size>
+                       <width>77</width>
+                       <height>27</height>
+                      </size>
+                     </property>
+                     <property name="maximumSize">
+                      <size>
+                       <width>16777215</width>
+                       <height>27</height>
+                      </size>
+                     </property>
+                     <property name="sizePolicy">
+                      <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+                       <horstretch>0</horstretch>
+                       <verstretch>0</verstretch>
+                      </sizepolicy>
+                     </property>
+                     <property name="text">
+                      <string>Tersedia</string>
+                     </property>
+                     <property name="alignment">
+                      <set>Qt::AlignCenter</set>
+                     </property>
+                     <property name="role" stdset="0">
+                      <string>chip_green</string>
+                     </property>
+                    </widget>
+                   </item>
+                  </layout>
+                 </item>
+                 <item>
+                  <spacer name="sp38">
+                   <property name="orientation">
+                    <enum>Qt::Vertical</enum>
+                   </property>
+                   <property name="sizeType">
+                    <enum>QSizePolicy::Fixed</enum>
+                   </property>
+                   <property name="sizeHint" stdset="0">
+                    <size>
+                     <width>20</width>
+                     <height>9</height>
+                    </size>
+                   </property>
+                  </spacer>
+                 </item>
+                 <item>
+                  <widget class="QLabel" name="label87">
+                   <property name="minimumSize">
+                    <size>
+                     <width>0</width>
+                     <height>17</height>
+                    </size>
+                   </property>
+                   <property name="sizePolicy">
+                    <sizepolicy hsizetype="Preferred" vsizetype="Minimum">
+                     <horstretch>0</horstretch>
+                     <verstretch>0</verstretch>
+                    </sizepolicy>
+                   </property>
+                   <property name="text">
+                    <string>🛜 WiFi   🌀 Kipas   🚿 KM Luar</string>
+                   </property>
+                   <property name="role" stdset="0">
+                    <string>muted</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <spacer name="sp39">
+                   <property name="orientation">
+                    <enum>Qt::Vertical</enum>
+                   </property>
+                   <property name="sizeType">
+                    <enum>QSizePolicy::Fixed</enum>
+                   </property>
+                   <property name="sizeHint" stdset="0">
+                    <size>
+                     <width>20</width>
+                     <height>8</height>
+                    </size>
+                   </property>
+                  </spacer>
+                 </item>
+                 <item>
+                  <widget class="QLabel" name="label88">
+                   <property name="minimumSize">
+                    <size>
+                     <width>0</width>
+                     <height>25</height>
+                    </size>
+                   </property>
+                   <property name="sizePolicy">
+                    <sizepolicy hsizetype="Preferred" vsizetype="Minimum">
+                     <horstretch>0</horstretch>
+                     <verstretch>0</verstretch>
+                    </sizepolicy>
+                   </property>
+                   <property name="text">
+                    <string>Rp 800.000 / bulan</string>
+                   </property>
+                   <property name="role" stdset="0">
+                    <string>price</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <spacer name="sp43">
+                   <property name="orientation">
+                    <enum>Qt::Vertical</enum>
+                   </property>
+                   <property name="sizeType">
+                    <enum>QSizePolicy::Fixed</enum>
+                   </property>
+                   <property name="sizeHint" stdset="0">
+                    <size>
+                     <width>20</width>
+                     <height>9</height>
+                    </size>
+                   </property>
+                  </spacer>
+                 </item>
+                 <item>
+                  <layout class="QHBoxLayout" name="ly40" stretch="0,0,0,1">
+                   <property name="spacing">
+                    <number>0</number>
+                   </property>
+                   <property name="leftMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="topMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="rightMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="bottomMargin">
+                    <number>0</number>
+                   </property>
+                   <item alignment="Qt::AlignVCenter">
+                    <widget class="QPushButton" name="btnDetail1">
+                     <property name="minimumSize">
+                      <size>
+                       <width>85</width>
+                       <height>41</height>
+                      </size>
+                     </property>
+                     <property name="maximumSize">
+                      <size>
+                       <width>16777215</width>
+                       <height>41</height>
+                      </size>
+                     </property>
+                     <property name="sizePolicy">
+                      <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+                       <horstretch>0</horstretch>
+                       <verstretch>0</verstretch>
+                      </sizepolicy>
+                     </property>
+                     <property name="cursor">
+                      <cursorShape>PointingHandCursor</cursorShape>
+                     </property>
+                     <property name="text">
+                      <string>Detail</string>
+                     </property>
+                     <property name="variant" stdset="0">
+                      <string>ghost</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <spacer name="sp41">
+                     <property name="orientation">
+                      <enum>Qt::Horizontal</enum>
+                     </property>
+                     <property name="sizeType">
+                      <enum>QSizePolicy::Fixed</enum>
+                     </property>
+                     <property name="sizeHint" stdset="0">
+                      <size>
+                       <width>8</width>
+                       <height>20</height>
+                      </size>
+                     </property>
+                    </spacer>
+                   </item>
+                   <item alignment="Qt::AlignVCenter">
+                    <widget class="QPushButton" name="btnSewa1">
+                     <property name="minimumSize">
+                      <size>
+                       <width>76</width>
+                       <height>39</height>
+                      </size>
+                     </property>
+                     <property name="maximumSize">
+                      <size>
+                       <width>16777215</width>
+                       <height>39</height>
+                      </size>
+                     </property>
+                     <property name="sizePolicy">
+                      <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+                       <horstretch>0</horstretch>
+                       <verstretch>0</verstretch>
+                      </sizepolicy>
+                     </property>
+                     <property name="cursor">
+                      <cursorShape>PointingHandCursor</cursorShape>
+                     </property>
+                     <property name="text">
+                      <string>Sewa</string>
+                     </property>
+                     <property name="variant" stdset="0">
+                      <string>primary</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <spacer name="sp42">
+                     <property name="orientation">
+                      <enum>Qt::Horizontal</enum>
+                     </property>
+                     <property name="sizeType">
+                      <enum>QSizePolicy::Expanding</enum>
+                     </property>
+                     <property name="sizeHint" stdset="0">
+                      <size>
+                       <width>10</width>
+                       <height>20</height>
+                      </size>
+                     </property>
+                    </spacer>
+                   </item>
+                  </layout>
+                 </item>
+                 <item>
+                  <spacer name="sp44">
+                   <property name="orientation">
+                    <enum>Qt::Vertical</enum>
+                   </property>
+                   <property name="sizeType">
+                    <enum>QSizePolicy::Expanding</enum>
+                   </property>
+                   <property name="sizeHint" stdset="0">
+                    <size>
+                     <width>20</width>
+                     <height>10</height>
+                    </size>
+                   </property>
+                  </spacer>
+                 </item>
+                </layout>
+               </widget>
+              </item>
+              <item>
+               <spacer name="sp69">
+                <property name="orientation">
+                 <enum>Qt::Horizontal</enum>
+                </property>
+                <property name="sizeType">
+                 <enum>QSizePolicy::Fixed</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>16</width>
+                  <height>20</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+              <item>
+               <widget class="QFrame" name="roomCard2">
+                <property name="minimumSize">
+                 <size>
+                  <width>0</width>
+                  <height>300</height>
+                 </size>
+                </property>
+                <property name="sizePolicy">
+                 <sizepolicy hsizetype="Preferred" vsizetype="Minimum">
+                  <horstretch>0</horstretch>
+                  <verstretch>0</verstretch>
+                 </sizepolicy>
+                </property>
+                <property name="card" stdset="0">
+                 <string>white</string>
+                </property>
+                <layout class="QVBoxLayout" name="ly1" stretch="0,0,0,0,0,0,0,0,0,1">
+                 <property name="spacing">
+                  <number>0</number>
+                 </property>
+                 <property name="leftMargin">
+                  <number>17</number>
+                 </property>
+                 <property name="topMargin">
+                  <number>17</number>
+                 </property>
+                 <property name="rightMargin">
+                  <number>16</number>
+                 </property>
+                 <property name="bottomMargin">
+                  <number>18</number>
+                 </property>
+                 <item>
+                  <widget class="QFrame" name="roomImg2">
+                   <property name="minimumSize">
+                    <size>
+                     <width>0</width>
+                     <height>120</height>
+                    </size>
+                   </property>
+                   <property name="maximumSize">
+                    <size>
+                     <width>16777215</width>
+                     <height>120</height>
+                    </size>
+                   </property>
+                   <property name="sizePolicy">
+                    <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+                     <horstretch>0</horstretch>
+                     <verstretch>0</verstretch>
+                    </sizepolicy>
+                   </property>
+                   <property name="card" stdset="0">
+                    <string>roomimg</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <spacer name="sp4">
+                   <property name="orientation">
+                    <enum>Qt::Vertical</enum>
+                   </property>
+                   <property name="sizeType">
+                    <enum>QSizePolicy::Fixed</enum>
+                   </property>
+                   <property name="sizeHint" stdset="0">
+                    <size>
+                     <width>20</width>
+                     <height>9</height>
+                    </size>
+                   </property>
+                  </spacer>
+                 </item>
+                 <item>
+                  <layout class="QHBoxLayout" name="ly2" stretch="180,0,0">
+                   <property name="spacing">
+                    <number>0</number>
+                   </property>
+                   <property name="leftMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="topMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="rightMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="bottomMargin">
+                    <number>0</number>
+                   </property>
+                   <item alignment="Qt::AlignVCenter">
+                    <widget class="QLabel" name="label93">
+                     <property name="minimumSize">
+                      <size>
+                       <width>0</width>
+                       <height>21</height>
+                      </size>
+                     </property>
+                     <property name="sizePolicy">
+                      <sizepolicy hsizetype="Preferred" vsizetype="Minimum">
+                       <horstretch>0</horstretch>
+                       <verstretch>0</verstretch>
+                      </sizepolicy>
+                     </property>
+                     <property name="text">
+                      <string>Kamar A-02 • Standard</string>
+                     </property>
+                     <property name="role" stdset="0">
+                      <string>roomname</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <spacer name="sp3">
+                     <property name="orientation">
+                      <enum>Qt::Horizontal</enum>
+                     </property>
+                     <property name="sizeType">
+                      <enum>QSizePolicy::Fixed</enum>
+                     </property>
+                     <property name="sizeHint" stdset="0">
+                      <size>
+                       <width>12</width>
+                       <height>20</height>
+                      </size>
+                     </property>
+                    </spacer>
+                   </item>
+                   <item alignment="Qt::AlignVCenter">
+                    <widget class="QLabel" name="label95">
+                     <property name="minimumSize">
+                      <size>
+                       <width>77</width>
+                       <height>27</height>
+                      </size>
+                     </property>
+                     <property name="maximumSize">
+                      <size>
+                       <width>16777215</width>
+                       <height>27</height>
+                      </size>
+                     </property>
+                     <property name="sizePolicy">
+                      <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+                       <horstretch>0</horstretch>
+                       <verstretch>0</verstretch>
+                      </sizepolicy>
+                     </property>
+                     <property name="text">
+                      <string>Tersedia</string>
+                     </property>
+                     <property name="alignment">
+                      <set>Qt::AlignCenter</set>
+                     </property>
+                     <property name="role" stdset="0">
+                      <string>chip_green</string>
+                     </property>
+                    </widget>
+                   </item>
+                  </layout>
+                 </item>
+                 <item>
+                  <spacer name="sp5">
+                   <property name="orientation">
+                    <enum>Qt::Vertical</enum>
+                   </property>
+                   <property name="sizeType">
+                    <enum>QSizePolicy::Fixed</enum>
+                   </property>
+                   <property name="sizeHint" stdset="0">
+                    <size>
+                     <width>20</width>
+                     <height>9</height>
+                    </size>
+                   </property>
+                  </spacer>
+                 </item>
+                 <item>
+                  <widget class="QLabel" name="label97">
+                   <property name="minimumSize">
+                    <size>
+                     <width>0</width>
+                     <height>17</height>
+                    </size>
+                   </property>
+                   <property name="sizePolicy">
+                    <sizepolicy hsizetype="Preferred" vsizetype="Minimum">
+                     <horstretch>0</horstretch>
+                     <verstretch>0</verstretch>
+                    </sizepolicy>
+                   </property>
+                   <property name="text">
+                    <string>🛜 WiFi   🌀 Kipas   🚿 KM Luar</string>
+                   </property>
+                   <property name="role" stdset="0">
+                    <string>muted</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <spacer name="sp6">
+                   <property name="orientation">
+                    <enum>Qt::Vertical</enum>
+                   </property>
+                   <property name="sizeType">
+                    <enum>QSizePolicy::Fixed</enum>
+                   </property>
+                   <property name="sizeHint" stdset="0">
+                    <size>
+                     <width>20</width>
+                     <height>8</height>
+                    </size>
+                   </property>
+                  </spacer>
+                 </item>
+                 <item>
+                  <widget class="QLabel" name="label98">
+                   <property name="minimumSize">
+                    <size>
+                     <width>0</width>
+                     <height>25</height>
+                    </size>
+                   </property>
+                   <property name="sizePolicy">
+                    <sizepolicy hsizetype="Preferred" vsizetype="Minimum">
+                     <horstretch>0</horstretch>
+                     <verstretch>0</verstretch>
+                    </sizepolicy>
+                   </property>
+                   <property name="text">
+                    <string>Rp 850.000 / bulan</string>
+                   </property>
+                   <property name="role" stdset="0">
+                    <string>price</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <spacer name="sp10">
+                   <property name="orientation">
+                    <enum>Qt::Vertical</enum>
+                   </property>
+                   <property name="sizeType">
+                    <enum>QSizePolicy::Fixed</enum>
+                   </property>
+                   <property name="sizeHint" stdset="0">
+                    <size>
+                     <width>20</width>
+                     <height>9</height>
+                    </size>
+                   </property>
+                  </spacer>
+                 </item>
+                 <item>
+                  <layout class="QHBoxLayout" name="ly7" stretch="0,0,0,1">
+                   <property name="spacing">
+                    <number>0</number>
+                   </property>
+                   <property name="leftMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="topMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="rightMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="bottomMargin">
+                    <number>0</number>
+                   </property>
+                   <item alignment="Qt::AlignVCenter">
+                    <widget class="QPushButton" name="btnDetail2">
+                     <property name="minimumSize">
+                      <size>
+                       <width>85</width>
+                       <height>41</height>
+                      </size>
+                     </property>
+                     <property name="maximumSize">
+                      <size>
+                       <width>16777215</width>
+                       <height>41</height>
+                      </size>
+                     </property>
+                     <property name="sizePolicy">
+                      <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+                       <horstretch>0</horstretch>
+                       <verstretch>0</verstretch>
+                      </sizepolicy>
+                     </property>
+                     <property name="cursor">
+                      <cursorShape>PointingHandCursor</cursorShape>
+                     </property>
+                     <property name="text">
+                      <string>Detail</string>
+                     </property>
+                     <property name="variant" stdset="0">
+                      <string>ghost</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <spacer name="sp8">
+                     <property name="orientation">
+                      <enum>Qt::Horizontal</enum>
+                     </property>
+                     <property name="sizeType">
+                      <enum>QSizePolicy::Fixed</enum>
+                     </property>
+                     <property name="sizeHint" stdset="0">
+                      <size>
+                       <width>8</width>
+                       <height>20</height>
+                      </size>
+                     </property>
+                    </spacer>
+                   </item>
+                   <item alignment="Qt::AlignVCenter">
+                    <widget class="QPushButton" name="btnSewa2">
+                     <property name="minimumSize">
+                      <size>
+                       <width>76</width>
+                       <height>39</height>
+                      </size>
+                     </property>
+                     <property name="maximumSize">
+                      <size>
+                       <width>16777215</width>
+                       <height>39</height>
+                      </size>
+                     </property>
+                     <property name="sizePolicy">
+                      <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+                       <horstretch>0</horstretch>
+                       <verstretch>0</verstretch>
+                      </sizepolicy>
+                     </property>
+                     <property name="cursor">
+                      <cursorShape>PointingHandCursor</cursorShape>
+                     </property>
+                     <property name="text">
+                      <string>Sewa</string>
+                     </property>
+                     <property name="variant" stdset="0">
+                      <string>primary</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <spacer name="sp9">
+                     <property name="orientation">
+                      <enum>Qt::Horizontal</enum>
+                     </property>
+                     <property name="sizeType">
+                      <enum>QSizePolicy::Expanding</enum>
+                     </property>
+                     <property name="sizeHint" stdset="0">
+                      <size>
+                       <width>10</width>
+                       <height>20</height>
+                      </size>
+                     </property>
+                    </spacer>
+                   </item>
+                  </layout>
+                 </item>
+                 <item>
+                  <spacer name="sp11">
+                   <property name="orientation">
+                    <enum>Qt::Vertical</enum>
+                   </property>
+                   <property name="sizeType">
+                    <enum>QSizePolicy::Expanding</enum>
+                   </property>
+                   <property name="sizeHint" stdset="0">
+                    <size>
+                     <width>20</width>
+                     <height>10</height>
+                    </size>
+                   </property>
+                  </spacer>
+                 </item>
+                </layout>
+               </widget>
+              </item>
+              <item>
+               <spacer name="sp70">
+                <property name="orientation">
+                 <enum>Qt::Horizontal</enum>
+                </property>
+                <property name="sizeType">
+                 <enum>QSizePolicy::Fixed</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>19</width>
+                  <height>20</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+              <item>
+               <widget class="QFrame" name="roomCard3">
+                <property name="minimumSize">
+                 <size>
+                  <width>0</width>
+                  <height>300</height>
+                 </size>
+                </property>
+                <property name="sizePolicy">
+                 <sizepolicy hsizetype="Preferred" vsizetype="Minimum">
+                  <horstretch>0</horstretch>
+                  <verstretch>0</verstretch>
+                 </sizepolicy>
+                </property>
+                <property name="card" stdset="0">
+                 <string>white</string>
+                </property>
+                <layout class="QVBoxLayout" name="ly23" stretch="0,0,0,0,0,0,0,0,0,1">
+                 <property name="spacing">
+                  <number>0</number>
+                 </property>
+                 <property name="leftMargin">
+                  <number>17</number>
+                 </property>
+                 <property name="topMargin">
+                  <number>17</number>
+                 </property>
+                 <property name="rightMargin">
+                  <number>16</number>
+                 </property>
+                 <property name="bottomMargin">
+                  <number>18</number>
+                 </property>
+                 <item>
+                  <widget class="QFrame" name="roomImg3">
+                   <property name="minimumSize">
+                    <size>
+                     <width>0</width>
+                     <height>120</height>
+                    </size>
+                   </property>
+                   <property name="maximumSize">
+                    <size>
+                     <width>16777215</width>
+                     <height>120</height>
+                    </size>
+                   </property>
+                   <property name="sizePolicy">
+                    <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+                     <horstretch>0</horstretch>
+                     <verstretch>0</verstretch>
+                    </sizepolicy>
+                   </property>
+                   <property name="card" stdset="0">
+                    <string>roomimg</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <spacer name="sp26">
+                   <property name="orientation">
+                    <enum>Qt::Vertical</enum>
+                   </property>
+                   <property name="sizeType">
+                    <enum>QSizePolicy::Fixed</enum>
+                   </property>
+                   <property name="sizeHint" stdset="0">
+                    <size>
+                     <width>20</width>
+                     <height>9</height>
+                    </size>
+                   </property>
+                  </spacer>
+                 </item>
+                 <item>
+                  <layout class="QHBoxLayout" name="ly24" stretch="164,0,0">
+                   <property name="spacing">
+                    <number>0</number>
+                   </property>
+                   <property name="leftMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="topMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="rightMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="bottomMargin">
+                    <number>0</number>
+                   </property>
+                   <item alignment="Qt::AlignVCenter">
+                    <widget class="QLabel" name="label103">
+                     <property name="minimumSize">
+                      <size>
+                       <width>0</width>
+                       <height>21</height>
+                      </size>
+                     </property>
+                     <property name="sizePolicy">
+                      <sizepolicy hsizetype="Preferred" vsizetype="Minimum">
+                       <horstretch>0</horstretch>
+                       <verstretch>0</verstretch>
+                      </sizepolicy>
+                     </property>
+                     <property name="text">
+                      <string>Kamar A-03 • Deluxe</string>
+                     </property>
+                     <property name="role" stdset="0">
+                      <string>roomname</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <spacer name="sp25">
+                     <property name="orientation">
+                      <enum>Qt::Horizontal</enum>
+                     </property>
+                     <property name="sizeType">
+                      <enum>QSizePolicy::Fixed</enum>
+                     </property>
+                     <property name="sizeHint" stdset="0">
+                      <size>
+                       <width>12</width>
+                       <height>20</height>
+                      </size>
+                     </property>
+                    </spacer>
+                   </item>
+                   <item alignment="Qt::AlignVCenter">
+                    <widget class="QLabel" name="label105">
+                     <property name="minimumSize">
+                      <size>
+                       <width>69</width>
+                       <height>27</height>
+                      </size>
+                     </property>
+                     <property name="maximumSize">
+                      <size>
+                       <width>16777215</width>
+                       <height>27</height>
+                      </size>
+                     </property>
+                     <property name="sizePolicy">
+                      <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+                       <horstretch>0</horstretch>
+                       <verstretch>0</verstretch>
+                      </sizepolicy>
+                     </property>
+                     <property name="text">
+                      <string>Disewa</string>
+                     </property>
+                     <property name="alignment">
+                      <set>Qt::AlignCenter</set>
+                     </property>
+                     <property name="role" stdset="0">
+                      <string>chip_orange</string>
+                     </property>
+                    </widget>
+                   </item>
+                  </layout>
+                 </item>
+                 <item>
+                  <spacer name="sp27">
+                   <property name="orientation">
+                    <enum>Qt::Vertical</enum>
+                   </property>
+                   <property name="sizeType">
+                    <enum>QSizePolicy::Fixed</enum>
+                   </property>
+                   <property name="sizeHint" stdset="0">
+                    <size>
+                     <width>20</width>
+                     <height>9</height>
+                    </size>
+                   </property>
+                  </spacer>
+                 </item>
+                 <item>
+                  <widget class="QLabel" name="label107">
+                   <property name="minimumSize">
+                    <size>
+                     <width>0</width>
+                     <height>17</height>
+                    </size>
+                   </property>
+                   <property name="sizePolicy">
+                    <sizepolicy hsizetype="Preferred" vsizetype="Minimum">
+                     <horstretch>0</horstretch>
+                     <verstretch>0</verstretch>
+                    </sizepolicy>
+                   </property>
+                   <property name="text">
+                    <string>🛜 WiFi   ❄️ AC   🚿 KM Dalam</string>
+                   </property>
+                   <property name="role" stdset="0">
+                    <string>muted</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <spacer name="sp28">
+                   <property name="orientation">
+                    <enum>Qt::Vertical</enum>
+                   </property>
+                   <property name="sizeType">
+                    <enum>QSizePolicy::Fixed</enum>
+                   </property>
+                   <property name="sizeHint" stdset="0">
+                    <size>
+                     <width>20</width>
+                     <height>8</height>
+                    </size>
+                   </property>
+                  </spacer>
+                 </item>
+                 <item>
+                  <widget class="QLabel" name="label108">
+                   <property name="minimumSize">
+                    <size>
+                     <width>0</width>
+                     <height>25</height>
+                    </size>
+                   </property>
+                   <property name="sizePolicy">
+                    <sizepolicy hsizetype="Preferred" vsizetype="Minimum">
+                     <horstretch>0</horstretch>
+                     <verstretch>0</verstretch>
+                    </sizepolicy>
+                   </property>
+                   <property name="text">
+                    <string>Rp 1.200.000 / bulan</string>
+                   </property>
+                   <property name="role" stdset="0">
+                    <string>price</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <spacer name="sp32">
+                   <property name="orientation">
+                    <enum>Qt::Vertical</enum>
+                   </property>
+                   <property name="sizeType">
+                    <enum>QSizePolicy::Fixed</enum>
+                   </property>
+                   <property name="sizeHint" stdset="0">
+                    <size>
+                     <width>20</width>
+                     <height>9</height>
+                    </size>
+                   </property>
+                  </spacer>
+                 </item>
+                 <item>
+                  <layout class="QHBoxLayout" name="ly29" stretch="0,0,0,1">
+                   <property name="spacing">
+                    <number>0</number>
+                   </property>
+                   <property name="leftMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="topMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="rightMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="bottomMargin">
+                    <number>0</number>
+                   </property>
+                   <item alignment="Qt::AlignVCenter">
+                    <widget class="QPushButton" name="btnDetail3">
+                     <property name="minimumSize">
+                      <size>
+                       <width>85</width>
+                       <height>41</height>
+                      </size>
+                     </property>
+                     <property name="maximumSize">
+                      <size>
+                       <width>16777215</width>
+                       <height>41</height>
+                      </size>
+                     </property>
+                     <property name="sizePolicy">
+                      <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+                       <horstretch>0</horstretch>
+                       <verstretch>0</verstretch>
+                      </sizepolicy>
+                     </property>
+                     <property name="cursor">
+                      <cursorShape>PointingHandCursor</cursorShape>
+                     </property>
+                     <property name="text">
+                      <string>Detail</string>
+                     </property>
+                     <property name="variant" stdset="0">
+                      <string>ghost</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <spacer name="sp30">
+                     <property name="orientation">
+                      <enum>Qt::Horizontal</enum>
+                     </property>
+                     <property name="sizeType">
+                      <enum>QSizePolicy::Fixed</enum>
+                     </property>
+                     <property name="sizeHint" stdset="0">
+                      <size>
+                       <width>8</width>
+                       <height>20</height>
+                      </size>
+                     </property>
+                    </spacer>
+                   </item>
+                   <item alignment="Qt::AlignVCenter">
+                    <widget class="QPushButton" name="btnSewa3">
+                     <property name="minimumSize">
+                      <size>
+                       <width>76</width>
+                       <height>39</height>
+                      </size>
+                     </property>
+                     <property name="maximumSize">
+                      <size>
+                       <width>16777215</width>
+                       <height>39</height>
+                      </size>
+                     </property>
+                     <property name="sizePolicy">
+                      <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+                       <horstretch>0</horstretch>
+                       <verstretch>0</verstretch>
+                      </sizepolicy>
+                     </property>
+                     <property name="cursor">
+                      <cursorShape>PointingHandCursor</cursorShape>
+                     </property>
+                     <property name="text">
+                      <string>Sewa</string>
+                     </property>
+                     <property name="variant" stdset="0">
+                      <string>primary</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <spacer name="sp31">
+                     <property name="orientation">
+                      <enum>Qt::Horizontal</enum>
+                     </property>
+                     <property name="sizeType">
+                      <enum>QSizePolicy::Expanding</enum>
+                     </property>
+                     <property name="sizeHint" stdset="0">
+                      <size>
+                       <width>10</width>
+                       <height>20</height>
+                      </size>
+                     </property>
+                    </spacer>
+                   </item>
+                  </layout>
+                 </item>
+                 <item>
+                  <spacer name="sp33">
+                   <property name="orientation">
+                    <enum>Qt::Vertical</enum>
+                   </property>
+                   <property name="sizeType">
+                    <enum>QSizePolicy::Expanding</enum>
+                   </property>
+                   <property name="sizeHint" stdset="0">
+                    <size>
+                     <width>20</width>
+                     <height>10</height>
+                    </size>
+                   </property>
+                  </spacer>
+                 </item>
+                </layout>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <spacer name="sp74">
+              <property name="orientation">
+               <enum>Qt::Vertical</enum>
+              </property>
+              <property name="sizeType">
+               <enum>QSizePolicy::Fixed</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>16</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="ly71" stretch="301,0,331,0,281">
+              <property name="spacing">
+               <number>0</number>
+              </property>
+              <property name="leftMargin">
+               <number>0</number>
+              </property>
+              <property name="topMargin">
+               <number>0</number>
+              </property>
+              <property name="rightMargin">
+               <number>0</number>
+              </property>
+              <property name="bottomMargin">
+               <number>0</number>
+              </property>
+              <item>
+               <widget class="QFrame" name="roomCard4">
+                <property name="minimumSize">
+                 <size>
+                  <width>0</width>
+                  <height>300</height>
+                 </size>
+                </property>
+                <property name="sizePolicy">
+                 <sizepolicy hsizetype="Preferred" vsizetype="Minimum">
+                  <horstretch>0</horstretch>
+                  <verstretch>0</verstretch>
+                 </sizepolicy>
+                </property>
+                <property name="card" stdset="0">
+                 <string>white</string>
+                </property>
+                <layout class="QVBoxLayout" name="ly56" stretch="0,0,0,0,0,0,0,0,0,1">
+                 <property name="spacing">
+                  <number>0</number>
+                 </property>
+                 <property name="leftMargin">
+                  <number>17</number>
+                 </property>
+                 <property name="topMargin">
+                  <number>17</number>
+                 </property>
+                 <property name="rightMargin">
+                  <number>16</number>
+                 </property>
+                 <property name="bottomMargin">
+                  <number>18</number>
+                 </property>
+                 <item>
+                  <widget class="QFrame" name="roomImg4">
+                   <property name="minimumSize">
+                    <size>
+                     <width>0</width>
+                     <height>120</height>
+                    </size>
+                   </property>
+                   <property name="maximumSize">
+                    <size>
+                     <width>16777215</width>
+                     <height>120</height>
+                    </size>
+                   </property>
+                   <property name="sizePolicy">
+                    <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+                     <horstretch>0</horstretch>
+                     <verstretch>0</verstretch>
+                    </sizepolicy>
+                   </property>
+                   <property name="card" stdset="0">
+                    <string>roomimg</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <spacer name="sp59">
+                   <property name="orientation">
+                    <enum>Qt::Vertical</enum>
+                   </property>
+                   <property name="sizeType">
+                    <enum>QSizePolicy::Fixed</enum>
+                   </property>
+                   <property name="sizeHint" stdset="0">
+                    <size>
+                     <width>20</width>
+                     <height>9</height>
+                    </size>
+                   </property>
+                  </spacer>
+                 </item>
+                 <item>
+                  <layout class="QHBoxLayout" name="ly57" stretch="158,0,0">
+                   <property name="spacing">
+                    <number>0</number>
+                   </property>
+                   <property name="leftMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="topMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="rightMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="bottomMargin">
+                    <number>0</number>
+                   </property>
+                   <item alignment="Qt::AlignVCenter">
+                    <widget class="QLabel" name="label113">
+                     <property name="minimumSize">
+                      <size>
+                       <width>0</width>
+                       <height>21</height>
+                      </size>
+                     </property>
+                     <property name="sizePolicy">
+                      <sizepolicy hsizetype="Preferred" vsizetype="Minimum">
+                       <horstretch>0</horstretch>
+                       <verstretch>0</verstretch>
+                      </sizepolicy>
+                     </property>
+                     <property name="text">
+                      <string>Kamar B-02 • VIP</string>
+                     </property>
+                     <property name="role" stdset="0">
+                      <string>roomname</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <spacer name="sp58">
+                     <property name="orientation">
+                      <enum>Qt::Horizontal</enum>
+                     </property>
+                     <property name="sizeType">
+                      <enum>QSizePolicy::Fixed</enum>
+                     </property>
+                     <property name="sizeHint" stdset="0">
+                      <size>
+                       <width>24</width>
+                       <height>20</height>
+                      </size>
+                     </property>
+                    </spacer>
+                   </item>
+                   <item alignment="Qt::AlignVCenter">
+                    <widget class="QLabel" name="label115">
+                     <property name="minimumSize">
+                      <size>
+                       <width>77</width>
+                       <height>27</height>
+                      </size>
+                     </property>
+                     <property name="maximumSize">
+                      <size>
+                       <width>16777215</width>
+                       <height>27</height>
+                      </size>
+                     </property>
+                     <property name="sizePolicy">
+                      <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+                       <horstretch>0</horstretch>
+                       <verstretch>0</verstretch>
+                      </sizepolicy>
+                     </property>
+                     <property name="text">
+                      <string>Tersedia</string>
+                     </property>
+                     <property name="alignment">
+                      <set>Qt::AlignCenter</set>
+                     </property>
+                     <property name="role" stdset="0">
+                      <string>chip_green</string>
+                     </property>
+                    </widget>
+                   </item>
+                  </layout>
+                 </item>
+                 <item>
+                  <spacer name="sp60">
+                   <property name="orientation">
+                    <enum>Qt::Vertical</enum>
+                   </property>
+                   <property name="sizeType">
+                    <enum>QSizePolicy::Fixed</enum>
+                   </property>
+                   <property name="sizeHint" stdset="0">
+                    <size>
+                     <width>20</width>
+                     <height>9</height>
+                    </size>
+                   </property>
+                  </spacer>
+                 </item>
+                 <item>
+                  <widget class="QLabel" name="label117">
+                   <property name="minimumSize">
+                    <size>
+                     <width>0</width>
+                     <height>17</height>
+                    </size>
+                   </property>
+                   <property name="sizePolicy">
+                    <sizepolicy hsizetype="Preferred" vsizetype="Minimum">
+                     <horstretch>0</horstretch>
+                     <verstretch>0</verstretch>
+                    </sizepolicy>
+                   </property>
+                   <property name="text">
+                    <string>🛜 WiFi   ❄️ AC   📺 TV   🚿 Water Heater</string>
+                   </property>
+                   <property name="role" stdset="0">
+                    <string>muted</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <spacer name="sp61">
+                   <property name="orientation">
+                    <enum>Qt::Vertical</enum>
+                   </property>
+                   <property name="sizeType">
+                    <enum>QSizePolicy::Fixed</enum>
+                   </property>
+                   <property name="sizeHint" stdset="0">
+                    <size>
+                     <width>20</width>
+                     <height>8</height>
+                    </size>
+                   </property>
+                  </spacer>
+                 </item>
+                 <item>
+                  <widget class="QLabel" name="label118">
+                   <property name="minimumSize">
+                    <size>
+                     <width>0</width>
+                     <height>25</height>
+                    </size>
+                   </property>
+                   <property name="sizePolicy">
+                    <sizepolicy hsizetype="Preferred" vsizetype="Minimum">
+                     <horstretch>0</horstretch>
+                     <verstretch>0</verstretch>
+                    </sizepolicy>
+                   </property>
+                   <property name="text">
+                    <string>Rp 2.000.000 / bulan</string>
+                   </property>
+                   <property name="role" stdset="0">
+                    <string>price</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <spacer name="sp65">
+                   <property name="orientation">
+                    <enum>Qt::Vertical</enum>
+                   </property>
+                   <property name="sizeType">
+                    <enum>QSizePolicy::Fixed</enum>
+                   </property>
+                   <property name="sizeHint" stdset="0">
+                    <size>
+                     <width>20</width>
+                     <height>9</height>
+                    </size>
+                   </property>
+                  </spacer>
+                 </item>
+                 <item>
+                  <layout class="QHBoxLayout" name="ly62" stretch="0,0,0,1">
+                   <property name="spacing">
+                    <number>0</number>
+                   </property>
+                   <property name="leftMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="topMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="rightMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="bottomMargin">
+                    <number>0</number>
+                   </property>
+                   <item alignment="Qt::AlignVCenter">
+                    <widget class="QPushButton" name="btnDetail4">
+                     <property name="minimumSize">
+                      <size>
+                       <width>85</width>
+                       <height>41</height>
+                      </size>
+                     </property>
+                     <property name="maximumSize">
+                      <size>
+                       <width>16777215</width>
+                       <height>41</height>
+                      </size>
+                     </property>
+                     <property name="sizePolicy">
+                      <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+                       <horstretch>0</horstretch>
+                       <verstretch>0</verstretch>
+                      </sizepolicy>
+                     </property>
+                     <property name="cursor">
+                      <cursorShape>PointingHandCursor</cursorShape>
+                     </property>
+                     <property name="text">
+                      <string>Detail</string>
+                     </property>
+                     <property name="variant" stdset="0">
+                      <string>ghost</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <spacer name="sp63">
+                     <property name="orientation">
+                      <enum>Qt::Horizontal</enum>
+                     </property>
+                     <property name="sizeType">
+                      <enum>QSizePolicy::Fixed</enum>
+                     </property>
+                     <property name="sizeHint" stdset="0">
+                      <size>
+                       <width>8</width>
+                       <height>20</height>
+                      </size>
+                     </property>
+                    </spacer>
+                   </item>
+                   <item alignment="Qt::AlignVCenter">
+                    <widget class="QPushButton" name="btnSewa4">
+                     <property name="minimumSize">
+                      <size>
+                       <width>76</width>
+                       <height>39</height>
+                      </size>
+                     </property>
+                     <property name="maximumSize">
+                      <size>
+                       <width>16777215</width>
+                       <height>39</height>
+                      </size>
+                     </property>
+                     <property name="sizePolicy">
+                      <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+                       <horstretch>0</horstretch>
+                       <verstretch>0</verstretch>
+                      </sizepolicy>
+                     </property>
+                     <property name="cursor">
+                      <cursorShape>PointingHandCursor</cursorShape>
+                     </property>
+                     <property name="text">
+                      <string>Sewa</string>
+                     </property>
+                     <property name="variant" stdset="0">
+                      <string>primary</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <spacer name="sp64">
+                     <property name="orientation">
+                      <enum>Qt::Horizontal</enum>
+                     </property>
+                     <property name="sizeType">
+                      <enum>QSizePolicy::Expanding</enum>
+                     </property>
+                     <property name="sizeHint" stdset="0">
+                      <size>
+                       <width>10</width>
+                       <height>20</height>
+                      </size>
+                     </property>
+                    </spacer>
+                   </item>
+                  </layout>
+                 </item>
+                 <item>
+                  <spacer name="sp66">
+                   <property name="orientation">
+                    <enum>Qt::Vertical</enum>
+                   </property>
+                   <property name="sizeType">
+                    <enum>QSizePolicy::Expanding</enum>
+                   </property>
+                   <property name="sizeHint" stdset="0">
+                    <size>
+                     <width>20</width>
+                     <height>10</height>
+                    </size>
+                   </property>
+                  </spacer>
+                 </item>
+                </layout>
+               </widget>
+              </item>
+              <item>
+               <spacer name="sp72">
+                <property name="orientation">
+                 <enum>Qt::Horizontal</enum>
+                </property>
+                <property name="sizeType">
+                 <enum>QSizePolicy::Fixed</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>17</width>
+                  <height>20</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+              <item>
+               <widget class="QFrame" name="roomCard5">
+                <property name="minimumSize">
+                 <size>
+                  <width>0</width>
+                  <height>300</height>
+                 </size>
+                </property>
+                <property name="sizePolicy">
+                 <sizepolicy hsizetype="Preferred" vsizetype="Minimum">
+                  <horstretch>0</horstretch>
+                  <verstretch>0</verstretch>
+                 </sizepolicy>
+                </property>
+                <property name="card" stdset="0">
+                 <string>white</string>
+                </property>
+                <layout class="QVBoxLayout" name="ly12" stretch="0,0,0,0,0,0,0,0,0,1">
+                 <property name="spacing">
+                  <number>0</number>
+                 </property>
+                 <property name="leftMargin">
+                  <number>17</number>
+                 </property>
+                 <property name="topMargin">
+                  <number>17</number>
+                 </property>
+                 <property name="rightMargin">
+                  <number>16</number>
+                 </property>
+                 <property name="bottomMargin">
+                  <number>18</number>
+                 </property>
+                 <item>
+                  <widget class="QFrame" name="roomImg5">
+                   <property name="minimumSize">
+                    <size>
+                     <width>0</width>
+                     <height>120</height>
+                    </size>
+                   </property>
+                   <property name="maximumSize">
+                    <size>
+                     <width>16777215</width>
+                     <height>120</height>
+                    </size>
+                   </property>
+                   <property name="sizePolicy">
+                    <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+                     <horstretch>0</horstretch>
+                     <verstretch>0</verstretch>
+                    </sizepolicy>
+                   </property>
+                   <property name="card" stdset="0">
+                    <string>roomimg</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <spacer name="sp15">
+                   <property name="orientation">
+                    <enum>Qt::Vertical</enum>
+                   </property>
+                   <property name="sizeType">
+                    <enum>QSizePolicy::Fixed</enum>
+                   </property>
+                   <property name="sizeHint" stdset="0">
+                    <size>
+                     <width>20</width>
+                     <height>9</height>
+                    </size>
+                   </property>
+                  </spacer>
+                 </item>
+                 <item>
+                  <layout class="QHBoxLayout" name="ly13" stretch="168,0,0">
+                   <property name="spacing">
+                    <number>0</number>
+                   </property>
+                   <property name="leftMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="topMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="rightMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="bottomMargin">
+                    <number>0</number>
+                   </property>
+                   <item alignment="Qt::AlignVCenter">
+                    <widget class="QLabel" name="label123">
+                     <property name="minimumSize">
+                      <size>
+                       <width>0</width>
+                       <height>21</height>
+                      </size>
+                     </property>
+                     <property name="sizePolicy">
+                      <sizepolicy hsizetype="Preferred" vsizetype="Minimum">
+                       <horstretch>0</horstretch>
+                       <verstretch>0</verstretch>
+                      </sizepolicy>
+                     </property>
+                     <property name="text">
+                      <string>Kamar B-05 • Deluxe</string>
+                     </property>
+                     <property name="role" stdset="0">
+                      <string>roomname</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <spacer name="sp14">
+                     <property name="orientation">
+                      <enum>Qt::Horizontal</enum>
+                     </property>
+                     <property name="sizeType">
+                      <enum>QSizePolicy::Fixed</enum>
+                     </property>
+                     <property name="sizeHint" stdset="0">
+                      <size>
+                       <width>24</width>
+                       <height>20</height>
+                      </size>
+                     </property>
+                    </spacer>
+                   </item>
+                   <item alignment="Qt::AlignVCenter">
+                    <widget class="QLabel" name="label125">
+                     <property name="minimumSize">
+                      <size>
+                       <width>77</width>
+                       <height>27</height>
+                      </size>
+                     </property>
+                     <property name="maximumSize">
+                      <size>
+                       <width>16777215</width>
+                       <height>27</height>
+                      </size>
+                     </property>
+                     <property name="sizePolicy">
+                      <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+                       <horstretch>0</horstretch>
+                       <verstretch>0</verstretch>
+                      </sizepolicy>
+                     </property>
+                     <property name="text">
+                      <string>Tersedia</string>
+                     </property>
+                     <property name="alignment">
+                      <set>Qt::AlignCenter</set>
+                     </property>
+                     <property name="role" stdset="0">
+                      <string>chip_green</string>
+                     </property>
+                    </widget>
+                   </item>
+                  </layout>
+                 </item>
+                 <item>
+                  <spacer name="sp16">
+                   <property name="orientation">
+                    <enum>Qt::Vertical</enum>
+                   </property>
+                   <property name="sizeType">
+                    <enum>QSizePolicy::Fixed</enum>
+                   </property>
+                   <property name="sizeHint" stdset="0">
+                    <size>
+                     <width>20</width>
+                     <height>9</height>
+                    </size>
+                   </property>
+                  </spacer>
+                 </item>
+                 <item>
+                  <widget class="QLabel" name="label127">
+                   <property name="minimumSize">
+                    <size>
+                     <width>0</width>
+                     <height>17</height>
+                    </size>
+                   </property>
+                   <property name="sizePolicy">
+                    <sizepolicy hsizetype="Preferred" vsizetype="Minimum">
+                     <horstretch>0</horstretch>
+                     <verstretch>0</verstretch>
+                    </sizepolicy>
+                   </property>
+                   <property name="text">
+                    <string>🛜 WiFi   ❄️ AC   🚿 KM Dalam</string>
+                   </property>
+                   <property name="role" stdset="0">
+                    <string>muted</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <spacer name="sp17">
+                   <property name="orientation">
+                    <enum>Qt::Vertical</enum>
+                   </property>
+                   <property name="sizeType">
+                    <enum>QSizePolicy::Fixed</enum>
+                   </property>
+                   <property name="sizeHint" stdset="0">
+                    <size>
+                     <width>20</width>
+                     <height>8</height>
+                    </size>
+                   </property>
+                  </spacer>
+                 </item>
+                 <item>
+                  <widget class="QLabel" name="label128">
+                   <property name="minimumSize">
+                    <size>
+                     <width>0</width>
+                     <height>25</height>
+                    </size>
+                   </property>
+                   <property name="sizePolicy">
+                    <sizepolicy hsizetype="Preferred" vsizetype="Minimum">
+                     <horstretch>0</horstretch>
+                     <verstretch>0</verstretch>
+                    </sizepolicy>
+                   </property>
+                   <property name="text">
+                    <string>Rp 1.300.000 / bulan</string>
+                   </property>
+                   <property name="role" stdset="0">
+                    <string>price</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <spacer name="sp21">
+                   <property name="orientation">
+                    <enum>Qt::Vertical</enum>
+                   </property>
+                   <property name="sizeType">
+                    <enum>QSizePolicy::Fixed</enum>
+                   </property>
+                   <property name="sizeHint" stdset="0">
+                    <size>
+                     <width>20</width>
+                     <height>9</height>
+                    </size>
+                   </property>
+                  </spacer>
+                 </item>
+                 <item>
+                  <layout class="QHBoxLayout" name="ly18" stretch="0,0,0,1">
+                   <property name="spacing">
+                    <number>0</number>
+                   </property>
+                   <property name="leftMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="topMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="rightMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="bottomMargin">
+                    <number>0</number>
+                   </property>
+                   <item alignment="Qt::AlignVCenter">
+                    <widget class="QPushButton" name="btnDetail5">
+                     <property name="minimumSize">
+                      <size>
+                       <width>85</width>
+                       <height>41</height>
+                      </size>
+                     </property>
+                     <property name="maximumSize">
+                      <size>
+                       <width>16777215</width>
+                       <height>41</height>
+                      </size>
+                     </property>
+                     <property name="sizePolicy">
+                      <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+                       <horstretch>0</horstretch>
+                       <verstretch>0</verstretch>
+                      </sizepolicy>
+                     </property>
+                     <property name="cursor">
+                      <cursorShape>PointingHandCursor</cursorShape>
+                     </property>
+                     <property name="text">
+                      <string>Detail</string>
+                     </property>
+                     <property name="variant" stdset="0">
+                      <string>ghost</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <spacer name="sp19">
+                     <property name="orientation">
+                      <enum>Qt::Horizontal</enum>
+                     </property>
+                     <property name="sizeType">
+                      <enum>QSizePolicy::Fixed</enum>
+                     </property>
+                     <property name="sizeHint" stdset="0">
+                      <size>
+                       <width>8</width>
+                       <height>20</height>
+                      </size>
+                     </property>
+                    </spacer>
+                   </item>
+                   <item alignment="Qt::AlignVCenter">
+                    <widget class="QPushButton" name="btnSewa5">
+                     <property name="minimumSize">
+                      <size>
+                       <width>76</width>
+                       <height>39</height>
+                      </size>
+                     </property>
+                     <property name="maximumSize">
+                      <size>
+                       <width>16777215</width>
+                       <height>39</height>
+                      </size>
+                     </property>
+                     <property name="sizePolicy">
+                      <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+                       <horstretch>0</horstretch>
+                       <verstretch>0</verstretch>
+                      </sizepolicy>
+                     </property>
+                     <property name="cursor">
+                      <cursorShape>PointingHandCursor</cursorShape>
+                     </property>
+                     <property name="text">
+                      <string>Sewa</string>
+                     </property>
+                     <property name="variant" stdset="0">
+                      <string>primary</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <spacer name="sp20">
+                     <property name="orientation">
+                      <enum>Qt::Horizontal</enum>
+                     </property>
+                     <property name="sizeType">
+                      <enum>QSizePolicy::Expanding</enum>
+                     </property>
+                     <property name="sizeHint" stdset="0">
+                      <size>
+                       <width>10</width>
+                       <height>20</height>
+                      </size>
+                     </property>
+                    </spacer>
+                   </item>
+                  </layout>
+                 </item>
+                 <item>
+                  <spacer name="sp22">
+                   <property name="orientation">
+                    <enum>Qt::Vertical</enum>
+                   </property>
+                   <property name="sizeType">
+                    <enum>QSizePolicy::Expanding</enum>
+                   </property>
+                   <property name="sizeHint" stdset="0">
+                    <size>
+                     <width>20</width>
+                     <height>10</height>
+                    </size>
+                   </property>
+                  </spacer>
+                 </item>
+                </layout>
+               </widget>
+              </item>
+              <item>
+               <spacer name="sp73">
+                <property name="orientation">
+                 <enum>Qt::Horizontal</enum>
+                </property>
+                <property name="sizeType">
+                 <enum>QSizePolicy::Fixed</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>19</width>
+                  <height>20</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+              <item>
+               <widget class="QFrame" name="roomCard6">
+                <property name="minimumSize">
+                 <size>
+                  <width>0</width>
+                  <height>300</height>
+                 </size>
+                </property>
+                <property name="sizePolicy">
+                 <sizepolicy hsizetype="Preferred" vsizetype="Minimum">
+                  <horstretch>0</horstretch>
+                  <verstretch>0</verstretch>
+                 </sizepolicy>
+                </property>
+                <property name="card" stdset="0">
+                 <string>white</string>
+                </property>
+                <layout class="QVBoxLayout" name="ly45" stretch="0,0,0,0,0,0,0,0,0,1">
+                 <property name="spacing">
+                  <number>0</number>
+                 </property>
+                 <property name="leftMargin">
+                  <number>17</number>
+                 </property>
+                 <property name="topMargin">
+                  <number>17</number>
+                 </property>
+                 <property name="rightMargin">
+                  <number>16</number>
+                 </property>
+                 <property name="bottomMargin">
+                  <number>18</number>
+                 </property>
+                 <item>
+                  <widget class="QFrame" name="roomImg6">
+                   <property name="minimumSize">
+                    <size>
+                     <width>0</width>
+                     <height>120</height>
+                    </size>
+                   </property>
+                   <property name="maximumSize">
+                    <size>
+                     <width>16777215</width>
+                     <height>120</height>
+                    </size>
+                   </property>
+                   <property name="sizePolicy">
+                    <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+                     <horstretch>0</horstretch>
+                     <verstretch>0</verstretch>
+                    </sizepolicy>
+                   </property>
+                   <property name="card" stdset="0">
+                    <string>roomimg</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <spacer name="sp48">
+                   <property name="orientation">
+                    <enum>Qt::Vertical</enum>
+                   </property>
+                   <property name="sizeType">
+                    <enum>QSizePolicy::Fixed</enum>
+                   </property>
+                   <property name="sizeHint" stdset="0">
+                    <size>
+                     <width>20</width>
+                     <height>9</height>
+                    </size>
+                   </property>
+                  </spacer>
+                 </item>
+                 <item>
+                  <layout class="QHBoxLayout" name="ly46" stretch="140,0,0">
+                   <property name="spacing">
+                    <number>0</number>
+                   </property>
+                   <property name="leftMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="topMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="rightMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="bottomMargin">
+                    <number>0</number>
+                   </property>
+                   <item alignment="Qt::AlignVCenter">
+                    <widget class="QLabel" name="label133">
+                     <property name="minimumSize">
+                      <size>
+                       <width>0</width>
+                       <height>21</height>
+                      </size>
+                     </property>
+                     <property name="sizePolicy">
+                      <sizepolicy hsizetype="Preferred" vsizetype="Minimum">
+                       <horstretch>0</horstretch>
+                       <verstretch>0</verstretch>
+                      </sizepolicy>
+                     </property>
+                     <property name="text">
+                      <string>Kamar C-01 • VIP</string>
+                     </property>
+                     <property name="role" stdset="0">
+                      <string>roomname</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <spacer name="sp47">
+                     <property name="orientation">
+                      <enum>Qt::Horizontal</enum>
+                     </property>
+                     <property name="sizeType">
+                      <enum>QSizePolicy::Fixed</enum>
+                     </property>
+                     <property name="sizeHint" stdset="0">
+                      <size>
+                       <width>24</width>
+                       <height>20</height>
+                      </size>
+                     </property>
+                    </spacer>
+                   </item>
+                   <item alignment="Qt::AlignVCenter">
+                    <widget class="QLabel" name="label135">
+                     <property name="minimumSize">
+                      <size>
+                       <width>69</width>
+                       <height>27</height>
+                      </size>
+                     </property>
+                     <property name="maximumSize">
+                      <size>
+                       <width>16777215</width>
+                       <height>27</height>
+                      </size>
+                     </property>
+                     <property name="sizePolicy">
+                      <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+                       <horstretch>0</horstretch>
+                       <verstretch>0</verstretch>
+                      </sizepolicy>
+                     </property>
+                     <property name="text">
+                      <string>Disewa</string>
+                     </property>
+                     <property name="alignment">
+                      <set>Qt::AlignCenter</set>
+                     </property>
+                     <property name="role" stdset="0">
+                      <string>chip_orange</string>
+                     </property>
+                    </widget>
+                   </item>
+                  </layout>
+                 </item>
+                 <item>
+                  <spacer name="sp49">
+                   <property name="orientation">
+                    <enum>Qt::Vertical</enum>
+                   </property>
+                   <property name="sizeType">
+                    <enum>QSizePolicy::Fixed</enum>
+                   </property>
+                   <property name="sizeHint" stdset="0">
+                    <size>
+                     <width>20</width>
+                     <height>9</height>
+                    </size>
+                   </property>
+                  </spacer>
+                 </item>
+                 <item>
+                  <widget class="QLabel" name="label137">
+                   <property name="minimumSize">
+                    <size>
+                     <width>0</width>
+                     <height>17</height>
+                    </size>
+                   </property>
+                   <property name="sizePolicy">
+                    <sizepolicy hsizetype="Preferred" vsizetype="Minimum">
+                     <horstretch>0</horstretch>
+                     <verstretch>0</verstretch>
+                    </sizepolicy>
+                   </property>
+                   <property name="text">
+                    <string>🛜 WiFi   ❄️ AC   📺 TV   🍳 Dapur</string>
+                   </property>
+                   <property name="role" stdset="0">
+                    <string>muted</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <spacer name="sp50">
+                   <property name="orientation">
+                    <enum>Qt::Vertical</enum>
+                   </property>
+                   <property name="sizeType">
+                    <enum>QSizePolicy::Fixed</enum>
+                   </property>
+                   <property name="sizeHint" stdset="0">
+                    <size>
+                     <width>20</width>
+                     <height>8</height>
+                    </size>
+                   </property>
+                  </spacer>
+                 </item>
+                 <item>
+                  <widget class="QLabel" name="label138">
+                   <property name="minimumSize">
+                    <size>
+                     <width>0</width>
+                     <height>25</height>
+                    </size>
+                   </property>
+                   <property name="sizePolicy">
+                    <sizepolicy hsizetype="Preferred" vsizetype="Minimum">
+                     <horstretch>0</horstretch>
+                     <verstretch>0</verstretch>
+                    </sizepolicy>
+                   </property>
+                   <property name="text">
+                    <string>Rp 2.200.000 / bulan</string>
+                   </property>
+                   <property name="role" stdset="0">
+                    <string>price</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <spacer name="sp54">
+                   <property name="orientation">
+                    <enum>Qt::Vertical</enum>
+                   </property>
+                   <property name="sizeType">
+                    <enum>QSizePolicy::Fixed</enum>
+                   </property>
+                   <property name="sizeHint" stdset="0">
+                    <size>
+                     <width>20</width>
+                     <height>9</height>
+                    </size>
+                   </property>
+                  </spacer>
+                 </item>
+                 <item>
+                  <layout class="QHBoxLayout" name="ly51" stretch="0,0,0,1">
+                   <property name="spacing">
+                    <number>0</number>
+                   </property>
+                   <property name="leftMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="topMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="rightMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="bottomMargin">
+                    <number>0</number>
+                   </property>
+                   <item alignment="Qt::AlignVCenter">
+                    <widget class="QPushButton" name="btnDetail6">
+                     <property name="minimumSize">
+                      <size>
+                       <width>85</width>
+                       <height>41</height>
+                      </size>
+                     </property>
+                     <property name="maximumSize">
+                      <size>
+                       <width>16777215</width>
+                       <height>41</height>
+                      </size>
+                     </property>
+                     <property name="sizePolicy">
+                      <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+                       <horstretch>0</horstretch>
+                       <verstretch>0</verstretch>
+                      </sizepolicy>
+                     </property>
+                     <property name="cursor">
+                      <cursorShape>PointingHandCursor</cursorShape>
+                     </property>
+                     <property name="text">
+                      <string>Detail</string>
+                     </property>
+                     <property name="variant" stdset="0">
+                      <string>ghost</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <spacer name="sp52">
+                     <property name="orientation">
+                      <enum>Qt::Horizontal</enum>
+                     </property>
+                     <property name="sizeType">
+                      <enum>QSizePolicy::Fixed</enum>
+                     </property>
+                     <property name="sizeHint" stdset="0">
+                      <size>
+                       <width>8</width>
+                       <height>20</height>
+                      </size>
+                     </property>
+                    </spacer>
+                   </item>
+                   <item alignment="Qt::AlignVCenter">
+                    <widget class="QPushButton" name="btnSewa6">
+                     <property name="minimumSize">
+                      <size>
+                       <width>76</width>
+                       <height>39</height>
+                      </size>
+                     </property>
+                     <property name="maximumSize">
+                      <size>
+                       <width>16777215</width>
+                       <height>39</height>
+                      </size>
+                     </property>
+                     <property name="sizePolicy">
+                      <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+                       <horstretch>0</horstretch>
+                       <verstretch>0</verstretch>
+                      </sizepolicy>
+                     </property>
+                     <property name="cursor">
+                      <cursorShape>PointingHandCursor</cursorShape>
+                     </property>
+                     <property name="text">
+                      <string>Sewa</string>
+                     </property>
+                     <property name="variant" stdset="0">
+                      <string>primary</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <spacer name="sp53">
+                     <property name="orientation">
+                      <enum>Qt::Horizontal</enum>
+                     </property>
+                     <property name="sizeType">
+                      <enum>QSizePolicy::Expanding</enum>
+                     </property>
+                     <property name="sizeHint" stdset="0">
+                      <size>
+                       <width>10</width>
+                       <height>20</height>
+                      </size>
+                     </property>
+                    </spacer>
+                   </item>
+                  </layout>
+                 </item>
+                 <item>
+                  <spacer name="sp55">
+                   <property name="orientation">
+                    <enum>Qt::Vertical</enum>
+                   </property>
+                   <property name="sizeType">
+                    <enum>QSizePolicy::Expanding</enum>
+                   </property>
+                   <property name="sizeHint" stdset="0">
+                    <size>
+                     <width>20</width>
+                     <height>10</height>
+                    </size>
+                   </property>
+                  </spacer>
+                 </item>
+                </layout>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <spacer name="sp75">
+              <property name="orientation">
+               <enum>Qt::Vertical</enum>
+              </property>
+              <property name="sizeType">
+               <enum>QSizePolicy::Expanding</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>10</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </widget>
+          <property name="widgetResizable">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+       </layout>
       </widget>
      </widget>
-     <widget class="QFrame" name="roomCard5">
-      <property name="geometry">
-       <rect>
-        <x>320</x>
-        <y>320</y>
-        <width>331</width>
-        <height>300</height>
-       </rect>
-      </property>
-      <property name="card" stdset="0">
-       <string>white</string>
-      </property>
-      <widget class="QFrame" name="roomImg5">
-       <property name="geometry">
-        <rect>
-         <x>17</x>
-         <y>17</y>
-         <width>301</width>
-         <height>120</height>
-        </rect>
-       </property>
-       <property name="minimumSize">
-        <size>
-         <width>0</width>
-         <height>120</height>
-        </size>
-       </property>
-       <property name="card" stdset="0">
-        <string>roomimg</string>
-       </property>
-      </widget>
-      <widget class="QLabel" name="label127">
-       <property name="geometry">
-        <rect>
-         <x>17</x>
-         <y>182</y>
-         <width>176</width>
-         <height>17</height>
-        </rect>
-       </property>
-       <property name="text">
-        <string>🛜 WiFi   ❄️ AC   🚿 KM Dalam</string>
-       </property>
-       <property name="role" stdset="0">
-        <string>muted</string>
-       </property>
-      </widget>
-      <widget class="QLabel" name="label128">
-       <property name="geometry">
-        <rect>
-         <x>17</x>
-         <y>207</y>
-         <width>189</width>
-         <height>25</height>
-        </rect>
-       </property>
-       <property name="text">
-        <string>Rp 1.300.000 / bulan</string>
-       </property>
-       <property name="role" stdset="0">
-        <string>price</string>
-       </property>
-      </widget>
-      <widget class="QLabel" name="label123">
-       <property name="geometry">
-        <rect>
-         <x>18</x>
-         <y>146</y>
-         <width>163</width>
-         <height>21</height>
-        </rect>
-       </property>
-       <property name="text">
-        <string>Kamar B-05 • Deluxe</string>
-       </property>
-       <property name="role" stdset="0">
-        <string>roomname</string>
-       </property>
-      </widget>
-      <widget class="QLabel" name="label125">
-       <property name="geometry">
-        <rect>
-         <x>210</x>
-         <y>146</y>
-         <width>77</width>
-         <height>27</height>
-        </rect>
-       </property>
-       <property name="text">
-        <string>Tersedia</string>
-       </property>
-       <property name="alignment">
-        <set>Qt::AlignCenter</set>
-       </property>
-       <property name="role" stdset="0">
-        <string>chip_green</string>
-       </property>
-      </widget>
-      <widget class="QPushButton" name="btnDetail5">
-       <property name="geometry">
-        <rect>
-         <x>18</x>
-         <y>241</y>
-         <width>85</width>
-         <height>41</height>
-        </rect>
-       </property>
-       <property name="cursor">
-        <cursorShape>PointingHandCursor</cursorShape>
-       </property>
-       <property name="text">
-        <string>Detail</string>
-       </property>
-       <property name="variant" stdset="0">
-        <string>ghost</string>
-       </property>
-      </widget>
-      <widget class="QPushButton" name="btnSewa5">
-       <property name="geometry">
-        <rect>
-         <x>111</x>
-         <y>242</y>
-         <width>76</width>
-         <height>39</height>
-        </rect>
-       </property>
-       <property name="cursor">
-        <cursorShape>PointingHandCursor</cursorShape>
-       </property>
-       <property name="text">
-        <string>Sewa</string>
-       </property>
-       <property name="variant" stdset="0">
-        <string>primary</string>
-       </property>
-      </widget>
-     </widget>
-     <widget class="QFrame" name="roomCard3">
-      <property name="geometry">
-       <rect>
-        <x>670</x>
-        <y>1</y>
-        <width>281</width>
-        <height>300</height>
-       </rect>
-      </property>
-      <property name="card" stdset="0">
-       <string>white</string>
-      </property>
-      <widget class="QFrame" name="roomImg3">
-       <property name="geometry">
-        <rect>
-         <x>17</x>
-         <y>17</y>
-         <width>251</width>
-         <height>120</height>
-        </rect>
-       </property>
-       <property name="minimumSize">
-        <size>
-         <width>0</width>
-         <height>120</height>
-        </size>
-       </property>
-       <property name="card" stdset="0">
-        <string>roomimg</string>
-       </property>
-      </widget>
-      <widget class="QLabel" name="label107">
-       <property name="geometry">
-        <rect>
-         <x>17</x>
-         <y>182</y>
-         <width>176</width>
-         <height>17</height>
-        </rect>
-       </property>
-       <property name="text">
-        <string>🛜 WiFi   ❄️ AC   🚿 KM Dalam</string>
-       </property>
-       <property name="role" stdset="0">
-        <string>muted</string>
-       </property>
-      </widget>
-      <widget class="QLabel" name="label108">
-       <property name="geometry">
-        <rect>
-         <x>17</x>
-         <y>207</y>
-         <width>189</width>
-         <height>25</height>
-        </rect>
-       </property>
-       <property name="text">
-        <string>Rp 1.200.000 / bulan</string>
-       </property>
-       <property name="role" stdset="0">
-        <string>price</string>
-       </property>
-      </widget>
-      <widget class="QLabel" name="label103">
-       <property name="geometry">
-        <rect>
-         <x>18</x>
-         <y>146</y>
-         <width>164</width>
-         <height>21</height>
-        </rect>
-       </property>
-       <property name="text">
-        <string>Kamar A-03 • Deluxe</string>
-       </property>
-       <property name="role" stdset="0">
-        <string>roomname</string>
-       </property>
-      </widget>
-      <widget class="QLabel" name="label105">
-       <property name="geometry">
-        <rect>
-         <x>194</x>
-         <y>146</y>
-         <width>69</width>
-         <height>27</height>
-        </rect>
-       </property>
-       <property name="text">
-        <string>Disewa</string>
-       </property>
-       <property name="alignment">
-        <set>Qt::AlignCenter</set>
-       </property>
-       <property name="role" stdset="0">
-        <string>chip_orange</string>
-       </property>
-      </widget>
-      <widget class="QPushButton" name="btnDetail3">
-       <property name="geometry">
-        <rect>
-         <x>18</x>
-         <y>241</y>
-         <width>85</width>
-         <height>41</height>
-        </rect>
-       </property>
-       <property name="cursor">
-        <cursorShape>PointingHandCursor</cursorShape>
-       </property>
-       <property name="text">
-        <string>Detail</string>
-       </property>
-       <property name="variant" stdset="0">
-        <string>ghost</string>
-       </property>
-      </widget>
-      <widget class="QPushButton" name="btnSewa3">
-       <property name="geometry">
-        <rect>
-         <x>111</x>
-         <y>242</y>
-         <width>76</width>
-         <height>39</height>
-        </rect>
-       </property>
-       <property name="cursor">
-        <cursorShape>PointingHandCursor</cursorShape>
-       </property>
-       <property name="text">
-        <string>Sewa</string>
-       </property>
-       <property name="variant" stdset="0">
-        <string>primary</string>
-       </property>
-      </widget>
-     </widget>
-     <widget class="QFrame" name="roomCard1">
-      <property name="geometry">
-       <rect>
-        <x>1</x>
-        <y>1</y>
-        <width>303</width>
-        <height>300</height>
-       </rect>
-      </property>
-      <property name="card" stdset="0">
-       <string>white</string>
-      </property>
-      <widget class="QFrame" name="roomImg1">
-       <property name="geometry">
-        <rect>
-         <x>17</x>
-         <y>17</y>
-         <width>271</width>
-         <height>120</height>
-        </rect>
-       </property>
-       <property name="minimumSize">
-        <size>
-         <width>0</width>
-         <height>120</height>
-        </size>
-       </property>
-       <property name="card" stdset="0">
-        <string>roomimg</string>
-       </property>
-      </widget>
-      <widget class="QLabel" name="label87">
-       <property name="geometry">
-        <rect>
-         <x>17</x>
-         <y>182</y>
-         <width>182</width>
-         <height>17</height>
-        </rect>
-       </property>
-       <property name="text">
-        <string>🛜 WiFi   🌀 Kipas   🚿 KM Luar</string>
-       </property>
-       <property name="role" stdset="0">
-        <string>muted</string>
-       </property>
-      </widget>
-      <widget class="QLabel" name="label88">
-       <property name="geometry">
-        <rect>
-         <x>17</x>
-         <y>207</y>
-         <width>174</width>
-         <height>25</height>
-        </rect>
-       </property>
-       <property name="text">
-        <string>Rp 800.000 / bulan</string>
-       </property>
-       <property name="role" stdset="0">
-        <string>price</string>
-       </property>
-      </widget>
-      <widget class="QLabel" name="label83">
-       <property name="geometry">
-        <rect>
-         <x>18</x>
-         <y>146</y>
-         <width>178</width>
-         <height>21</height>
-        </rect>
-       </property>
-       <property name="text">
-        <string>Kamar A-01 • Standard</string>
-       </property>
-       <property name="role" stdset="0">
-        <string>roomname</string>
-       </property>
-      </widget>
-      <widget class="QLabel" name="label85">
-       <property name="geometry">
-        <rect>
-         <x>208</x>
-         <y>146</y>
-         <width>77</width>
-         <height>27</height>
-        </rect>
-       </property>
-       <property name="text">
-        <string>Tersedia</string>
-       </property>
-       <property name="alignment">
-        <set>Qt::AlignCenter</set>
-       </property>
-       <property name="role" stdset="0">
-        <string>chip_green</string>
-       </property>
-      </widget>
-      <widget class="QPushButton" name="btnDetail1">
-       <property name="geometry">
-        <rect>
-         <x>18</x>
-         <y>241</y>
-         <width>85</width>
-         <height>41</height>
-        </rect>
-       </property>
-       <property name="cursor">
-        <cursorShape>PointingHandCursor</cursorShape>
-       </property>
-       <property name="text">
-        <string>Detail</string>
-       </property>
-       <property name="variant" stdset="0">
-        <string>ghost</string>
-       </property>
-      </widget>
-      <widget class="QPushButton" name="btnSewa1">
-       <property name="geometry">
-        <rect>
-         <x>111</x>
-         <y>242</y>
-         <width>76</width>
-         <height>39</height>
-        </rect>
-       </property>
-       <property name="cursor">
-        <cursorShape>PointingHandCursor</cursorShape>
-       </property>
-       <property name="text">
-        <string>Sewa</string>
-       </property>
-       <property name="variant" stdset="0">
-        <string>primary</string>
-       </property>
-      </widget>
-     </widget>
-     <widget class="QFrame" name="roomCard6">
-      <property name="geometry">
-       <rect>
-        <x>670</x>
-        <y>317</y>
-        <width>281</width>
-        <height>300</height>
-       </rect>
-      </property>
-      <property name="card" stdset="0">
-       <string>white</string>
-      </property>
-      <widget class="QFrame" name="roomImg6">
-       <property name="geometry">
-        <rect>
-         <x>17</x>
-         <y>17</y>
-         <width>251</width>
-         <height>120</height>
-        </rect>
-       </property>
-       <property name="minimumSize">
-        <size>
-         <width>0</width>
-         <height>120</height>
-        </size>
-       </property>
-       <property name="card" stdset="0">
-        <string>roomimg</string>
-       </property>
-      </widget>
-      <widget class="QLabel" name="label137">
-       <property name="geometry">
-        <rect>
-         <x>17</x>
-         <y>182</y>
-         <width>200</width>
-         <height>17</height>
-        </rect>
-       </property>
-       <property name="text">
-        <string>🛜 WiFi   ❄️ AC   📺 TV   🍳 Dapur</string>
-       </property>
-       <property name="role" stdset="0">
-        <string>muted</string>
-       </property>
-      </widget>
-      <widget class="QLabel" name="label138">
-       <property name="geometry">
-        <rect>
-         <x>17</x>
-         <y>207</y>
-         <width>191</width>
-         <height>25</height>
-        </rect>
-       </property>
-       <property name="text">
-        <string>Rp 2.200.000 / bulan</string>
-       </property>
-       <property name="role" stdset="0">
-        <string>price</string>
-       </property>
-      </widget>
-      <widget class="QLabel" name="label133">
-       <property name="geometry">
-        <rect>
-         <x>18</x>
-         <y>146</y>
-         <width>132</width>
-         <height>21</height>
-        </rect>
-       </property>
-       <property name="text">
-        <string>Kamar C-01 • VIP</string>
-       </property>
-       <property name="role" stdset="0">
-        <string>roomname</string>
-       </property>
-      </widget>
-      <widget class="QLabel" name="label135">
-       <property name="geometry">
-        <rect>
-         <x>182</x>
-         <y>146</y>
-         <width>69</width>
-         <height>27</height>
-        </rect>
-       </property>
-       <property name="text">
-        <string>Disewa</string>
-       </property>
-       <property name="alignment">
-        <set>Qt::AlignCenter</set>
-       </property>
-       <property name="role" stdset="0">
-        <string>chip_orange</string>
-       </property>
-      </widget>
-      <widget class="QPushButton" name="btnSewa6">
-       <property name="geometry">
-        <rect>
-         <x>111</x>
-         <y>242</y>
-         <width>76</width>
-         <height>39</height>
-        </rect>
-       </property>
-       <property name="cursor">
-        <cursorShape>PointingHandCursor</cursorShape>
-       </property>
-       <property name="text">
-        <string>Sewa</string>
-       </property>
-       <property name="variant" stdset="0">
-        <string>primary</string>
-       </property>
-      </widget>
-      <widget class="QPushButton" name="btnDetail6">
-       <property name="geometry">
-        <rect>
-         <x>18</x>
-         <y>241</y>
-         <width>85</width>
-         <height>41</height>
-        </rect>
-       </property>
-       <property name="cursor">
-        <cursorShape>PointingHandCursor</cursorShape>
-       </property>
-       <property name="text">
-        <string>Detail</string>
-       </property>
-       <property name="variant" stdset="0">
-        <string>ghost</string>
-       </property>
-      </widget>
-     </widget>
-    </widget>
-   </widget>
-   <widget class="QLabel" name="label151">
-    <property name="geometry">
-     <rect>
-      <x>1110</x>
-      <y>20</y>
-      <width>76</width>
-      <height>110</height>
-     </rect>
-    </property>
-    <property name="minimumSize">
-     <size>
-      <width>76</width>
-      <height>110</height>
-     </size>
-    </property>
-    <property name="maximumSize">
-     <size>
-      <width>76</width>
-      <height>110</height>
-     </size>
-    </property>
-    <property name="text">
-     <string/>
-    </property>
-    <property name="pixmap">
-     <pixmap>../icon/mascot_4.png</pixmap>
-    </property>
-    <property name="scaledContents">
-     <bool>true</bool>
-    </property>
-   </widget>
-   <widget class="QLabel" name="label146">
-    <property name="geometry">
-     <rect>
-      <x>290</x>
-      <y>24</y>
-      <width>260</width>
-      <height>40</height>
-     </rect>
-    </property>
-    <property name="text">
-     <string>Katalog Kamar 🛏️</string>
-    </property>
-    <property name="role" stdset="0">
-     <string>title</string>
-    </property>
-   </widget>
-   <widget class="QLabel" name="label147">
-    <property name="geometry">
-     <rect>
-      <x>290</x>
-      <y>68</y>
-      <width>365</width>
-      <height>19</height>
-     </rect>
-    </property>
-    <property name="text">
-     <string>Temukan kamar yang pas, filter berdasarkan tipe dan harga.</string>
-    </property>
-    <property name="role" stdset="0">
-     <string>subtitle</string>
-    </property>
-   </widget>
+    </item>
+   </layout>
   </widget>
  </widget>
- <resources/>
- <connections/>
+ <customwidgets>
+  <customwidget>
+   <class>StyledContent</class>
+   <extends>QWidget</extends>
+   <header>ui.aspect_label</header>
+   <container>1</container>
+  </customwidget>
+ </customwidgets>
+ <resources />
+ <connections />
 </ui>

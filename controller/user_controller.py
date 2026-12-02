@@ -18,7 +18,9 @@ class UserController:
     @property
     def uid(self): return self.router.session['id_user']
     def page(self,key,ui_cls):
-        w=QMainWindow(); u=ui_cls(); u.setupUi(w); self.router.show_window(key,w)
+        w=QMainWindow(); u=ui_cls(); u.setupUi(w)
+        w.setMinimumSize(960,600); w.resize(1100,680)
+        self.router.show_window(key,w)
         for name,target in [('btnUserDashboard','user_dashboard'),('btnUserKatalog','user_katalog'),('btnUserPenyewaan','user_penyewaan'),('btnUserPembayaran','user_pembayaran'),('btnUserNotifikasi','user_notifikasi'),('btnUserProfil','user_profil')]: getattr(u,name).clicked.connect(lambda checked=False,t=target:self.router.open_page(t))
         u.btnUserLogout.clicked.connect(self.router.logout); return w,u
     def dashboard(self):

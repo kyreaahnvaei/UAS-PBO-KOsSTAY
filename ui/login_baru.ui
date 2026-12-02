@@ -6,14 +6,14 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>1320</width>
-    <height>780</height>
+    <width>940</width>
+    <height>600</height>
    </rect>
   </property>
   <property name="minimumSize">
    <size>
-    <width>1180</width>
-    <height>700</height>
+    <width>420</width>
+    <height>420</height>
    </size>
   </property>
   <property name="windowTitle">
@@ -103,332 +103,25 @@ QScrollBar::handle:vertical { background: #BFD6D1; border-radius: 5px; min-heigh
 QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }
 </string>
   </property>
-  <widget class="QWidget" name="centralwidget">
-   <property name="styleSheet">
-    <string notr="true">QWidget#centralwidget { background: qlineargradient(x1:0,y1:0,x2:1,y2:1, stop:0 #1B2735, stop:0.55 #0B5D73, stop:1 #12A87B); }</string>
-   </property>
-   <property name="login" stdset="0">
-    <string>1</string>
-   </property>
-   <widget class="QFrame" name="loginShell">
-    <property name="geometry">
-     <rect>
-      <x>130</x>
-      <y>70</y>
-      <width>1060</width>
-      <height>640</height>
-     </rect>
-    </property>
-    <property name="maximumSize">
-     <size>
-      <width>1060</width>
-      <height>640</height>
-     </size>
-    </property>
-    <layout class="QHBoxLayout" name="lay27" stretch="0,0">
-     <property name="spacing">
-      <number>0</number>
-     </property>
-     <property name="leftMargin">
-      <number>0</number>
-     </property>
-     <property name="topMargin">
-      <number>0</number>
-     </property>
-     <property name="rightMargin">
-      <number>0</number>
-     </property>
-     <property name="bottomMargin">
-      <number>0</number>
-     </property>
-     <item>
-      <widget class="QFrame" name="brandPanel">
-       <widget class="QLabel" name="label10">
-        <property name="geometry">
-         <rect>
-          <x>60</x>
-          <y>490</y>
-          <width>450</width>
-          <height>60</height>
-         </rect>
-        </property>
-        <property name="text">
-         <string>Cari, sewa, dan bayar kamar kos dengan mudah.</string>
-        </property>
-        <property name="alignment">
-         <set>Qt::AlignCenter</set>
-        </property>
-        <property name="wordWrap">
-         <bool>true</bool>
-        </property>
-        <property name="role" stdset="0">
-         <string>section</string>
-        </property>
-       </widget>
-       <widget class="QLabel" name="label7">
-        <property name="geometry">
-         <rect>
-          <x>210</x>
-          <y>260</y>
-          <width>167</width>
-          <height>230</height>
-         </rect>
-        </property>
-        <property name="minimumSize">
-         <size>
-          <width>167</width>
-          <height>230</height>
-         </size>
-        </property>
-        <property name="maximumSize">
-         <size>
-          <width>167</width>
-          <height>230</height>
-         </size>
-        </property>
-        <property name="text">
-         <string/>
-        </property>
-        <property name="pixmap">
-         <pixmap>../../../../../REDMI/Downloads/kostay ui terbaru/images/mascot_2.png</pixmap>
-        </property>
-        <property name="scaledContents">
-         <bool>true</bool>
-        </property>
-       </widget>
-       <widget class="QLabel" name="label12">
-        <property name="geometry">
-         <rect>
-          <x>210</x>
-          <y>560</y>
-          <width>161</width>
-          <height>35</height>
-         </rect>
-        </property>
-        <property name="text">
-         <string>💳 Bayar mudah</string>
-        </property>
-        <property name="alignment">
-         <set>Qt::AlignCenter</set>
-        </property>
-        <property name="role" stdset="0">
-         <string>chip_mint</string>
-        </property>
-       </widget>
-       <widget class="QLabel" name="label13">
-        <property name="geometry">
-         <rect>
-          <x>380</x>
-          <y>560</y>
-          <width>133</width>
-          <height>35</height>
-         </rect>
-        </property>
-        <property name="text">
-         <string>🔔 Pengingat</string>
-        </property>
-        <property name="alignment">
-         <set>Qt::AlignCenter</set>
-        </property>
-        <property name="role" stdset="0">
-         <string>chip_mint</string>
-        </property>
-       </widget>
-       <widget class="QLabel" name="label11">
-        <property name="geometry">
-         <rect>
-          <x>20</x>
-          <y>560</y>
-          <width>191</width>
-          <height>35</height>
-         </rect>
-        </property>
-        <property name="text">
-         <string>🏘️ Katalog lengkap</string>
-        </property>
-        <property name="alignment">
-         <set>Qt::AlignCenter</set>
-        </property>
-        <property name="role" stdset="0">
-         <string>chip_mint</string>
-        </property>
-       </widget>
-       <widget class="QLabel" name="label">
-        <property name="geometry">
-         <rect>
-          <x>100</x>
-          <y>30</y>
-          <width>321</width>
-          <height>441</height>
-         </rect>
-        </property>
-        <property name="pixmap">
-         <pixmap>../icon/mascot_6.png</pixmap>
-        </property>
-        <property name="mascot_6.png" stdset="0">
-         <pixmap/>
-        </property>
-       </widget>
-      </widget>
-     </item>
-     <item>
-      <widget class="QFrame" name="loginForm17">
-       <widget class="QLabel" name="lblWelcome">
-        <property name="geometry">
-         <rect>
-          <x>52</x>
-          <y>110</y>
-          <width>346</width>
-          <height>50</height>
-         </rect>
-        </property>
-        <property name="text">
-         <string>Selamat Datang !!</string>
-        </property>
-        <property name="role" stdset="0">
-         <string>title</string>
-        </property>
-       </widget>
-       <widget class="QLabel" name="label19">
-        <property name="geometry">
-         <rect>
-          <x>52</x>
-          <y>191</y>
-          <width>381</width>
-          <height>25</height>
-         </rect>
-        </property>
-        <property name="text">
-         <string>Masuk untuk menemukan kamar kos terbaikmu.</string>
-        </property>
-        <property name="role" stdset="0">
-         <string>subtitle</string>
-        </property>
-       </widget>
-       <widget class="QLabel" name="lblError">
-        <property name="geometry">
-         <rect>
-          <x>52</x>
-          <y>30</y>
-          <width>391</width>
-          <height>39</height>
-         </rect>
-        </property>
-        <property name="visible">
-         <bool>true</bool>
-        </property>
-        <property name="text">
-         <string/>
-        </property>
-        <property name="role" stdset="0">
-         <string>error</string>
-        </property>
-       </widget>
-       <widget class="QCheckBox" name="chkRemember">
-        <property name="geometry">
-         <rect>
-          <x>52</x>
-          <y>450</y>
-          <width>108</width>
-          <height>23</height>
-         </rect>
-        </property>
-        <property name="text">
-         <string>Ingat saya</string>
-        </property>
-       </widget>
-       <widget class="QPushButton" name="btnLogin">
-        <property name="geometry">
-         <rect>
-          <x>52</x>
-          <y>510</y>
-          <width>391</width>
-          <height>46</height>
-         </rect>
-        </property>
-        <property name="minimumSize">
-         <size>
-          <width>0</width>
-          <height>46</height>
-         </size>
-        </property>
-        <property name="cursor">
-         <cursorShape>PointingHandCursor</cursorShape>
-        </property>
-        <property name="text">
-         <string>Login</string>
-        </property>
-        <property name="variant" stdset="0">
-         <string>primary</string>
-        </property>
-       </widget>
-       <widget class="QLabel" name="label21">
-        <property name="geometry">
-         <rect>
-          <x>53</x>
-          <y>272</y>
-          <width>79</width>
-          <height>23</height>
-         </rect>
-        </property>
-        <property name="text">
-         <string>Username</string>
-        </property>
-        <property name="role" stdset="0">
-         <string>fieldlabel</string>
-        </property>
-       </widget>
-       <widget class="QLineEdit" name="txtUsername">
-        <property name="geometry">
-         <rect>
-          <x>53</x>
-          <y>301</y>
-          <width>391</width>
-          <height>49</height>
-         </rect>
-        </property>
-        <property name="placeholderText">
-         <string>👤  Masukkan username</string>
-        </property>
-       </widget>
-       <widget class="QLabel" name="label23">
-        <property name="geometry">
-         <rect>
-          <x>53</x>
-          <y>362</y>
-          <width>75</width>
-          <height>23</height>
-         </rect>
-        </property>
-        <property name="text">
-         <string>Password</string>
-        </property>
-        <property name="role" stdset="0">
-         <string>fieldlabel</string>
-        </property>
-       </widget>
-       <widget class="QLineEdit" name="txtPassword">
-        <property name="geometry">
-         <rect>
-          <x>53</x>
-          <y>391</y>
-          <width>391</width>
-          <height>49</height>
-         </rect>
-        </property>
-        <property name="echoMode">
-         <enum>QLineEdit::Password</enum>
-        </property>
-        <property name="placeholderText">
-         <string>🔒  Masukkan password</string>
-        </property>
-       </widget>
-      </widget>
-     </item>
-    </layout>
-   </widget>
-  </widget>
+  <widget class="QWidget" name="centralwidget"><property name="styleSheet"><string notr="true">QWidget#centralwidget { background: qlineargradient(x1:0,y1:0,x2:1,y2:1, stop:0 #1B2735, stop:0.55 #0B5D73, stop:1 #12A87B); }</string></property><property name="login" stdset="0"><string>1</string></property><layout class="QVBoxLayout" name="verticalLayout"><property name="spacing"><number>0</number></property><property name="leftMargin"><number>0</number></property><property name="topMargin"><number>0</number></property><property name="rightMargin"><number>0</number></property><property name="bottomMargin"><number>0</number></property><item><widget class="QScrollArea" name="scrollArea"><property name="styleSheet"><string notr="true">QScrollArea, QScrollArea &gt; QWidget, QWidget#scrollAreaWidgetContents { background: transparent; border: none; }
+QScrollBar:horizontal { background: transparent; height: 10px; }
+QScrollBar::handle:horizontal { background: rgba(255,255,255,0.45); border-radius: 5px; min-width: 30px; }
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width: 0; }
+QScrollBar::handle:vertical { background: rgba(255,255,255,0.45); }</string></property><property name="frameShape"><enum>QFrame::NoFrame</enum></property><property name="widgetResizable"><bool>true</bool></property><widget class="StyledContent" name="scrollAreaWidgetContents"><layout class="QVBoxLayout" name="contentLayout"><property name="spacing"><number>0</number></property><property name="leftMargin"><number>24</number></property><property name="topMargin"><number>24</number></property><property name="rightMargin"><number>24</number></property><property name="bottomMargin"><number>24</number></property><item alignment="Qt::AlignHCenter|Qt::AlignVCenter"><widget class="QFrame" name="loginShell"><property name="minimumSize"><size><width>560</width><height>500</height></size></property><property name="maximumSize"><size><width>1060</width><height>640</height></size></property><layout class="QHBoxLayout" name="lay27" stretch="5,6"><property name="spacing"><number>0</number></property><property name="leftMargin"><number>0</number></property><property name="topMargin"><number>0</number></property><property name="rightMargin"><number>0</number></property><property name="bottomMargin"><number>0</number></property><item><widget class="QFrame" name="brandPanel"><property name="minimumSize"><size><width>240</width><height>0</height></size></property><layout class="QVBoxLayout" name="brandLayout"><property name="spacing"><number>14</number></property><property name="leftMargin"><number>24</number></property><property name="topMargin"><number>28</number></property><property name="rightMargin"><number>24</number></property><property name="bottomMargin"><number>28</number></property><item><widget class="AspectLabel" name="lblMascot"><property name="sizePolicy"><sizepolicy hsizetype="Ignored" vsizetype="Expanding"><horstretch>0</horstretch><verstretch>1</verstretch></sizepolicy></property><property name="minimumSize"><size><width>120</width><height>120</height></size></property><property name="text"><string/></property><property name="pixmap"><pixmap>../icon/mascot_6.png</pixmap></property><property name="alignment"><set>Qt::AlignCenter</set></property></widget></item><item><widget class="QLabel" name="label10"><property name="text"><string>Cari, sewa, dan bayar kamar kos dengan mudah.</string></property><property name="role" stdset="0"><string>section</string></property><property name="alignment"><set>Qt::AlignCenter</set></property><property name="wordWrap"><bool>true</bool></property></widget></item></layout></widget></item><item><widget class="QFrame" name="loginForm17"><property name="minimumSize"><size><width>300</width><height>0</height></size></property><layout class="QVBoxLayout" name="formLayout"><property name="spacing"><number>0</number></property><property name="leftMargin"><number>44</number></property><property name="topMargin"><number>28</number></property><property name="rightMargin"><number>44</number></property><property name="bottomMargin"><number>28</number></property><item><widget class="QLabel" name="lblError"><property name="visible"><bool>false</bool></property><property name="text"><string/></property><property name="wordWrap"><bool>true</bool></property><property name="role" stdset="0"><string>error</string></property></widget></item><item><spacer name="vs1"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>0</height></size></property></spacer></item><item><widget class="QLabel" name="lblWelcome"><property name="text"><string>Selamat Datang !!</string></property><property name="role" stdset="0"><string>title</string></property><property name="wordWrap"><bool>true</bool></property></widget></item><item><spacer name="sp8_2665"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeType"><enum>QSizePolicy::Fixed</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>8</height></size></property></spacer></item><item><widget class="QLabel" name="label19"><property name="text"><string>Masuk untuk menemukan kamar kos terbaikmu.</string></property><property name="role" stdset="0"><string>subtitle</string></property><property name="wordWrap"><bool>true</bool></property></widget></item><item><spacer name="sp28_3709"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeType"><enum>QSizePolicy::Fixed</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>28</height></size></property></spacer></item><item><widget class="QLabel" name="label21"><property name="text"><string>Username</string></property><property name="role" stdset="0"><string>fieldlabel</string></property></widget></item><item><spacer name="sp6_2668"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeType"><enum>QSizePolicy::Fixed</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>6</height></size></property></spacer></item><item><widget class="QLineEdit" name="txtUsername"><property name="minimumSize"><size><width>0</width><height>46</height></size></property><property name="placeholderText"><string>👤  Masukkan username</string></property></widget></item><item><spacer name="sp16_4525"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeType"><enum>QSizePolicy::Fixed</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>16</height></size></property></spacer></item><item><widget class="QLabel" name="label23"><property name="text"><string>Password</string></property><property name="role" stdset="0"><string>fieldlabel</string></property></widget></item><item><spacer name="sp6_230"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeType"><enum>QSizePolicy::Fixed</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>6</height></size></property></spacer></item><item><widget class="QLineEdit" name="txtPassword"><property name="minimumSize"><size><width>0</width><height>46</height></size></property><property name="echoMode"><enum>QLineEdit::Password</enum></property><property name="placeholderText"><string>🔒  Masukkan password</string></property></widget></item><item><spacer name="sp14_9348"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeType"><enum>QSizePolicy::Fixed</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>14</height></size></property></spacer></item><item><widget class="QCheckBox" name="chkRemember"><property name="text"><string>Ingat saya</string></property></widget></item><item><spacer name="sp22_7155"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeType"><enum>QSizePolicy::Fixed</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>22</height></size></property></spacer></item><item><widget class="QPushButton" name="btnLogin"><property name="minimumSize"><size><width>0</width><height>46</height></size></property><property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property><property name="text"><string>Login</string></property><property name="variant" stdset="0"><string>primary</string></property><property name="default"><bool>true</bool></property></widget></item><item><spacer name="sp14_6989"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeType"><enum>QSizePolicy::Fixed</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>14</height></size></property></spacer></item><item><layout class="QHBoxLayout" name="registerRow"><property name="spacing"><number>4</number></property><property name="leftMargin"><number>0</number></property><property name="topMargin"><number>0</number></property><property name="rightMargin"><number>0</number></property><property name="bottomMargin"><number>0</number></property><item><spacer name="hsL"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>0</width><height>20</height></size></property></spacer></item><item><widget class="QLabel" name="lblNoAccount"><property name="text"><string>Belum punya akun?</string></property><property name="role" stdset="0"><string>muted</string></property></widget></item><item><widget class="QPushButton" name="btnRegister"><property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property><property name="text"><string>Daftar di sini</string></property><property name="flat"><bool>true</bool></property><property name="variant" stdset="0"><string>link</string></property></widget></item><item><spacer name="hsR"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>0</width><height>20</height></size></property></spacer></item></layout></item><item><spacer name="vs10"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>0</height></size></property></spacer></item></layout></widget></item></layout></widget></item></layout></widget></widget></item></layout></widget>
  </widget>
+ <customwidgets>
+  <customwidget>
+   <class>AspectLabel</class>
+   <extends>QLabel</extends>
+   <header>ui.aspect_label</header>
+  </customwidget>
+  <customwidget>
+   <class>StyledContent</class>
+   <extends>QWidget</extends>
+   <header>ui.aspect_label</header>
+   <container>1</container>
+  </customwidget>
+ </customwidgets>
  <resources/>
  <connections/>
 </ui>
