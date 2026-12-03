@@ -114,12 +114,45 @@ class AdminModel(BaseModel):
         finally:
             conn.close()
 
+   
+    
     def report(self, start_date, end_date, status='Semua'):
-        sql="SELECT s.id_penyewaan,u.nama,k.nama_kamar,s.tanggal_mulai,s.durasi_bulan,s.total_harga,s.status,COALESCE(SUM(CASE WHEN p.status='Lunas' THEN p.jumlah ELSE 0 END),0) pemasukan FROM penyewaan s JOIN users u ON s.id_user=u.id_user JOIN kamar k ON s.id_kamar=k.id_kamar LEFT JOIN pembayaran p ON p.id_penyewaan=s.id_penyewaan WHERE s.created_at BETWEEN %s AND DATE_ADD(%s,INTERVAL 1 DAY)"
-        params=[start_date,end_date]
-        if status!='Semua': sql += " AND s.status=%s"; params.append(status)
-        sql += " GROUP BY s.id_penyewaan ORDER BY s.created_at DESC"
-        return self.fetch_all(sql,tuple(params))
+        sql = """
+            SELECT
+                s.id_penyewaan,
+                u.nama,
+                k.nama_kamar,
+                s.tanggal_mulai,
+                s.durasi_bulan,
+                s.total_harga,
+                s.status,
+                LEAST(
+                    COALESCE(s.total_harga, 0),
+                    COALESCE((
+                        SELECT SUM(p.jumlah)
+                        FROM pembayaran p
+                        WHERE p.id_penyewaan = s.id_penyewaan
+                        AND p.status = 'Lunas'
+                    ), 0)
+                ) AS pemasukan
+            FROM penyewaan s
+            JOIN users u ON s.id_user = u.id_user
+            JOIN kamar k ON s.id_kamar = k.id_kamar
+            WHERE s.created_at >= %s
+            AND s.created_at < DATE_ADD(%s, INTERVAL 1 DAY)
+        """
+
+        params = [start_date, end_date]
+
+        if status != 'Semua':
+            sql += " AND s.status = %s"
+            params.append(status)
+
+        sql += " ORDER BY s.created_at DESC"
+
+        return self.fetch_all(sql, tuple(params))
+
+
 
     def send_notification(self, title, message, target='Semua User'):
         users=self.fetch_all("SELECT id_user FROM users WHERE role='user' AND aktif=1")

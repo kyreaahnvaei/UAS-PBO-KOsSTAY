@@ -78,23 +78,120 @@ class UserController:
         except Exception as e: error(w,e)
         return w
     def pembayaran(self):
-        w,u=self.page('user_pembayaran',Ui_Win_user_pembayaran)
+        w, u = self.page('user_pembayaran', Ui_Win_user_pembayaran)
         try:
-            rents=self.bayar.unpaid_rentals(self.uid); u.cmbPilihSewa.clear()
-            for r in rents: u.cmbPilihSewa.addItem(f"{r['nama_kamar']} (#{r['id_penyewaan']})",r['id_penyewaan'])
-            def amount():
-                r=next((x for x in rents if x['id_penyewaan']==u.cmbPilihSewa.currentData()),None); monthly=(r['total_harga']/max(1,r['durasi_bulan'])) if r else 0; u.lblJumlahBayar.setText('Rp {:,.0f}'.format(monthly).replace(',','.'))
-            u.cmbPilihSewa.currentIndexChanged.connect(amount); amount()
-            rows=self.bayar.list_user(self.uid); fill_table(u.tblRiwayatBayar,rows,[('id_pembayaran','ID'),('nama_kamar','Kamar'),('periode_bulan','Periode'),('tanggal_bayar','Tanggal'),('jumlah','Jumlah'),('metode','Metode'),('status','Status')])
+            rents = self.bayar.unpaid_rentals(self.uid)
+            payment_rows = self.bayar.list_user(self.uid)
+
+            u.cmbPilihSewa.clear()
+            for rental in rents:
+                u.cmbPilihSewa.addItem(
+                    f"{rental['nama_kamar']} (#{rental['id_penyewaan']})",
+                    rental['id_penyewaan']
+                )
+
+            def configure_period():
+                rent_id = u.cmbPilihSewa.currentData()
+                rental = next(
+                    (item for item in rents
+                     if item['id_penyewaan'] == rent_id),
+                    None
+                )
+
+                if not rental:
+                    u.spinPeriode.setRange(1, 1)
+                    u.spinPeriode.setValue(1)
+                    u.spinPeriode.setEnabled(False)
+                    u.btnBayar.setEnabled(False)
+                    u.lblJumlahBayar.setText('Rp 0')
+                    return
+
+                duration = int(rental['durasi_bulan'])
+                u.spinPeriode.setRange(1, duration)
+                u.spinPeriode.setEnabled(True)
+
+                rental_payments = [
+                    item for item in payment_rows
+                    if item['id_penyewaan'] == rent_id
+                ]
+                status_by_period = {
+                    int(item['periode_bulan']): item['status']
+                    for item in rental_payments
+                }
+
+                # Cari periode pertama yang belum Lunas.
+                next_period = 1
+                while (
+                    next_period <= duration
+                    and status_by_period.get(next_period) == 'Lunas'
+                ):
+                    next_period += 1
+
+                if next_period > duration:
+                    # Semua periode sudah lunas.
+                    u.spinPeriode.setValue(duration)
+                    u.spinPeriode.setEnabled(False)
+                    u.btnBayar.setEnabled(False)
+                else:
+                    u.spinPeriode.setValue(next_period)
+                    # Jika masih pending, tunggu validasi admin.
+                    u.btnBayar.setEnabled(
+                        status_by_period.get(next_period) != 'Menunggu Validasi'
+                    )
+
+                monthly_amount = rental['total_harga'] / max(1, duration)
+                u.lblJumlahBayar.setText(
+                    'Rp {:,.0f}'.format(monthly_amount).replace(',', '.')
+                )
+
             def pay():
                 try:
-                    rid=u.cmbPilihSewa.currentData()
-                    if rid is None: raise ValueError('Belum ada penyewaan yang dapat dibayar.')
-                    self.bayar.pay(self.uid,rid,u.spinPeriode.value(),u.cmbMetode.currentText()); info(w,'Pembayaran simulasi berhasil dicatat dan menunggu validasi admin.'); self.router.open_page('user_pembayaran')
-                except Exception as e: error(w,e)
+                    rent_id = u.cmbPilihSewa.currentData()
+                    if rent_id is None:
+                        raise ValueError(
+                            'Belum ada penyewaan yang dapat dibayar.'
+                        )
+
+                    self.bayar.pay(
+                        self.uid,
+                        rent_id,
+                        u.spinPeriode.value(),
+                        u.cmbMetode.currentText()
+                    )
+                    info(
+                        w,
+                        'Pembayaran simulasi berhasil dicatat. '
+                        'Silakan tunggu validasi admin.'
+                    )
+                    self.router.open_page('user_pembayaran')
+                except Exception as e:
+                    error(w, e)
+
+            rows = payment_rows
+            fill_table(
+                u.tblRiwayatBayar,
+                rows,
+                [
+                    ('id_pembayaran', 'ID'),
+                    ('nama_kamar', 'Kamar'),
+                    ('periode_bulan', 'Periode'),
+                    ('tanggal_bayar', 'Tanggal'),
+                    ('jumlah', 'Jumlah'),
+                    ('metode', 'Metode'),
+                    ('status', 'Status')
+                ]
+            )
+
+            u.cmbPilihSewa.currentIndexChanged.connect(
+                lambda _: configure_period()
+            )
             u.btnBayar.clicked.connect(pay)
-        except Exception as e: error(w,e)
+            configure_period()
+
+        except Exception as e:
+            error(w, e)
         return w
+
     def notifikasi(self):
         w,u=self.page('user_notifikasi',Ui_Win_user_notifikasi)
         try:
