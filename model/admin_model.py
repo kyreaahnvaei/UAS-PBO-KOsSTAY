@@ -34,12 +34,14 @@ class AdminModel(BaseModel):
 
     def dashboard_stats(self):
         kamar = self.fetch_one("""
-            SELECT
-                COUNT(*) AS total_kamar,
-                COALESCE(SUM(status = 'Terisi'), 0) AS terisi,
-                COALESCE(SUM(status = 'Tersedia'), 0) AS tersedia
+            SELECT COUNT(*) AS total_kamar,
+                   COALESCE(SUM(status = 'Tersedia'), 0) AS tersedia
             FROM kamar
         """)
+        # 1 kamar = 1 penyewa: kamar terisi = jumlah kamar yang punya penyewaan Aktif
+        terisi = int(self.fetch_one("SELECT COUNT(DISTINCT id_kamar) AS n FROM penyewaan WHERE status='Aktif'")['n'] or 0)
+        total = int(kamar['total_kamar'] or 0)
+        okupansi = round(terisi * 100 / total) if total else 0
 
         pembayaran = self.fetch_one("""
             SELECT
@@ -60,9 +62,10 @@ class AdminModel(BaseModel):
         """)
 
         return {
-            'total_kamar': kamar['total_kamar'],
-            'terisi': kamar['terisi'],
-            'tersedia': kamar['tersedia'],
+            'total_kamar': total,
+            'terisi': terisi,
+            'tersedia': int(kamar['tersedia'] or 0),
+            'okupansi': okupansi,
             'total_pembayaran': pembayaran['total_pembayaran'],
             'pending': pembayaran['pending'],
             'lunas': pembayaran['lunas'],

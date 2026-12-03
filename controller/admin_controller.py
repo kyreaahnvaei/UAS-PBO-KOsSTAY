@@ -37,6 +37,7 @@ class AdminController:
             # Statistik kamar
             u.label330.setText(str(s['total_kamar']))
             u.label335.setText(str(s['terisi']))
+            u.label336.setText(f"{s['okupansi']}% okupansi")   # >>> PERUBAHAN
             u.label331.setText(
                 f"{s['tersedia']} kamar tersedia"
             )
@@ -299,15 +300,16 @@ class AdminController:
         # Rentang awal: tanggal 1 bulan ini s/d hari ini (sebelumnya terkunci di 26/11/2026,
         # sehingga penyewaan/pembayaran terbaru tidak ikut terhitung).
         today=QDate.currentDate(); u.dateDari.setDate(QDate(today.year(),today.month(),1)); u.dateSampai.setDate(today)
-        u.cmbStatusLaporan.clear(); u.cmbStatusLaporan.addItems(['Semua Status','Menunggu Validasi','Aktif','Selesai','Dibatalkan'])
+        # >>> PERUBAHAN: pilihan status laporan disederhanakan jadi Aktif & Selesai
+        u.cmbStatusLaporan.clear(); u.cmbStatusLaporan.addItems(['Aktif','Selesai'])
         def load():
             try:
-                rows=self.model.report(u.dateDari.date().toString('yyyy-MM-dd'),u.dateSampai.date().toString('yyyy-MM-dd'),{'Semua Status':'Semua'}.get(u.cmbStatusLaporan.currentText(),u.cmbStatusLaporan.currentText()))
+                # >>> PERUBAHAN: tidak ada lagi opsi "Semua Status", jadi nilai combobox dipakai langsung
+                rows=self.model.report(u.dateDari.date().toString('yyyy-MM-dd'),u.dateSampai.date().toString('yyyy-MM-dd'),u.cmbStatusLaporan.currentText())
                 fill_table(u.tblLaporan,rows,[('id_penyewaan','ID'),('nama','Penyewa'),('nama_kamar','Kamar'),('tanggal_mulai','Mulai'),('durasi_bulan','Durasi'),('total_harga','Total'),('status','Status'),('pemasukan','Pemasukan')])
                 total=sum(float(x['pemasukan'] or 0) for x in rows); u.lblTotalMasukValue.setText('Rp {:,.0f}'.format(total).replace(',','.'))
             except Exception as e: error(w,e)
-        u.btnCariLaporan.clicked.connect(load); load(); return w
-        
+        u.btnCariLaporan.clicked.connect(load); load(); return w        
     def notifikasi(self):
         w,u=self.page('admin_notifikasi',Ui_Win_admin_notifikasi)
         u.cmbTujuan.clear(); u.cmbTujuan.addItem('Semua User','Semua User')

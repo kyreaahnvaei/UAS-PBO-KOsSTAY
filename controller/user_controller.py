@@ -1,4 +1,5 @@
 import calendar
+from PyQt5.QtWidgets import QMainWindow, QVBoxLayout, QHBoxLayout, QFrame, QLabel, QPushButton, QSpacerItem, QSizePolicy, QAbstractSpinBox
 from datetime import date, datetime
 from PyQt5.QtCore import Qt
 from PyQt5.QtGui import QPixmap
@@ -19,7 +20,7 @@ from controller.helpers import fill_table,info,error,confirm,rupiah,set_badge,no
 from controller.images import ImageCover
 from ui.assets import icon_path
 from ui import responsive
-from ui.responsive import make_elided
+from ui.responsive import make_elided, LabelFitter
 
 def _to_date(v):
     if isinstance(v,datetime): return v.date()
@@ -166,6 +167,12 @@ class UserController:
                 lay=u.roomImgDetail.layout(); lay.setContentsMargins(0,0,0,0); u.label162.hide(); lay.insertWidget(0,cover,1)
             else: cover.deleteLater()
             u.label172.setText(r['nama_kamar']+' • '+r['tipe']); u.label174.setText(r['status']); u.label176.setText('Rp {:,.0f} / bulan'.format(r['harga_per_bulan']).replace(',','.')); u.label170.setText(r.get('deskripsi') or '-'); u.label165.setText(r.get('fasilitas') or '-')
+
+            # --- Anti "gerak-gerak": ukuran font & tinggi kartu total dikunci, spinbox tanpa tombol panah
+            for f in u.lblTotalHarga.findChildren(LabelFitter): f.start=20; f.min=20; f._last=None; f.schedule()
+            u.cardTotalHarga.setFixedHeight(88)
+            u.spinDurasi.setButtonSymbols(QAbstractSpinBox.NoButtons); u.spinDurasi.setKeyboardTracking(False)
+
             def total(): u.lblTotalHarga.setText('Rp {:,.0f}'.format(int(r['harga_per_bulan'])*u.spinDurasi.value()).replace(',','.'))
             u.spinDurasi.valueChanged.connect(total); total()
             u.btnKembali.clicked.connect(lambda:self.router.open_page('user_katalog'))
@@ -195,9 +202,24 @@ class UserController:
             u.cmbPilihSewa.clear()
             for r in rents: u.cmbPilihSewa.addItem(f"{r['nama_kamar']} (#{r['id_penyewaan']}) - bulan ke-{r['periode']}",r['id_penyewaan'])
             def amount():
-                r=next((x for x in rents if x['id_penyewaan']==u.cmbPilihSewa.currentData()),None); monthly=(r['total_harga']/max(1,r['durasi_bulan'])) if r else 0; u.lblJumlahBayar.setText('Rp {:,.0f}'.format(monthly).replace(',','.'))
-            u.cmbPilihSewa.currentIndexChanged.connect(amount); amount()
-            rows=self.bayar.list_user(self.uid); fill_table(u.tblRiwayatBayar,rows,[('id_pembayaran','ID'),('nama_kamar','Kamar'),('periode_bulan','Periode'),('tanggal_bayar','Tanggal'),('jumlah','Jumlah'),('metode','Metode'),('status','Status')])
+                r=next((x for x in rents if x['id_penyewaan']==u.cmbPilihSewa.currentData()),None)
+                monthly=(r['total_harga']/max(1,r['durasi_bulan'])) if r else 0
+                u.lblJumlahBayar.setText('Rp {:,.0f}'.format(monthly).replace(',','.'))
+            u.cmbPilihSewa.currentIndexChanged.connect(amount)
+            rows=self.bayar.list_user(self.uid)
+            fill_table(u.tblRiwayatBayar,rows,[('id_pembayaran','ID'),('nama_kamar','Kamar'),('periode_bulan','Periode'),('tanggal_bayar','Tanggal'),('jumlah','Jumlah'),('metode','Metode'),('status','Status')])
+
+            # --- Tabel riwayat DIBESARKAN: tinggi menyesuaikan jumlah baris (semua baris, termasuk Lunas, terlihat)
+            u.tblRiwayatBayar.setMinimumHeight(min(480,max(320,46+46*len(rows))))
+            # --- Kartu "Bayar Tagihan" DIKECILKAN
+            u.cardBayar.layout().setContentsMargins(22,14,22,14)
+            u.cmbPilihSewa.setMinimumHeight(38); u.cmbPilihSewa.setMaximumHeight(38)
+            u.cmbMetode.setMinimumHeight(38); u.cmbMetode.setMaximumHeight(38)
+            u.cardJumlah.setFixedHeight(66); u.cardJumlah.layout().setContentsMargins(16,8,16,8)
+            u.lblJumlahBayar.setMinimumHeight(0); u.btnBayar.setFixedHeight(42)
+            for f in u.lblJumlahBayar.findChildren(LabelFitter): f.start=16; f.min=11; f._last=None; f.schedule()
+            amount()
+
             def pay():
                 try:
                     rid=u.cmbPilihSewa.currentData()
@@ -225,6 +247,12 @@ class UserController:
             u.label288.setText(p['nama']); u.label289.setText('@'+p['username']); u.label291.setText(aktif['nama_kamar'] if aktif else 'Belum menyewa')
             u.label285.setScaledContents(False); u.label285.setFixedSize(140,140); u.label285.setAlignment(Qt.AlignCenter)
             u.label285.setPixmap(QPixmap(icon_path('ic_profil.png')).scaled(120,120,Qt.KeepAspectRatio,Qt.SmoothTransformation))
+
+            # --- Luruskan kartu avatar: margin simetris, avatar di tengah, isi di tengah vertikal
+            lay=u.cardAvatar.layout(); lay.setContentsMargins(24,24,24,24)
+            lay.setAlignment(u.label285,Qt.AlignHCenter); lay.insertStretch(0,1)
+            u.label291.setMinimumWidth(150)
+
             u.txtProfNama.setText(p['nama']); u.txtProfUser.setText(p['username']); u.txtProfHp.setText(p.get('no_telepon') or '')
             u.btnProfBatal.clicked.connect(lambda:self.router.open_page('user_dashboard'))
             def save():

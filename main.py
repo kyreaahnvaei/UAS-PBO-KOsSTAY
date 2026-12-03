@@ -6,6 +6,7 @@ from controller.login_controller import LoginWindow
 from controller.admin_controller import AdminController
 from controller.user_controller import UserController
 from controller.register_controller import RegisterWindow  # <-- Tambahan import
+from PyQt5.QtCore import Qt
 
 class KosStayApp:
     def __init__(self):
@@ -16,6 +17,12 @@ class KosStayApp:
         self.session=user
         
     def show_window(self,key,window):
+        prev=getattr(self,'current',None)
+        if prev is not None and prev is not window and prev is not self.login_window and window is not self.login_window:
+            try:   # pakai posisi & ukuran window sebelumnya supaya tidak loncat
+                if prev.isMaximized(): window.setWindowState(window.windowState()|Qt.WindowMaximized)
+                else: window.setGeometry(prev.geometry())
+            except Exception: pass
         old=self.windows.get(key)
         if old and old is not window: old.close()
         self.windows[key]=window; window.show(); window.raise_()

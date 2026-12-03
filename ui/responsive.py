@@ -1,18 +1,3 @@
-"""Perbaikan tampilan yang dijalankan otomatis untuk setiap halaman.
-
-Dipisah dari file hasil generate (ui/*.py) supaya tetap aman walaupun UI
-di-generate ulang dari Qt Designer. Dipanggil lewat  apply(window)  di
-AdminController.page() dan UserController.page().
-
-Yang dibereskan:
-1. Ukuran minimum yang terlalu kaku (input lebar 768px, tombol lebar 160px,
-   kartu dengan tinggi minimum yang lebih kecil dari isinya) -> halaman jadi
-   bisa dikecilkan & di-scroll tanpa isi saling menimpa.
-2. Tabel: kolom otomatis pas dengan lebar tabel, header rata kiri (sejajar
-   dengan isi), tanpa kotak putus-putus (focus rect), baris terpilih jadi bold.
-3. Teks kartu statistik (mis. "Rp 1.200.000") otomatis mengecil bila kartu
-   sempit, jadi tidak terpotong.
-"""
 import traceback
 
 from PyQt5.QtCore import QEvent, QLocale, QObject, Qt, QTimer
@@ -247,10 +232,28 @@ def _style_lists(root):
         lst.setItemDelegate(SelectBoldDelegate(lst))
 
 
+# >>> PERUBAHAN: _tidy_sidebar dirapikan — tanpa rekursi, tanpa _fit_labels di dalamnya
+def _tidy_sidebar(root):
+    """Sembunyikan teks 'Menu setelah login' dan rapikan badge ADMIN/USER
+    (tengah di bawah logo)."""
+    for lbl in root.findChildren(QLabel):
+        text = lbl.text().strip().lower()
+        if text == "menu setelah login":
+            lbl.hide()
+        elif lbl.property("role") == "roleBadge":
+            lbl.setAlignment(Qt.AlignCenter)
+            lbl.setMinimumWidth(110)
+            parent = lbl.parentWidget()
+            if parent is not None and parent.layout() is not None:
+                parent.layout().setAlignment(lbl, Qt.AlignHCenter)
+
+
+# >>> PERUBAHAN: guard agar LabelFitter tidak terpasang ganda bila apply() dipanggil ulang
 def _fit_labels(root):
     for lbl in root.findChildren(QLabel):
         role = lbl.property("role")
-        if role in _FIT_ROLES:
+        if role in _FIT_ROLES and not lbl.property("_fitterInstalled"):
+            lbl.setProperty("_fitterInstalled", True)
             LabelFitter(lbl, *_FIT_ROLES[role])
 
 
@@ -262,6 +265,7 @@ def apply(window):
         _relax_sizes(root)
         _style_tables(root)
         _style_lists(root)
-        _fit_labels(root)
+        _tidy_sidebar(root)   # >>> PERUBAHAN: dipanggil sekali dari sini
+        _fit_labels(root)     # >>> PERUBAHAN: tetap sekali, setelah sidebar
     except Exception:  # jangan sampai perbaikan tampilan menjatuhkan aplikasi
         traceback.print_exc()
