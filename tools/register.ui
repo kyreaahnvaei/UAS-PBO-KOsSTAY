@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>RegisterWindow</class>
+ <widget class="QWidget" name="RegisterWindow">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>940</width><height>740</height></rect>
+  </property>
+  <property name="minimumSize">
+   <size><width>900</width><height>720</height></size>
+  </property>
+  <property name="windowTitle">
+   <string>KOSTAY - Registrasi</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QWidget#RegisterWindow {
+  background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #0B4A66, stop:0.5 #0F6A78, stop:1 #12A37A);
+}
+QFrame#card { background: #FFFFFF; border-radius: 28px; }
+QFrame#leftPanel {
+  background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #E6F7F2, stop:1 #CDEEF0);
+  border-top-left-radius: 28px; border-bottom-left-radius: 28px;
+  border-top-right-radius: 0px; border-bottom-right-radius: 0px;
+}
+QFrame#rightPanel { background: transparent; }
+QLabel { font-family: "Poppins", "Segoe UI"; background: transparent; }
+QLabel#lblMascot { background: transparent; }
+QLabel#lblCaption { color: #14233B; font-size: 15px; font-weight: 700; }
+QLabel#lblTitle { color: #14233B; font-size: 28px; font-weight: 800; }
+QLabel#lblSubtitle { color: #5E6E86; font-size: 13px; }
+QLabel#lblNama, QLabel#lblUsername, QLabel#lblEmail, QLabel#lblHp, QLabel#lblPw, QLabel#lblPw2 {
+  color: #14233B; font-size: 12px; font-weight: 600;
+}
+QLabel#lblEmail, QLabel#lblHp, QLabel#lblPw, QLabel#lblPw2 { padding-top: 8px; }
+QLabel#lblLogin { color: #5E6E86; font-size: 12px; }
+QLineEdit {
+  font-family: "Poppins", "Segoe UI"; font-size: 12px; color: #14233B;
+  background: #F9FFFE; border: 1.5px solid #CFE3E3; border-radius: 14px;
+  padding: 0px 14px; min-height: 42px;
+}
+QLineEdit:focus { border: 1.5px solid #14A87A; }
+QCheckBox { font-family: "Poppins", "Segoe UI"; font-size: 12px; color: #5E6E86; spacing: 10px; }
+QCheckBox::indicator { width: 20px; height: 20px; border: 1.5px solid #14A87A; border-radius: 6px; background: #FFFFFF; }
+QCheckBox::indicator:checked { background: #12A37A; }
+QPushButton#btnDaftar {
+  font-family: "Poppins", "Segoe UI"; font-size: 14px; font-weight: 700; color: #FFFFFF;
+  border: none; border-radius: 14px; min-height: 48px;
+  background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #0F5F78, stop:1 #12A37A);
+}
+QPushButton#btnDaftar:hover {
+  background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #0C4F65, stop:1 #0E8F6B);
+}
+QPushButton#btnDaftar:pressed { background: #0C4F65; }</string>
+  </property>
+  <layout class="QVBoxLayout" name="rootLayout">
+   <property name="leftMargin"><number>50</number></property>
+   <property name="topMargin"><number>50</number></property>
+   <property name="rightMargin"><number>50</number></property>
+   <property name="bottomMargin"><number>50</number></property>
+   <item>
+    <widget class="QFrame" name="card">
+     <property name="maximumSize">
+      <size><width>1000</width><height>760</height></size>
+     </property>
+     <layout class="QHBoxLayout" name="cardLayout">
+      <property name="spacing"><number>0</number></property>
+      <property name="leftMargin"><number>0</number></property>
+      <property name="topMargin"><number>0</number></property>
+      <property name="rightMargin"><number>0</number></property>
+      <property name="bottomMargin"><number>0</number></property>
+      <item>
+       <widget class="QFrame" name="leftPanel">
+        <property name="minimumSize"><size><width>300</width><height>0</height></size></property>
+        <property name="maximumSize"><size><width>300</width><height>16777215</height></size></property>
+        <layout class="QVBoxLayout" name="leftLayout">
+         <property name="leftMargin"><number>24</number></property>
+         <property name="topMargin"><number>30</number></property>
+         <property name="rightMargin"><number>24</number></property>
+         <property name="bottomMargin"><number>30</number></property>
+         <item>
+          <spacer name="spTopLeft">
+           <property name="orientation"><enum>Qt::Vertical</enum></property>
+           <property name="sizeHint" stdset="0"><size><width>20</width><height>20</height></size></property>
+          </spacer>
+         </item>
+         <item alignment="Qt::AlignHCenter">
+          <widget class="QLabel" name="lblMascot">
+           <property name="minimumSize"><size><width>232</width><height>375</height></size></property>
+           <property name="maximumSize"><size><width>232</width><height>375</height></size></property>
+           <property name="text"><string/></property>
+           <property name="pixmap"><pixmap>mascot.png</pixmap></property>
+           <property name="scaledContents"><bool>true</bool></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="lblCaption">
+           <property name="text"><string>Gabung sekarang dan temukan kamar kos impianmu</string></property>
+           <property name="alignment"><set>Qt::AlignCenter</set></property>
+           <property name="wordWrap"><bool>true</bool></property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="spBottomLeft">
+           <property name="orientation"><enum>Qt::Vertical</enum></property>
+           <property name="sizeHint" stdset="0"><size><width>20</width><height>20</height></size></property>
+          </spacer>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QFrame" name="rightPanel">
+        <layout class="QVBoxLayout" name="rightLayout">
+         <property name="spacing"><number>0</number></property>
+         <property name="leftMargin"><number>40</number></property>
+         <property name="topMargin"><number>30</number></property>
+         <property name="rightMargin"><number>40</number></property>
+         <property name="bottomMargin"><number>24</number></property>
+         <item>
+          <widget class="QLabel" name="lblTitle">
+           <property name="text"><string>Buat Akun Baru</string></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="lblSubtitle">
+           <property name="text"><string>Daftar gratis untuk mulai mencari dan menyewa kamar kos.</string></property>
+           <property name="wordWrap"><bool>true</bool></property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="spForm">
+           <property name="orientation"><enum>Qt::Vertical</enum></property>
+           <property name="sizeType"><enum>QSizePolicy::Fixed</enum></property>
+           <property name="sizeHint" stdset="0"><size><width>20</width><height>14</height></size></property>
+          </spacer>
+         </item>
+         <item>
+          <layout class="QGridLayout" name="formGrid">
+           <property name="horizontalSpacing"><number>16</number></property>
+           <property name="verticalSpacing"><number>6</number></property>
+           <item row="0" column="0"><widget class="QLabel" name="lblNama"><property name="text"><string>Nama Lengkap</string></property></widget></item>
+           <item row="0" column="1"><widget class="QLabel" name="lblUsername"><property name="text"><string>Username</string></property></widget></item>
+           <item row="1" column="0"><widget class="QLineEdit" name="inputNama"><property name="placeholderText"><string>Nama lengkap</string></property></widget></item>
+           <item row="1" column="1"><widget class="QLineEdit" name="inputUsername"><property name="placeholderText"><string>Pilih username</string></property></widget></item>
+           <item row="2" column="0"><widget class="QLabel" name="lblEmail"><property name="text"><string>Email</string></property></widget></item>
+           <item row="2" column="1"><widget class="QLabel" name="lblHp"><property name="text"><string>No. HP</string></property></widget></item>
+           <item row="3" column="0"><widget class="QLineEdit" name="inputEmail"><property name="placeholderText"><string>nama@email.com</string></property></widget></item>
+           <item row="3" column="1"><widget class="QLineEdit" name="inputHp"><property name="placeholderText"><string>08xxxxxxxxxx</string></property></widget></item>
+           <item row="4" column="0"><widget class="QLabel" name="lblPw"><property name="text"><string>Password</string></property></widget></item>
+           <item row="4" column="1"><widget class="QLabel" name="lblPw2"><property name="text"><string>Konfirmasi Password</string></property></widget></item>
+           <item row="5" column="0">
+            <widget class="QLineEdit" name="inputPassword">
+             <property name="echoMode"><enum>QLineEdit::Password</enum></property>
+             <property name="placeholderText"><string>Min. 8 karakter</string></property>
+            </widget>
+           </item>
+           <item row="5" column="1">
+            <widget class="QLineEdit" name="inputPassword2">
+             <property name="echoMode"><enum>QLineEdit::Password</enum></property>
+             <property name="placeholderText"><string>Ulangi password</string></property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <spacer name="spCheck">
+           <property name="orientation"><enum>Qt::Vertical</enum></property>
+           <property name="sizeType"><enum>QSizePolicy::Fixed</enum></property>
+           <property name="sizeHint" stdset="0"><size><width>20</width><height>14</height></size></property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QCheckBox" name="chkSetuju">
+           <property name="text"><string>Saya menyetujui Syarat &amp;&amp; Ketentuan dan Kebijakan Privasi KOSTAY.</string></property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="spBtn">
+           <property name="orientation"><enum>Qt::Vertical</enum></property>
+           <property name="sizeType"><enum>QSizePolicy::Fixed</enum></property>
+           <property name="sizeHint" stdset="0"><size><width>20</width><height>14</height></size></property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnDaftar">
+           <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+           <property name="text"><string>Daftar</string></property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="spLogin">
+           <property name="orientation"><enum>Qt::Vertical</enum></property>
+           <property name="sizeHint" stdset="0"><size><width>20</width><height>14</height></size></property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QLabel" name="lblLogin">
+           <property name="text"><string>Sudah punya akun? &lt;a href=&quot;#login&quot; style=&quot;color:#08805F; font-weight:700; text-decoration:none;&quot;&gt;Masuk di sini&lt;/a&gt;</string></property>
+           <property name="textFormat"><enum>Qt::RichText</enum></property>
+           <property name="alignment"><set>Qt::AlignCenter</set></property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

@@ -1,0 +1,235 @@
+import calendar
+from datetime import date, datetime
+from PyQt5.QtCore import Qt
+from PyQt5.QtGui import QPixmap
+from PyQt5.QtWidgets import QMainWindow, QVBoxLayout, QHBoxLayout, QFrame, QLabel, QPushButton, QSpacerItem, QSizePolicy
+from ui.user_dashboard import Ui_Win_user_dashboard
+from ui.user_katalog import Ui_Win_user_katalog
+from ui.user_detail_kamar import Ui_Win_user_detail_kamar
+from ui.user_penyewaan import Ui_Win_user_penyewaan
+from ui.user_pembayaran import Ui_Win_user_pembayaran
+from ui.user_notifikasi import Ui_Win_user_notifikasi
+from ui.user_profil import Ui_Win_user_profil
+from model.kamar_model import KamarModel
+from model.user_model import UserModel
+from model.penyewaan_model import PenyewaanModel
+from model.pembayaran_model import PembayaranModel
+from model.notifikasi_model import NotifikasiModel
+from controller.helpers import fill_table,info,error,confirm,rupiah,set_badge,notice
+from controller.images import ImageCover
+from ui.assets import icon_path
+from ui import responsive
+from ui.responsive import make_elided
+
+def _to_date(v):
+    if isinstance(v,datetime): return v.date()
+    if isinstance(v,date): return v
+    return datetime.strptime(str(v)[:10],'%Y-%m-%d').date()
+
+def _add_months(d,n):
+    m=d.month-1+n; y=d.year+m//12; m=m%12+1
+    return date(y,m,min(d.day,calendar.monthrange(y,m)[1]))
+
+def pesan_status(status):
+    """Teks pop-up bila user mencoba menyewa kamar yang tidak berstatus Tersedia."""
+    return {'Terisi':'Maaf, kamar ini sudah terisi.',
+            'Dipesan':'Maaf, kamar ini sedang dipesan penghuni lain.',
+            'Perbaikan':'Maaf, kamar ini sedang dalam perbaikan.'}.get(status,'Maaf, kamar ini sedang tidak tersedia.')
+
+def dialog_status(parent,status):
+    """Dialog bertema untuk kamar yang tidak bisa disewa (Terisi / Perbaikan / Dipesan)."""
+    judul,ikon={'Terisi':('Kamar Sudah Terisi','🔒'),'Perbaikan':('Kamar Sedang Diperbaiki','🛠️'),'Dipesan':('Kamar Sedang Dipesan','⏳')}.get(status,('Kamar Tidak Tersedia','🚫'))
+    notice(parent,judul,pesan_status(status)+'\nSilakan pilih kamar lain yang berstatus Tersedia.',ikon)
+
+def _fmt(d): return d.strftime('%d/%m/%Y')
+
+class UserController:
+    def __init__(self,router): self.router=router; self.kamar=KamarModel(); self.user=UserModel(); self.sewa=PenyewaanModel(); self.bayar=PembayaranModel(); self.notif=NotifikasiModel(); self.selected_room=None
+    @property
+    def uid(self): return self.router.session['id_user']
+    def page(self,key,ui_cls):
+        w=QMainWindow(); u=ui_cls(); u.setupUi(w)
+        w.setMinimumSize(960,600); w.resize(1100,680)
+        responsive.apply(w)
+        self.router.show_window(key,w)
+        for name,target in [('btnUserDashboard','user_dashboard'),('btnUserKatalog','user_katalog'),('btnUserPenyewaan','user_penyewaan'),('btnUserPembayaran','user_pembayaran'),('btnUserNotifikasi','user_notifikasi'),('btnUserProfil','user_profil')]: getattr(u,name).clicked.connect(lambda checked=False,t=target:self.router.open_page(t))
+        u.btnUserLogout.clicked.connect(self.router.logout)
+        try: set_badge(u.btnUserNotifikasi,self.notif.count_unread(self.uid))   # angka notifikasi belum dibaca
+        except Exception: pass
+        return w,u
+    def dashboard(self):
+        w,u=self.page('user_dashboard',Ui_Win_user_dashboard)
+        try:
+            sess=self.router.session or {}
+            if sess.get('nama'): u.label63.setText('Halo, %s!'%sess['nama'])
+            rows=self.sewa.list_user(self.uid); active=[r for r in rows if r['status']=='Aktif']; pending=[r for r in rows if r['status']=='Menunggu Validasi']
+            today=date.today()
+            # --- Kartu 1: kamar disewa
+            u.label30.setText(str(len(active))); u.label31.setText(active[0]['nama_kamar'] if active else 'Belum ada kamar aktif')
+            # --- Kartu 2: tagihan aktif (dari database; kosong bila belum ada sewa)
+            bill=self.bayar.next_bill(self.uid)
+            if bill:
+                due=_add_months(_to_date(bill['mulai']),bill['periode']-1)
+                u.label35.setText(rupiah(bill['jumlah'])); u.label36.setText('Jatuh tempo '+_fmt(due))
+            else:
+                u.label35.setText('Rp 0'); u.label36.setText('Tidak ada tagihan')
+            # --- Kartu 3: notifikasi
+            notes=self.notif.list_user(self.uid); unread=[n for n in notes if not n['dibaca']]; u.label40.setText(str(len(unread))); u.listNotifMini.clear()
+            for n in notes[:4]: u.listNotifMini.addItem(n['judul'])
+            # --- Kartu 4 + panel Penyewaan Aktif
+            if active:
+                r=active[0]; start=_to_date(r['tanggal_mulai']); dur=int(r['durasi_bulan']); end=_add_months(start,dur)
+                elapsed=(today.year-start.year)*12+(today.month-start.month)-(1 if today.day<start.day else 0)
+                elapsed=max(0,min(dur,elapsed)); sisa=dur-elapsed
+                u.label45.setText('%d Bulan'%sisa); u.label46.setText('Berakhir '+_fmt(end))
+                u.label51.setText(r['nama_kamar']+' • '+r['tipe']); u.label52.setText(f"Mulai {_fmt(start)} | Status: {r['status']}")
+                u.progSewa.setValue(int(elapsed*100/max(1,dur))); u.label53.setText(f'Masa sewa berjalan {elapsed} dari {dur} bulan')
+            else:
+                u.label45.setText('0 Bulan'); u.label46.setText('Belum ada sewa aktif'); u.progSewa.setValue(0)
+                if pending:
+                    r=pending[0]; u.label51.setText(r['nama_kamar']+' • '+r['tipe']); u.label52.setText('Menunggu validasi pembayaran oleh admin.')
+                    u.label53.setText('Masa sewa belum dimulai')
+                else:
+                    u.label51.setText('Belum ada penyewaan aktif'); u.label52.setText('Silakan pilih kamar di katalog.'); u.label53.setText('Belum ada masa sewa berjalan')
+            u.btnBayarTagihan.clicked.connect(lambda:self.router.open_page('user_pembayaran')); u.btnLihatRiwayat.clicked.connect(lambda:self.router.open_page('user_penyewaan'))
+        except Exception as e: error(w,e)
+        return w
+    def _make_room_card(self,u,n):
+        """Buat kartu kamar ke-n (n>6) dengan struktur & gaya sama seperti kartu desain."""
+        grid=u.scrollInner144
+        card=QFrame(grid); card.setObjectName('roomCard%d'%n); card.setMinimumHeight(300); card.setProperty('card','white')
+        lay=QVBoxLayout(card); lay.setContentsMargins(17,17,16,18); lay.setSpacing(0)
+        img=QFrame(card); img.setObjectName('roomImg%d'%n); img.setMinimumHeight(120); img.setMaximumHeight(120); img.setProperty('card','roomimg'); lay.addWidget(img)
+        lay.addSpacing(9)
+        row=QHBoxLayout(); row.setContentsMargins(0,0,0,0); row.setSpacing(12)
+        name=QLabel(card); name.setMinimumHeight(21); name.setProperty('role','roomname'); status=QLabel(card); status.setMinimumSize(77,27); status.setMaximumHeight(27); status.setAlignment(Qt.AlignCenter); status.setProperty('role','chip_green')
+        row.addWidget(name,1,Qt.AlignVCenter); row.addWidget(status,0,Qt.AlignVCenter); lay.addLayout(row); lay.addSpacing(9)
+        fac=QLabel(card); fac.setMinimumHeight(17); fac.setProperty('role','muted'); lay.addWidget(fac); lay.addSpacing(8)
+        price=QLabel(card); price.setMinimumHeight(25); price.setProperty('role','price'); lay.addWidget(price); lay.addSpacing(9)
+        brow=QHBoxLayout(); brow.setContentsMargins(0,0,0,0); brow.setSpacing(8)
+        bd=QPushButton('Detail',card); bd.setMinimumSize(85,41); bd.setMaximumHeight(41); bd.setCursor(Qt.PointingHandCursor); bd.setProperty('variant','ghost')
+        bs=QPushButton('Sewa',card); bs.setMinimumSize(76,39); bs.setMaximumHeight(39); bs.setCursor(Qt.PointingHandCursor); bs.setProperty('variant','primary')
+        brow.addWidget(bd,0,Qt.AlignVCenter); brow.addWidget(bs,0,Qt.AlignVCenter); brow.addStretch(1); lay.addLayout(brow); lay.addStretch(1)
+        setattr(u,'roomCard%d'%n,card); setattr(u,'roomImg%d'%n,img)
+        return {'frame':card,'img':img,'name':name,'fac':fac,'price':price,'status':status,'detail':bd,'sewa':bs}
+    def katalog(self):
+        w,u=self.page('user_katalog',Ui_Win_user_katalog)
+        base=[(1,'roomCard1','label83','label88','label85','btnDetail1','btnSewa1'),(2,'roomCard2','label93','label98','label95','btnDetail2','btnSewa2'),(3,'roomCard3','label103','label108','label105','btnDetail3','btnSewa3'),(4,'roomCard4','label113','label118','label115','btnDetail4','btnSewa4'),(5,'roomCard5','label123','label128','label125','btnDetail5','btnSewa5'),(6,'roomCard6','label133','label138','label135','btnDetail6','btnSewa6')]
+        cards=[]
+        for n,frame,nm,price,status,detail,sewa in base:
+            cards.append({'frame':getattr(u,frame),'img':getattr(u,'roomImg%d'%n),'name':getattr(u,nm),'fac':getattr(u,'label%d'%(int(nm[5:])+4)),'price':getattr(u,price),'status':getattr(u,status),'detail':getattr(u,detail),'sewa':getattr(u,sewa)})
+        def attach_cover(c):
+            frame=c['img']; lay=frame.layout() or QVBoxLayout(frame); lay.setContentsMargins(0,0,0,0)
+            c['cover']=ImageCover(frame,radius=14); lay.addWidget(c['cover']); make_elided(c['fac'])
+        for c in cards: attach_cover(c)
+        grid=u.scrollInner144
+        def ensure_cards(total):
+            added=False
+            while len(cards)<total:
+                c=self._make_room_card(u,len(cards)+1); attach_cover(c); cards.append(c); added=True
+            if added:
+                grid._cards=[]; grid._cols=0; grid._update_cols()   # susun ulang grid dengan kartu baru
+        state={'first':True}
+        def load():
+            try:
+                if state['first']:   # batas harga awal mengikuti kamar termahal agar tidak ada kamar yang tersembunyi
+                    state['first']=False; top=self.kamar.fetch_one("SELECT MAX(harga_per_bulan) AS m FROM kamar")
+                    if top and top['m']: u.spinHargaMax.setValue(max(u.spinHargaMax.value(),int(-(-int(top['m'])//100000)*100000)))
+                rooms=self.kamar.katalog({'Semua Tipe':'Semua'}.get(u.cmbFilterTipe.currentText(),u.cmbFilterTipe.currentText()),u.spinHargaMin.value(),u.spinHargaMax.value())
+                ensure_cards(len(rooms))
+                for idx,c in enumerate(cards):
+                    c['frame'].setVisible(idx<len(rooms))
+                    if idx<len(rooms):
+                        r=rooms[idx]; c['cover'].set_image(r.get('gambar'))
+                        c['fac'].setText('  •  '.join(x.strip() for x in (r.get('fasilitas') or '-').split(',') if x.strip()) or '-')
+                        c['name'].setText(r['nama_kamar']+' • '+r['tipe']); c['price'].setText('Rp {:,.0f} / bulan'.format(r['harga_per_bulan']).replace(',','.')); c['status'].setText(r['status'])
+                        ok=r['status']=='Tersedia'; c['status'].setProperty('role','chip_green' if ok else 'chip_orange')
+                        c['status'].style().unpolish(c['status']); c['status'].style().polish(c['status'])
+                        for key in ('detail','sewa'):
+                            button=c[key]
+                            try: button.clicked.disconnect()
+                            except TypeError: pass
+                        c['detail'].clicked.connect(lambda checked=False,rid=r['id_kamar']:self.detail(rid))
+                        def klik_sewa(checked=False,rid=r['id_kamar'],st=r['status']):
+                            if st!='Tersedia': dialog_status(w,st)   # pop-up: terisi / perbaikan / dipesan
+                            else: self.detail(rid)
+                        c['sewa'].clicked.connect(klik_sewa)
+            except Exception as e: error(w,e)
+        u.btnFilter.clicked.connect(load); u.btnResetFilter.clicked.connect(lambda:(u.spinHargaMin.setValue(0),u.spinHargaMax.setValue(10000000),u.cmbFilterTipe.setCurrentIndex(0),load())); load(); return w
+    def detail(self,room_id):
+        self.selected_room=room_id; w,u=self.page('user_detail_kamar',Ui_Win_user_detail_kamar)
+        try:
+            r=self.kamar.detail(room_id)
+            if not r: raise ValueError('Kamar tidak ditemukan.')
+            cover=ImageCover(u.roomImgDetail,radius=14); cover.setMinimumHeight(230); cover.set_image(r.get('gambar'))
+            if cover.has_image():
+                lay=u.roomImgDetail.layout(); lay.setContentsMargins(0,0,0,0); u.label162.hide(); lay.insertWidget(0,cover,1)
+            else: cover.deleteLater()
+            u.label172.setText(r['nama_kamar']+' • '+r['tipe']); u.label174.setText(r['status']); u.label176.setText('Rp {:,.0f} / bulan'.format(r['harga_per_bulan']).replace(',','.')); u.label170.setText(r.get('deskripsi') or '-'); u.label165.setText(r.get('fasilitas') or '-')
+            def total(): u.lblTotalHarga.setText('Rp {:,.0f}'.format(int(r['harga_per_bulan'])*u.spinDurasi.value()).replace(',','.'))
+            u.spinDurasi.valueChanged.connect(total); total()
+            u.btnKembali.clicked.connect(lambda:self.router.open_page('user_katalog'))
+            def rent():
+                if r['status']!='Tersedia': dialog_status(w,r['status']); return
+                if confirm(w,'Buat penyewaan dan lanjutkan ke pembayaran simulasi?'):
+                    try:
+                        rid,amount=self.sewa.create(self.uid,room_id,u.dateMulai.date().toString('yyyy-MM-dd'),u.spinDurasi.value()); info(w,f'Penyewaan dibuat. Total: Rp {amount:,.0f}. Silakan lakukan pembayaran.'); self.router.open_page('user_pembayaran')
+                    except Exception as e: error(w,e)
+            u.btnSewaSekarang.clicked.connect(rent)
+        except Exception as e: error(w,e)
+        return w
+    def penyewaan(self):
+        w,u=self.page('user_penyewaan',Ui_Win_user_penyewaan)
+        try:
+            rows=self.sewa.list_user(self.uid); fill_table(u.tblPenyewaan,rows,[('id_penyewaan','ID'),('nama_kamar','Kamar'),('tipe','Tipe'),('tanggal_mulai','Mulai'),('durasi_bulan','Durasi (bulan)'),('total_harga','Total'),('status','Status')]); u.label214.setText(str(len([r for r in rows if r['status']=='Selesai']))); u.label206.setText(str(len(rows))); u.label210.setText(str(len([r for r in rows if r['status']=='Aktif'])))
+        except Exception as e: error(w,e)
+        return w
+    def pembayaran(self):
+        w,u=self.page('user_pembayaran',Ui_Win_user_pembayaran)
+        try:
+            u.label238.hide(); u.spinPeriode.hide()   # periode dipilih otomatis (bulan berikutnya yang belum dibayar)
+            rents=[]
+            for r in self.bayar.unpaid_rentals(self.uid):
+                per=self.bayar.next_period(r['id_penyewaan'])
+                if per: r['periode']=per; rents.append(r)
+            u.cmbPilihSewa.clear()
+            for r in rents: u.cmbPilihSewa.addItem(f"{r['nama_kamar']} (#{r['id_penyewaan']}) - bulan ke-{r['periode']}",r['id_penyewaan'])
+            def amount():
+                r=next((x for x in rents if x['id_penyewaan']==u.cmbPilihSewa.currentData()),None); monthly=(r['total_harga']/max(1,r['durasi_bulan'])) if r else 0; u.lblJumlahBayar.setText('Rp {:,.0f}'.format(monthly).replace(',','.'))
+            u.cmbPilihSewa.currentIndexChanged.connect(amount); amount()
+            rows=self.bayar.list_user(self.uid); fill_table(u.tblRiwayatBayar,rows,[('id_pembayaran','ID'),('nama_kamar','Kamar'),('periode_bulan','Periode'),('tanggal_bayar','Tanggal'),('jumlah','Jumlah'),('metode','Metode'),('status','Status')])
+            def pay():
+                try:
+                    rid=u.cmbPilihSewa.currentData()
+                    if rid is None: raise ValueError('Belum ada tagihan yang harus dibayar.')
+                    per=self.bayar.next_period(rid)
+                    if per is None: raise ValueError('Semua periode penyewaan ini sudah dibayar.')
+                    self.bayar.pay(self.uid,rid,per,u.cmbMetode.currentText()); info(w,'Pembayaran simulasi berhasil dicatat dan menunggu validasi admin.'); self.router.open_page('user_pembayaran')
+                except Exception as e: error(w,e)
+            u.btnBayar.clicked.connect(pay)
+        except Exception as e: error(w,e)
+        return w
+    def notifikasi(self):
+        w,u=self.page('user_notifikasi',Ui_Win_user_notifikasi)
+        try:
+            rows=self.notif.list_user(self.uid); u.listNotifUser.clear()
+            for n in rows: u.listNotifUser.addItem(('● ' if not n['dibaca'] else '○ ')+n['judul']+' — '+n['pesan'])
+            u.btnTandaiBaca.clicked.connect(lambda:(self.notif.mark_read(self.uid),self.router.open_page('user_notifikasi')))
+        except Exception as e: error(w,e)
+        return w
+    def profil(self):
+        w,u=self.page('user_profil',Ui_Win_user_profil)
+        try:
+            p=self.user.get_profile(self.uid)
+            aktif=next((x for x in self.sewa.list_user(self.uid) if x['status']=='Aktif'),None)
+            u.label288.setText(p['nama']); u.label289.setText('@'+p['username']); u.label291.setText(aktif['nama_kamar'] if aktif else 'Belum menyewa')
+            u.label285.setScaledContents(False); u.label285.setFixedSize(140,140); u.label285.setAlignment(Qt.AlignCenter)
+            u.label285.setPixmap(QPixmap(icon_path('ic_profil.png')).scaled(120,120,Qt.KeepAspectRatio,Qt.SmoothTransformation))
+            u.txtProfNama.setText(p['nama']); u.txtProfUser.setText(p['username']); u.txtProfHp.setText(p.get('no_telepon') or '')
+            u.btnProfBatal.clicked.connect(lambda:self.router.open_page('user_dashboard'))
+            def save():
+                try: self.user.update_profile(self.uid,u.txtProfNama.text().strip(),u.txtProfUser.text().strip(),u.txtProfHp.text().strip(),u.txtProfPass.text()); info(w,'Profil berhasil diperbarui.'); self.router.open_page('user_profil')
+                except Exception as e: error(w,e)
+            u.btnProfSimpan.clicked.connect(save)
+        except Exception as e: error(w,e)
+        return w

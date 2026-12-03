@@ -1,0 +1,42 @@
+
+<RCC>
+    <qresource prefix="/">
+        <file>icon/ic_admin.png</file>
+        <file>icon/ic_cari.png</file>
+        <file>icon/ic_dashboard.png</file>
+        <file>icon/ic_edit.png</file>
+        <file>icon/ic_hapus.png</file>
+        <file>icon/ic_dashboard.png</file>
+        <file>icon/ic_kamar.png</file>
+        <file>icon/ic_kirim.png</file>
+        <file>icon/ic_kunci.png</file>
+        <file>icon/ic_laporan.png</file>
+        <file>icon/ic_lihat.png</file>
+        <file>icon/ic_login.png</file>
+        <file>icon/ic_logout.png</file>
+        <file>icon/ic_notifikasi.png</file>
+        <file>icon/ic_pemasukan.png</file>
+        <file>icon/ic_pembayaran.png</file>
+        <file>icon/ic_penyewaan.png</file>
+        <file>icon/ic_peringatan.png</file>
+        <file>icon/ic_profil.png</file>
+        <file>icon/ic_simpan.png</file>
+        <file>icon/ic_sukses.png</file>
+        <file>icon/ic_tambah.png</file>
+        <file>icon/ic_tanggal.png</file>
+        <file>icon/ic_tunai.png</file>
+        <file>icon/ic_tutup.png</file>
+        <file>icon/ic_tv.png</file>
+        <file>icon/ic_user_kelola.png</file>
+        <file>icon/ic_wifi.png</file>
+        <file>icon/logo_icon.png</file>
+        <file>icon/logo.png</file>
+        <file>icon/mascot_1.png</file>
+        <file>icon/mascot_2.png</file>
+        <file>icon/mascot_3.png</file>
+        <file>icon/mascot_4.png</file>
+        <file>icon/mascot_5.png</file>
+        <file>icon/mascot_6.png</file>
+
+    </qresource>
+</RCC>
