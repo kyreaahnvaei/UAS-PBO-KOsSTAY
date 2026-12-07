@@ -21,7 +21,7 @@ from ui.assets import icon_path
 from ui import responsive
 
 
-def _resolve_asset_path(filename):
+def _resolve_asset_path(filename):  # Mencari path aset gambar yang tersedia
     p = icon_path(filename)
     if p and os.path.exists(p):
         return p
@@ -37,11 +37,11 @@ def _resolve_asset_path(filename):
 
 
 class AdminController:
-    def __init__(self, router):
+    def __init__(self, router):  # Inisialisasi controller dengan router navigasi
         self.router = router
         self.model = AdminModel()
 
-    def _pending_cancel_count(self):
+    def _pending_cancel_count(self):  # Menghitung jumlah pengajuan pembatalan menunggu
         try:
             row = self.model.fetch_one(
                 "SELECT COUNT(*) AS n FROM penyewaan WHERE status = 'Menunggu Pembatalan'"
@@ -50,7 +50,7 @@ class AdminController:
         except Exception:
             return 0
 
-    def page(self, key, ui_cls):
+    def page(self, key, ui_cls):  # Membuka halaman admin dengan pengaturan umum
         w = QMainWindow()
         ui = ui_cls()
         ui.setupUi(w)
@@ -81,7 +81,7 @@ class AdminController:
 
         return w, ui
 
-    def dashboard(self):
+    def dashboard(self):  # Menampilkan halaman dashboard admin lengkap
         w, u = self.page('admin_dashboard', Ui_Win_admin_dashboard)
 
         try:
@@ -174,7 +174,7 @@ class AdminController:
 
         return w
 
-    def attach_image_picker(self, fw, fu, room):
+    def attach_image_picker(self, fw, fu, room):  # Menambahkan pemilih gambar pada form kamar
         card = fu.cardFormKamar
         lay = card.layout()
 
@@ -247,7 +247,7 @@ class AdminController:
         state = {'src': None, 'remove': False}
         preview.set_image(current)
 
-        def pilih():
+        def pilih():  # Membuka dialog untuk memilih gambar kamar
             path, _ = QFileDialog.getOpenFileName(fw, 'Pilih Gambar Kamar', '', FILE_FILTER)
             if not path:
                 return
@@ -260,7 +260,7 @@ class AdminController:
             state['remove'] = False
             preview.set_image(path)
 
-        def hapus():
+        def hapus():  # Menghapus gambar kamar dari preview
             state['src'] = None
             state['remove'] = True
             preview.set_image(None)
@@ -268,13 +268,13 @@ class AdminController:
         btn_pilih.clicked.connect(pilih)
         btn_hapus.clicked.connect(hapus)
 
-        def commit():
+        def commit():  # Menyimpan perubahan gambar kamar
             gambar = None if state['remove'] else current
             if state['src']:
                 gambar = save_room_image(state['src'])
             baru = gambar if state['src'] else None
 
-            def selesai(ok):
+            def selesai(ok):  # Membersihkan file gambar lama atau gagal
                 if ok and current and current != gambar:
                     delete_room_image(current)
                 if not ok and baru:
@@ -284,10 +284,10 @@ class AdminController:
 
         return commit
 
-    def kamar(self):
+    def kamar(self):  # Mengelola halaman daftar kamar admin
         w, u = self.page('admin_kamar', Ui_Win_admin_kamar)
 
-        def load():
+        def load():  # Memuat ulang data kamar ke tabel
             fill_table(
                 u.tblKamar,
                 self.model.list_rooms(u.txtCariKamar.text()),
@@ -300,7 +300,7 @@ class AdminController:
                 ],
             )
 
-        def form(room=None):
+        def form(room=None):  # Membuka form tambah atau edit kamar
             fw, fu = self.page('admin_form_kamar', Ui_Win_admin_form_kamar)
             if room:
                 fu.txtNamaKamar.setText(room['nama_kamar'])
@@ -315,7 +315,7 @@ class AdminController:
             fu.btnBatal.clicked.connect(lambda: self.router.open_page('admin_kamar'))
             commit_gambar = self.attach_image_picker(fw, fu, room)
 
-            def save():
+            def save():  # Menyimpan data kamar yang telah diisi
                 selesai = None
                 try:
                     d = {
@@ -351,7 +351,7 @@ class AdminController:
         u.txtCariKamar.textChanged.connect(lambda _: load())
         u.btnTambahKamar.clicked.connect(lambda: form())
 
-        def edit():
+        def edit():  # Membuka form edit untuk kamar terpilih
             rid = selected_id(u.tblKamar)
             room = (
                 self.model.fetch_one('SELECT * FROM kamar WHERE id_kamar=%s', (rid,))
@@ -362,7 +362,7 @@ class AdminController:
             else:
                 info(w, 'Pilih kamar terlebih dahulu.')
 
-        def delete():
+        def delete():  # Menghapus kamar yang dipilih pengguna
             rid = selected_id(u.tblKamar)
             if rid and confirm(w, 'Hapus kamar yang dipilih?'):
                 try:
@@ -382,10 +382,10 @@ class AdminController:
         load()
         return w
 
-    def users(self):
+    def users(self):  # Mengelola halaman daftar user admin
         w, u = self.page('admin_user', Ui_Win_admin_user)
 
-        def load():
+        def load():  # Memuat ulang data user ke tabel
             fill_table(
                 u.tblUser,
                 self.model.list_users(u.txtCariUser.text()),
@@ -399,7 +399,7 @@ class AdminController:
                 ],
             )
 
-        def form(row=None):
+        def form(row=None):  # Membuka form tambah atau edit user
             fw, fu = self.page('admin_form_user', Ui_Win_admin_form_user)
             if row:
                 fu.txtNamaUser.setText(row['nama'])
@@ -410,7 +410,7 @@ class AdminController:
             fu.label448.setAlignment(Qt.AlignLeft | Qt.AlignVCenter)
             fu.btnBatal.clicked.connect(lambda: self.router.open_page('admin_user'))
 
-            def save():
+            def save():  # Menyimpan data user yang telah diisi
                 try:
                     d = {
                         'nama': fu.txtNamaUser.text().strip(),
@@ -429,7 +429,7 @@ class AdminController:
 
             fu.btnSimpan.clicked.connect(save)
 
-        def edit():
+        def edit():  # Membuka form edit untuk user terpilih
             rid = selected_id(u.tblUser)
             row = (
                 self.model.fetch_one('SELECT * FROM users WHERE id_user=%s', (rid,))
@@ -440,7 +440,7 @@ class AdminController:
             else:
                 info(w, 'Pilih user terlebih dahulu.')
 
-        def delete():
+        def delete():  # Menghapus atau menonaktifkan user terpilih
             rid = selected_id(u.tblUser)
             if not rid:
                 info(w, 'Pilih user terlebih dahulu.')
@@ -466,7 +466,7 @@ class AdminController:
         load()
         return w
 
-    def validasi(self):
+    def validasi(self):  # Menampilkan halaman validasi pembayaran admin
         w, u = self.page('admin_validasi', Ui_Win_admin_validasi)
 
         lbl_batal = QLabel("Pembatalan Penyewaan Menunggu Validasi", u.contentMain)
@@ -487,7 +487,7 @@ class AdminController:
         ])
         responsive.TableFitter(tbl_batal)
 
-        def update_bold_batal():
+        def update_bold_batal():  # Menebalkan baris pembatalan yang dipilih
             selected_row = tbl_batal.currentRow()
             for r in range(tbl_batal.rowCount()):
                 is_selected = (r == selected_row)
@@ -521,7 +521,7 @@ class AdminController:
         u.contentLayout.addSpacing(14)
         u.contentLayout.addLayout(row_batal_btn)
 
-        def load():
+        def load():  # Memuat data pembayaran dan pembatalan menunggu
             stats = self.model.get_payment_stats()
             u.label475.setText(str(stats['pending'] or 0))
             u.label479.setText(str(stats['diterima'] or 0))
@@ -572,7 +572,7 @@ class AdminController:
             update_bold_batal()
             set_badge(u.btnAdminValidasi, len(rows) + len(cancel_rows))
 
-        def proses_pembatalan(accepted):
+        def proses_pembatalan(accepted):  # Memproses persetujuan atau penolakan pembatalan
             rent_id = selected_id(tbl_batal)
             if not rent_id:
                 info(w, 'Pilih pengajuan pembatalan terlebih dahulu.')
@@ -605,7 +605,7 @@ class AdminController:
 
         return w
 
-    def terima_pembayaran(self, u, load):
+    def terima_pembayaran(self, u, load):  # Menerima dan memvalidasi pembayaran terpilih
         payment_id = selected_id(u.tblValidasi)
         if not payment_id:
             info(u.tblValidasi, 'Pilih pembayaran terlebih dahulu.')
@@ -619,7 +619,7 @@ class AdminController:
             except Exception as e:
                 error(u.tblValidasi, e)
 
-    def tolak_pembayaran(self, u, load):
+    def tolak_pembayaran(self, u, load):  # Menolak pembayaran yang dipilih admin
         payment_id = selected_id(u.tblValidasi)
         if not payment_id:
             info(u.tblValidasi, 'Pilih pembayaran terlebih dahulu.')
@@ -633,7 +633,7 @@ class AdminController:
             except Exception as e:
                 error(u.tblValidasi, e)
 
-    def laporan(self):
+    def laporan(self):  # Menampilkan halaman laporan penyewaan admin
         w, u = self.page('admin_laporan', Ui_Win_admin_laporan)
         today = QDate.currentDate()
         u.dateDari.setDate(QDate(today.year(), today.month(), 1))
@@ -642,7 +642,7 @@ class AdminController:
         u.cmbStatusLaporan.clear()
         u.cmbStatusLaporan.addItems(['Aktif', 'Selesai'])
 
-        def load():
+        def load():  # Memuat data laporan sesuai filter tanggal
             try:
                 rows = self.model.report(
                     u.dateDari.date().toString('yyyy-MM-dd'),
@@ -672,7 +672,7 @@ class AdminController:
         load()
         return w
 
-    def notifikasi(self):
+    def notifikasi(self):  # Menampilkan halaman kirim notifikasi admin
         w, u = self.page('admin_notifikasi', Ui_Win_admin_notifikasi)
         u.cmbTujuan.clear()
         u.cmbTujuan.addItem('Semua User', 'Semua User')
@@ -683,7 +683,7 @@ class AdminController:
         except Exception as e:
             error(w, e)
 
-        def send():
+        def send():  # Mengirim notifikasi ke user yang dipilih
             try:
                 title = u.txtJudulNotif.text().strip()
                 msg = u.txtPesanNotif.toPlainText().strip()

@@ -2,17 +2,17 @@ from PyQt5 import QtWidgets, QtCore
 from PyQt5.QtCore import QEvent, QObject, Qt
 from PyQt5.QtWidgets import QDialog, QLabel, QMessageBox, QPushButton, QTableWidgetItem, QVBoxLayout
 
-def info(parent,msg): QMessageBox.information(parent,'KosStay',str(msg))
-def error(parent,msg): QMessageBox.critical(parent,'KosStay - Kesalahan',str(msg))
-def confirm(parent,msg): return QMessageBox.question(parent,'Konfirmasi',msg,QMessageBox.Yes|QMessageBox.No)==QMessageBox.Yes
+def info(parent,msg): QMessageBox.information(parent,'KosStay',str(msg))  # Menampilkan dialog informasi kepada pengguna
+def error(parent,msg): QMessageBox.critical(parent,'KosStay - Kesalahan',str(msg))  # Menampilkan dialog kesalahan kepada pengguna
+def confirm(parent,msg): return QMessageBox.question(parent,'Konfirmasi',msg,QMessageBox.Yes|QMessageBox.No)==QMessageBox.Yes  # Menampilkan dialog konfirmasi ya atau tidak
 
 MONEY_KEYS = {'harga_per_bulan', 'harga', 'total_harga', 'jumlah', 'pemasukan'}
 
-def rupiah(value):
+def rupiah(value):  # Mengubah angka menjadi format rupiah Indonesia
     try: return 'Rp {:,.0f}'.format(float(value)).replace(',', '.')
     except (TypeError, ValueError): return '' if value is None else str(value)
 
-def fill_table(table, rows, columns):
+def fill_table(table, rows, columns):  # Mengisi tabel dengan data dan format kolom
     """Isi tabel. Kolom uang (harga, total, jumlah, pemasukan) otomatis tampil 'Rp 1.200.000'.
     Lebar kolom diatur otomatis oleh ui.responsive.TableFitter."""
     table.clearContents(); table.setRowCount(0); table.setColumnCount(len(columns)); table.setHorizontalHeaderLabels([c[1] for c in columns])
@@ -25,7 +25,7 @@ def fill_table(table, rows, columns):
             item.setFlags(item.flags() & ~QtCore.Qt.ItemIsEditable)
             table.setItem(r,c,item)
 
-def selected_id(table,col=0):
+def selected_id(table,col=0):  # Mengambil ID dari baris tabel terpilih
     r=table.currentRow()
     if r<0: return None
     item=table.item(r,col)
@@ -34,17 +34,17 @@ def selected_id(table,col=0):
 
 class _BadgePlacer(QObject):
     """Menjaga badge tetap di sisi kanan tombol saat ukuran tombol berubah."""
-    def __init__(self, btn, lbl):
+    def __init__(self, btn, lbl):  # Menginisialisasi penempat badge pada tombol
         super().__init__(btn); self.btn=btn; self.lbl=lbl
-    def eventFilter(self, obj, ev):
+    def eventFilter(self, obj, ev):  # Menangkap event resize dan show tombol
         if ev.type() in (QEvent.Resize, QEvent.Show): self.place()
         return False
-    def place(self):
+    def place(self):  # Menempatkan badge di kanan tengah tombol
         self.lbl.adjustSize()
         self.lbl.move(max(0, self.btn.width()-self.lbl.width()-14), (self.btn.height()-self.lbl.height())//2)
         self.lbl.raise_()
 
-def set_badge(btn, count):
+def set_badge(btn, count):  # Menampilkan lencana angka merah pada tombol
     """Tampilkan lencana angka merah di kanan tombol menu. count<=0 -> disembunyikan."""
     lbl=getattr(btn,'_badge',None)
     if lbl is None:
@@ -56,7 +56,7 @@ def set_badge(btn, count):
         lbl.hide(); return
     lbl.setText('99+' if count>99 else str(int(count))); lbl.show(); btn._badge_placer.place()
 
-def notice(parent, title, message, icon='ℹ️', button='Mengerti'):
+def notice(parent, title, message, icon='ℹ️', button='Mengerti'):  # Menampilkan dialog pemberitahuan bertema aplikasi
     """Dialog pemberitahuan bertema KosStay (ikon besar, judul, pesan, tombol hijau)."""
     dlg=QDialog(parent); dlg.setWindowTitle('KosStay'); dlg.setModal(True); dlg.setMinimumWidth(400)
     dlg.setWindowFlags(dlg.windowFlags() & ~Qt.WindowContextHelpButtonHint)

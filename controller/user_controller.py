@@ -27,7 +27,7 @@ from ui import responsive
 from ui.responsive import make_elided, LabelFitter
 
 
-def _to_date(v):
+def _to_date(v):  # Mengubah berbagai format nilai menjadi objek date
     if isinstance(v, datetime):
         return v.date()
     if isinstance(v, date):
@@ -35,14 +35,14 @@ def _to_date(v):
     return datetime.strptime(str(v)[:10], '%Y-%m-%d').date()
 
 
-def _add_months(d, n):
+def _add_months(d, n):  # Menambahkan sejumlah bulan ke tanggal tertentu
     m = d.month - 1 + n
     y = d.year + m // 12
     m = m % 12 + 1
     return date(y, m, min(d.day, calendar.monthrange(y, m)[1]))
 
 
-def pesan_status(status):
+def pesan_status(status):  # Menyusun pesan teks status kamar tidak tersedia
     """Teks pop-up bila user mencoba menyewa kamar yang tidak berstatus Tersedia."""
     return {
         'Terisi': 'Maaf, kamar ini sudah terisi.',
@@ -51,7 +51,7 @@ def pesan_status(status):
     }.get(status, 'Maaf, kamar ini sedang tidak tersedia.')
 
 
-def dialog_status(parent, status):
+def dialog_status(parent, status):  # Menampilkan dialog bertema untuk kamar tidak tersedia
     """Dialog bertema untuk kamar yang tidak bisa disewa (Terisi / Perbaikan / Dipesan)."""
     judul, ikon = {
         'Terisi': ('Kamar Sudah Terisi', '🔒'),
@@ -66,12 +66,12 @@ def dialog_status(parent, status):
     )
 
 
-def _fmt(d):
+def _fmt(d):  # Memformat objek tanggal menjadi string dd/mm/yyyy
     return d.strftime('%d/%m/%Y')
 
 
 class UserController:
-    def __init__(self, router):
+    def __init__(self, router):  # Menginisialisasi controller user dengan semua model
         self.router = router
         self.kamar = KamarModel()
         self.user = UserModel()
@@ -81,17 +81,17 @@ class UserController:
         self.selected_room = None
 
     @property
-    def uid(self):
+    def uid(self):  # Mengambil ID user dari sesi yang aktif
         return self.router.session['id_user']
 
-    def _has_active_or_pending_rental(self):
+    def _has_active_or_pending_rental(self):  # Memeriksa ada sewa aktif atau menunggu
         rows = self.sewa.list_user(self.uid)
         return any(
             r['status'] in ('Menunggu Validasi', 'Aktif', 'Menunggu Pembatalan')
             for r in rows
         )
 
-    def page(self, key, ui_cls):
+    def page(self, key, ui_cls):  # Membuka halaman user dengan pengaturan umum
         w = QMainWindow()
         u = ui_cls()
         u.setupUi(w)
@@ -122,7 +122,7 @@ class UserController:
 
         return w, u
 
-    def dashboard(self):
+    def dashboard(self):  # Menampilkan halaman dashboard user lengkap
         w, u = self.page('user_dashboard', Ui_Win_user_dashboard)
         try:
             sess = self.router.session or {}
@@ -192,7 +192,7 @@ class UserController:
             error(w, e)
         return w
 
-    def _make_room_card(self, u, n):
+    def _make_room_card(self, u, n):  # Membuat kartu kamar dinamis untuk katalog
         grid = u.scrollInner144
         card = QFrame(grid)
         card.setObjectName('roomCard%d' % n)
@@ -277,7 +277,7 @@ class UserController:
             'sewa': bs,
         }
 
-    def katalog(self):
+    def katalog(self):  # Menampilkan halaman katalog kamar user
         w, u = self.page('user_katalog', Ui_Win_user_katalog)
         base = [
             (1, 'roomCard1', 'label83', 'label88', 'label85', 'btnDetail1', 'btnSewa1'),
@@ -300,7 +300,7 @@ class UserController:
                 'sewa': getattr(u, sewa),
             })
 
-        def attach_cover(c):
+        def attach_cover(c):  # Menambahkan widget cover gambar pada kartu kamar
             frame = c['img']
             lay = frame.layout() or QVBoxLayout(frame)
             lay.setContentsMargins(0, 0, 0, 0)
@@ -313,7 +313,7 @@ class UserController:
 
         grid = u.scrollInner144
 
-        def ensure_cards(total):
+        def ensure_cards(total):  # Memastikan jumlah kartu kamar mencukupi
             added = False
             while len(cards) < total:
                 c = self._make_room_card(u, len(cards) + 1)
@@ -327,7 +327,7 @@ class UserController:
 
         state = {'first': True}
 
-        def load():
+        def load():  # Memuat data kamar sesuai filter yang dipilih
             try:
                 if state['first']:
                     state['first'] = False
@@ -383,7 +383,7 @@ class UserController:
                             lambda checked=False, rid=r['id_kamar']: self.detail(rid)
                         )
 
-                        def klik_sewa(checked=False, rid=r['id_kamar'], st=r['status']):
+                        def klik_sewa(checked=False, rid=r['id_kamar'], st=r['status']):  # Menangani klik tombol sewa kamar
                             if st != 'Tersedia':
                                 dialog_status(w, st)
                             elif self._has_active_or_pending_rental():
@@ -413,7 +413,7 @@ class UserController:
         load()
         return w
 
-    def detail(self, room_id):
+    def detail(self, room_id):  # Menampilkan halaman detail kamar yang dipilih
         self.selected_room = room_id
         w, u = self.page('user_detail_kamar', Ui_Win_user_detail_kamar)
         try:
@@ -459,7 +459,7 @@ class UserController:
             u.spinDurasi.setButtonSymbols(QAbstractSpinBox.NoButtons)
             u.spinDurasi.setKeyboardTracking(False)
 
-            def total():
+            def total():  # Menghitung total harga sesuai durasi sewa
                 u.lblTotalHarga.setText(
                     'Rp {:,.0f}'.format(int(r['harga_per_bulan']) * u.spinDurasi.value()).replace(',', '.')
                 )
@@ -469,7 +469,7 @@ class UserController:
 
             u.btnKembali.clicked.connect(lambda: self.router.open_page('user_katalog'))
 
-            def rent():
+            def rent():  # Memproses pembuatan penyewaan kamar baru
                 if r['status'] != 'Tersedia':
                     dialog_status(w, r['status'])
                     return
@@ -503,7 +503,7 @@ class UserController:
             error(w, e)
         return w
 
-    def penyewaan(self):
+    def penyewaan(self):  # Menampilkan halaman riwayat penyewaan user
         w, u = self.page('user_penyewaan', Ui_Win_user_penyewaan)
         try:
             action_row = QHBoxLayout()
@@ -525,7 +525,7 @@ class UserController:
 
             rows = []
 
-            def load():
+            def load():  # Memuat ulang data penyewaan ke tabel
                 nonlocal rows
                 rows = self.sewa.list_user(self.uid)
                 fill_table(
@@ -546,7 +546,7 @@ class UserController:
                 u.label210.setText(str(len([r for r in rows if r['status'] == 'Aktif'])))
                 update_cancel_button()
 
-            def update_cancel_button():
+            def update_cancel_button():  # Memperbarui status aktif tombol pembatalan
                 r_idx = u.tblPenyewaan.currentRow()
                 if 0 <= r_idx < len(rows):
                     st = rows[r_idx]['status']
@@ -554,7 +554,7 @@ class UserController:
                 else:
                     btn_batal.setEnabled(False)
 
-            def batalkan():
+            def batalkan():  # Mengajukan pembatalan penyewaan terpilih
                 r_idx = u.tblPenyewaan.currentRow()
                 if r_idx < 0 or r_idx >= len(rows):
                     info(w, 'Pilih penyewaan terlebih dahulu.')
@@ -588,7 +588,7 @@ class UserController:
             error(w, e)
         return w
 
-    def pembayaran(self):
+    def pembayaran(self):  # Menampilkan halaman pembayaran tagihan user
         w, u = self.page('user_pembayaran', Ui_Win_user_pembayaran)
         try:
             u.label238.hide()
@@ -607,7 +607,7 @@ class UserController:
                     r['id_penyewaan'],
                 )
 
-            def amount():
+            def amount():  # Menghitung jumlah tagihan yang harus dibayar
                 r = next(
                     (x for x in rents if x['id_penyewaan'] == u.cmbPilihSewa.currentData()),
                     None,
@@ -651,7 +651,7 @@ class UserController:
 
             amount()
 
-            def pay():
+            def pay():  # Memproses pembayaran simulasi tagihan user
                 try:
                     rid = u.cmbPilihSewa.currentData()
                     if rid is None:
@@ -673,7 +673,7 @@ class UserController:
             error(w, e)
         return w
 
-    def notifikasi(self):
+    def notifikasi(self):  # Menampilkan halaman notifikasi milik user
         w, u = self.page('user_notifikasi', Ui_Win_user_notifikasi)
         try:
             rows = self.notif.list_user(self.uid)
@@ -692,7 +692,7 @@ class UserController:
             error(w, e)
         return w
 
-    def profil(self):
+    def profil(self):  # Menampilkan halaman profil dan pengaturannya
         w, u = self.page('user_profil', Ui_Win_user_profil)
         try:
             p = self.user.get_profile(self.uid)
@@ -724,7 +724,7 @@ class UserController:
             u.txtProfHp.setText(p.get('no_telepon') or '')
             u.btnProfBatal.clicked.connect(lambda: self.router.open_page('user_dashboard'))
 
-            def save():
+            def save():  # Menyimpan perubahan data profil user
                 try:
                     self.user.update_profile(
                         self.uid,

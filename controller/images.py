@@ -10,14 +10,14 @@ FILE_FILTER = "Gambar (*.png *.jpg *.jpeg *.webp *.bmp *.gif)"
 MAX_BYTES = 5 * 1024 * 1024
 
 
-def abs_path(rel):
+def abs_path(rel):  # Mengubah path relatif menjadi path absolut file
     if not rel:
         return None
     full = os.path.join(ROOT_DIR, rel.replace("/", os.sep))
     return full if os.path.isfile(full) else None
 
 
-def validate_image(path):
+def validate_image(path):  # Memvalidasi file gambar sebelum diproses lebih lanjut
     if not path or not os.path.isfile(path):
         raise ValueError("File gambar tidak ditemukan.")
     if os.path.splitext(path)[1].lower() not in ALLOWED_EXT:
@@ -28,7 +28,7 @@ def validate_image(path):
         raise ValueError("File tidak bisa dibaca sebagai gambar.")
 
 
-def save_room_image(src_path):
+def save_room_image(src_path):  # Menyimpan gambar kamar ke folder upload
     validate_image(src_path)
     os.makedirs(UPLOAD_DIR, exist_ok=True)
     ext = os.path.splitext(src_path)[1].lower()
@@ -37,7 +37,7 @@ def save_room_image(src_path):
     return "uploads/kamar/" + name
 
 
-def delete_room_image(rel):
+def delete_room_image(rel):  # Menghapus file gambar kamar dengan aman
     full = abs_path(rel)
     if not full:
         return
@@ -50,24 +50,24 @@ def delete_room_image(rel):
 
 class ImageCover(QWidget):
     """Gambar memenuhi kotak (crop tengah), sudut membulat."""
-    def __init__(self, parent=None, radius=14, placeholder="🛏️"):
+    def __init__(self, parent=None, radius=14, placeholder="🛏️"):  # Menginisialisasi widget gambar dengan placeholder
         super().__init__(parent)
         self._pix = QPixmap()
         self._radius = radius
         self._placeholder = placeholder
         self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
 
-    def set_image(self, rel_or_abs):
+    def set_image(self, rel_or_abs):  # Mengatur gambar dari path relatif absolut
         path = None
         if rel_or_abs:
             path = rel_or_abs if os.path.isabs(rel_or_abs) and os.path.isfile(rel_or_abs) else abs_path(rel_or_abs)
         self._pix = QPixmap(path) if path else QPixmap()
         self.update()
 
-    def has_image(self):
+    def has_image(self):  # Memeriksa apakah widget memiliki gambar valid
         return not self._pix.isNull()
 
-    def paintEvent(self, event):
+    def paintEvent(self, event):  # Menggambar gambar dengan crop tengah membulat
         p = QPainter(self)
         p.setRenderHints(QPainter.Antialiasing | QPainter.SmoothPixmapTransform)
         rect = QRectF(self.rect())

@@ -6,7 +6,7 @@ from PyQt5.QtGui import QPixmap
 from ui.assets import icon_path
 
 class RegisterWindow(QWidget):
-    def __init__(self, router):
+    def __init__(self, router):  # Menginisialisasi jendela registrasi dengan router
         super().__init__()
         self.router = router
         self.ui = Ui_RegisterWindow()
@@ -27,14 +27,14 @@ class RegisterWindow(QWidget):
         except Exception:
             pass
 
-    def buka_login(self, *_):
+    def buka_login(self, *_):  # Menutup registrasi dan membuka jendela login
         self.close()
         if hasattr(self.router, 'login_window'):
             self.router.login_window.show()
             self.router.login_window.raise_()
             self.router.current = self.router.login_window
 
-    def daftar(self):
+    def daftar(self):  # Memproses pendaftaran akun pengguna baru
         # 1. Ambil data dari form
         nama = self.ui.inputNama.text().strip()
         username = self.ui.inputUsername.text().strip()
