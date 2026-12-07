@@ -62,7 +62,7 @@ def dialog_status(parent, status):
         parent,
         judul,
         pesan_status(status) + '\nSilakan pilih kamar lain yang berstatus Tersedia.',
-        ikon
+        ikon,
     )
 
 
@@ -83,6 +83,13 @@ class UserController:
     @property
     def uid(self):
         return self.router.session['id_user']
+
+    def _has_active_or_pending_rental(self):
+        rows = self.sewa.list_user(self.uid)
+        return any(
+            r['status'] in ('Menunggu Validasi', 'Aktif', 'Menunggu Pembatalan')
+            for r in rows
+        )
 
     def page(self, key, ui_cls):
         w = QMainWindow()
@@ -109,7 +116,7 @@ class UserController:
         u.btnUserLogout.clicked.connect(self.router.logout)
 
         try:
-            set_badge(u.btnUserNotifikasi, self.notif.count_unread(self.uid))  # angka notifikasi belum dibaca
+            set_badge(u.btnUserNotifikasi, self.notif.count_unread(self.uid))
         except Exception:
             pass
 
@@ -127,13 +134,9 @@ class UserController:
             pending = [r for r in rows if r['status'] == 'Menunggu Validasi']
             today = date.today()
 
-            # --- Kartu 1: kamar disewa
             u.label30.setText(str(len(active)))
-            u.label31.setText(
-                active[0]['nama_kamar'] if active else 'Belum ada kamar aktif'
-            )
+            u.label31.setText(active[0]['nama_kamar'] if active else 'Belum ada kamar aktif')
 
-            # --- Kartu 2: tagihan aktif (dari database; kosong bila belum ada sewa)
             bill = self.bayar.next_bill(self.uid)
             if bill:
                 due = _add_months(_to_date(bill['mulai']), bill['periode'] - 1)
@@ -143,7 +146,6 @@ class UserController:
                 u.label35.setText('Rp 0')
                 u.label36.setText('Tidak ada tagihan')
 
-            # --- Kartu 3: notifikasi
             notes = self.notif.list_user(self.uid)
             unread = [n for n in notes if not n['dibaca']]
             u.label40.setText(str(len(unread)))
@@ -151,7 +153,6 @@ class UserController:
             for n in notes[:4]:
                 u.listNotifMini.addItem(n['judul'])
 
-            # --- Kartu 4 + panel Penyewaan Aktif
             if active:
                 r = active[0]
                 start = _to_date(r['tanggal_mulai'])
@@ -185,18 +186,13 @@ class UserController:
                     u.label52.setText('Silakan pilih kamar di katalog.')
                     u.label53.setText('Belum ada masa sewa berjalan')
 
-            u.btnBayarTagihan.clicked.connect(
-                lambda: self.router.open_page('user_pembayaran')
-            )
-            u.btnLihatRiwayat.clicked.connect(
-                lambda: self.router.open_page('user_penyewaan')
-            )
+            u.btnBayarTagihan.clicked.connect(lambda: self.router.open_page('user_pembayaran'))
+            u.btnLihatRiwayat.clicked.connect(lambda: self.router.open_page('user_penyewaan'))
         except Exception as e:
             error(w, e)
         return w
 
     def _make_room_card(self, u, n):
-        """Buat kartu kamar ke-n (n>6) dengan struktur & gaya sama seperti kartu desain."""
         grid = u.scrollInner144
         card = QFrame(grid)
         card.setObjectName('roomCard%d' % n)
@@ -327,32 +323,30 @@ class UserController:
             if added:
                 grid._cards = []
                 grid._cols = 0
-                grid._update_cols()  # susun ulang grid dengan kartu baru
+                grid._update_cols()
 
         state = {'first': True}
 
         def load():
             try:
-                if state['first']:  # batas harga awal mengikuti kamar termahal agar tidak ada kamar yang tersembunyi
+                if state['first']:
                     state['first'] = False
-                    top = self.kamar.fetch_one(
-                        "SELECT MAX(harga_per_bulan) AS m FROM kamar"
-                    )
+                    top = self.kamar.fetch_one("SELECT MAX(harga_per_bulan) AS m FROM kamar")
                     if top and top['m']:
                         u.spinHargaMax.setValue(
                             max(
                                 u.spinHargaMax.value(),
-                                int(-(-int(top['m']) // 100000) * 100000)
+                                int(-(-int(top['m']) // 100000) * 100000),
                             )
                         )
 
                 rooms = self.kamar.katalog(
                     {'Semua Tipe': 'Semua'}.get(
                         u.cmbFilterTipe.currentText(),
-                        u.cmbFilterTipe.currentText()
+                        u.cmbFilterTipe.currentText(),
                     ),
                     u.spinHargaMin.value(),
-                    u.spinHargaMax.value()
+                    u.spinHargaMax.value(),
                 )
                 ensure_cards(len(rooms))
 
@@ -370,15 +364,11 @@ class UserController:
                         )
                         c['name'].setText(r['nama_kamar'] + ' • ' + r['tipe'])
                         c['price'].setText(
-                            'Rp {:,.0f} / bulan'.format(
-                                r['harga_per_bulan']
-                            ).replace(',', '.')
+                            'Rp {:,.0f} / bulan'.format(r['harga_per_bulan']).replace(',', '.')
                         )
                         c['status'].setText(r['status'])
                         ok = r['status'] == 'Tersedia'
-                        c['status'].setProperty(
-                            'role', 'chip_green' if ok else 'chip_orange'
-                        )
+                        c['status'].setProperty('role', 'chip_green' if ok else 'chip_orange')
                         c['status'].style().unpolish(c['status'])
                         c['status'].style().polish(c['status'])
 
@@ -395,7 +385,15 @@ class UserController:
 
                         def klik_sewa(checked=False, rid=r['id_kamar'], st=r['status']):
                             if st != 'Tersedia':
-                                dialog_status(w, st)  # pop-up: terisi / perbaikan / dipesan
+                                dialog_status(w, st)
+                            elif self._has_active_or_pending_rental():
+                                notice(
+                                    w,
+                                    'Batas Pemesanan Kamar',
+                                    'Kamu sudah memiliki pesanan atau penyewaan aktif.\n'
+                                    '1 user hanya dapat memesan 1 kamar.',
+                                    '⚠️',
+                                )
                             else:
                                 self.detail(rid)
 
@@ -441,7 +439,6 @@ class UserController:
             )
             u.label170.setText(r.get('deskripsi') or '-')
 
-            # Rapikan teks fasilitas agar membungkus (word wrap) dan tidak terpotong saat diperkecil
             u.label165.setText(r.get('fasilitas') or '-')
             u.label165.setWordWrap(True)
             u.label165.setMinimumSize(0, 0)
@@ -452,7 +449,6 @@ class UserController:
                 f._last = None
                 f.schedule()
 
-            # --- Anti "gerak-gerak": ukuran font & tinggi kartu total dikunci, spinbox tanpa tombol panah
             for f in u.lblTotalHarga.findChildren(LabelFitter):
                 f.start = 20
                 f.min = 20
@@ -465,35 +461,38 @@ class UserController:
 
             def total():
                 u.lblTotalHarga.setText(
-                    'Rp {:,.0f}'.format(
-                        int(r['harga_per_bulan']) * u.spinDurasi.value()
-                    ).replace(',', '.')
+                    'Rp {:,.0f}'.format(int(r['harga_per_bulan']) * u.spinDurasi.value()).replace(',', '.')
                 )
 
             u.spinDurasi.valueChanged.connect(total)
             total()
 
-            u.btnKembali.clicked.connect(
-                lambda: self.router.open_page('user_katalog')
-            )
+            u.btnKembali.clicked.connect(lambda: self.router.open_page('user_katalog'))
 
             def rent():
                 if r['status'] != 'Tersedia':
                     dialog_status(w, r['status'])
                     return
-                if confirm(
-                    w, 'Buat penyewaan dan lanjutkan ke pembayaran simulasi?'
-                ):
+                if self._has_active_or_pending_rental():
+                    notice(
+                        w,
+                        'Batas Pemesanan Kamar',
+                        'Kamu sudah memiliki pesanan atau penyewaan aktif.\n'
+                        '1 user hanya dapat memesan 1 kamar.',
+                        '⚠️',
+                    )
+                    return
+                if confirm(w, 'Buat penyewaan dan lanjutkan ke pembayaran simulasi?'):
                     try:
                         rid, amount = self.sewa.create(
                             self.uid,
                             room_id,
                             u.dateMulai.date().toString('yyyy-MM-dd'),
-                            u.spinDurasi.value()
+                            u.spinDurasi.value(),
                         )
                         info(
                             w,
-                            f'Penyewaan dibuat. Total: Rp {amount:,.0f}. Silakan lakukan pembayaran.'
+                            f'Penyewaan dibuat. Total: Rp {amount:,.0f}. Silakan lakukan pembayaran.',
                         )
                         self.router.open_page('user_pembayaran')
                     except Exception as e:
@@ -507,23 +506,84 @@ class UserController:
     def penyewaan(self):
         w, u = self.page('user_penyewaan', Ui_Win_user_penyewaan)
         try:
-            rows = self.sewa.list_user(self.uid)
-            fill_table(
-                u.tblPenyewaan,
-                rows,
-                [
-                    ('id_penyewaan', 'ID'),
-                    ('nama_kamar', 'Kamar'),
-                    ('tipe', 'Tipe'),
-                    ('tanggal_mulai', 'Mulai'),
-                    ('durasi_bulan', 'Durasi (bulan)'),
-                    ('total_harga', 'Total'),
-                    ('status', 'Status'),
-                ]
+            action_row = QHBoxLayout()
+            lbl_hint = QLabel(
+                "Pilih penyewaan berstatus 'Menunggu Validasi' atau 'Aktif' untuk mengajukan pembatalan.",
+                u.contentMain,
             )
-            u.label214.setText(str(len([r for r in rows if r['status'] == 'Selesai'])))
-            u.label206.setText(str(len(rows)))
-            u.label210.setText(str(len([r for r in rows if r['status'] == 'Aktif'])))
+            lbl_hint.setProperty("role", "muted")
+
+            btn_batal = QPushButton("✖  Batalkan Penyewaan", u.contentMain)
+            btn_batal.setProperty("variant", "danger")
+            btn_batal.setCursor(Qt.PointingHandCursor)
+            btn_batal.setEnabled(False)
+
+            action_row.addWidget(lbl_hint, 1)
+            action_row.addWidget(btn_batal, 0)
+            u.contentLayout.addSpacing(14)
+            u.contentLayout.addLayout(action_row)
+
+            rows = []
+
+            def load():
+                nonlocal rows
+                rows = self.sewa.list_user(self.uid)
+                fill_table(
+                    u.tblPenyewaan,
+                    rows,
+                    [
+                        ('id_penyewaan', 'ID'),
+                        ('nama_kamar', 'Kamar'),
+                        ('tipe', 'Tipe'),
+                        ('tanggal_mulai', 'Mulai'),
+                        ('durasi_bulan', 'Durasi (bulan)'),
+                        ('total_harga', 'Total'),
+                        ('status', 'Status'),
+                    ],
+                )
+                u.label214.setText(str(len([r for r in rows if r['status'] == 'Selesai'])))
+                u.label206.setText(str(len(rows)))
+                u.label210.setText(str(len([r for r in rows if r['status'] == 'Aktif'])))
+                update_cancel_button()
+
+            def update_cancel_button():
+                r_idx = u.tblPenyewaan.currentRow()
+                if 0 <= r_idx < len(rows):
+                    st = rows[r_idx]['status']
+                    btn_batal.setEnabled(st in ('Menunggu Validasi', 'Aktif'))
+                else:
+                    btn_batal.setEnabled(False)
+
+            def batalkan():
+                r_idx = u.tblPenyewaan.currentRow()
+                if r_idx < 0 or r_idx >= len(rows):
+                    info(w, 'Pilih penyewaan terlebih dahulu.')
+                    return
+                selected = rows[r_idx]
+                if selected['status'] not in ('Menunggu Validasi', 'Aktif'):
+                    info(
+                        w,
+                        'Hanya penyewaan berstatus Menunggu Validasi atau Aktif yang bisa dibatalkan.',
+                    )
+                    return
+                if confirm(
+                    w,
+                    f"Ajukan pembatalan penyewaan untuk {selected['nama_kamar']}?\n"
+                    "Pembatalan akan menunggu validasi dari admin.",
+                ):
+                    try:
+                        self.sewa.request_cancel(self.uid, selected['id_penyewaan'])
+                        info(
+                            w,
+                            'Pengajuan pembatalan berhasil dikirim dan sedang menunggu validasi admin.',
+                        )
+                        load()
+                    except Exception as e:
+                        error(w, e)
+
+            u.tblPenyewaan.itemSelectionChanged.connect(update_cancel_button)
+            btn_batal.clicked.connect(batalkan)
+            load()
         except Exception as e:
             error(w, e)
         return w
@@ -532,7 +592,7 @@ class UserController:
         w, u = self.page('user_pembayaran', Ui_Win_user_pembayaran)
         try:
             u.label238.hide()
-            u.spinPeriode.hide()  # periode dipilih otomatis (bulan berikutnya yang belum dibayar)
+            u.spinPeriode.hide()
             rents = []
             for r in self.bayar.unpaid_rentals(self.uid):
                 per = self.bayar.next_period(r['id_penyewaan'])
@@ -544,13 +604,13 @@ class UserController:
             for r in rents:
                 u.cmbPilihSewa.addItem(
                     f"{r['nama_kamar']} (#{r['id_penyewaan']}) - bulan ke-{r['periode']}",
-                    r['id_penyewaan']
+                    r['id_penyewaan'],
                 )
 
             def amount():
                 r = next(
                     (x for x in rents if x['id_penyewaan'] == u.cmbPilihSewa.currentData()),
-                    None
+                    None,
                 )
                 monthly = (r['total_harga'] / max(1, r['durasi_bulan'])) if r else 0
                 u.lblJumlahBayar.setText('Rp {:,.0f}'.format(monthly).replace(',', '.'))
@@ -568,13 +628,11 @@ class UserController:
                     ('jumlah', 'Jumlah'),
                     ('metode', 'Metode'),
                     ('status', 'Status'),
-                ]
+                ],
             )
 
-            # --- Tabel riwayat DIBESARKAN: tinggi menyesuaikan jumlah baris (semua baris, termasuk Lunas, terlihat)
             u.tblRiwayatBayar.setMinimumHeight(min(480, max(320, 46 + 46 * len(rows))))
 
-            # --- Kartu "Bayar Tagihan" DIKECILKAN
             u.cardBayar.layout().setContentsMargins(22, 14, 22, 14)
             u.cmbPilihSewa.setMinimumHeight(38)
             u.cmbPilihSewa.setMaximumHeight(38)
@@ -604,7 +662,7 @@ class UserController:
                     self.bayar.pay(self.uid, rid, per, u.cmbMetode.currentText())
                     info(
                         w,
-                        'Pembayaran simulasi berhasil dicatat dan menunggu validasi admin.'
+                        'Pembayaran simulasi berhasil dicatat dan menunggu validasi admin.',
                     )
                     self.router.open_page('user_pembayaran')
                 except Exception as e:
@@ -640,7 +698,7 @@ class UserController:
             p = self.user.get_profile(self.uid)
             aktif = next(
                 (x for x in self.sewa.list_user(self.uid) if x['status'] == 'Aktif'),
-                None
+                None,
             )
             u.label288.setText(p['nama'])
             u.label289.setText('@' + p['username'])
@@ -655,7 +713,6 @@ class UserController:
                 )
             )
 
-            # --- Luruskan kartu avatar: margin simetris, avatar di tengah, isi di tengah vertikal
             lay = u.cardAvatar.layout()
             lay.setContentsMargins(24, 24, 24, 24)
             lay.setAlignment(u.label285, Qt.AlignHCenter)
@@ -665,9 +722,7 @@ class UserController:
             u.txtProfNama.setText(p['nama'])
             u.txtProfUser.setText(p['username'])
             u.txtProfHp.setText(p.get('no_telepon') or '')
-            u.btnProfBatal.clicked.connect(
-                lambda: self.router.open_page('user_dashboard')
-            )
+            u.btnProfBatal.clicked.connect(lambda: self.router.open_page('user_dashboard'))
 
             def save():
                 try:
@@ -676,7 +731,7 @@ class UserController:
                         u.txtProfNama.text().strip(),
                         u.txtProfUser.text().strip(),
                         u.txtProfHp.text().strip(),
-                        u.txtProfPass.text()
+                        u.txtProfPass.text(),
                     )
                     info(w, 'Profil berhasil diperbarui.')
                     self.router.open_page('user_profil')

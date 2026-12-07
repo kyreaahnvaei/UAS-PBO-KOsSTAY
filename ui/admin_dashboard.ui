@@ -1,13 +1,7 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
  <class>Win_admin_dashboard</class>
  <widget class="QMainWindow" name="Win_admin_dashboard">
-  <property name="minimumSize">
-   <size>
-    <width>900</width>
-    <height>560</height>
-   </size>
-  </property>
   <property name="geometry">
    <rect>
     <x>0</x>
@@ -15,6 +9,12 @@
     <width>1180</width>
     <height>720</height>
    </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>900</width>
+    <height>560</height>
+   </size>
   </property>
   <property name="windowTitle">
    <string>KOSTAY - Dashboard Admin</string>
@@ -34,53 +34,53 @@ QWidget#centralwidgetLogin { background: qlineargradient(x1:0,y1:0,x2:1,y2:1, st
 QFrame#sidebarUser, QFrame#sidebarAdmin { background: qlineargradient(x1:0,y1:0,x2:0,y2:1, stop:0 #1B2735, stop:1 #0B5D73); }
 QFrame#sidebarUser QLabel, QFrame#sidebarAdmin QLabel { color: #FFFFFF; }
 QFrame#logoCard { background: #FFFFFF; border-radius: 18px; }
-QLabel[role="roleBadge"] { background: #F7A823; color: #1B2735; border-radius: 10px; padding: 4px 12px; font-weight: 800; letter-spacing: 2px; }
-QFrame#sidebarUser QLabel[role="roleBadge"], QFrame#sidebarAdmin QLabel[role="roleBadge"] { color: #1B2735; }
-QLabel[role="menuHint"] { color: #9FC3CB; font-size: 9pt; }
-QPushButton[nav="true"] { color: #CFE3E6; text-align: left; padding: 13px 18px; border: none; border-radius: 12px; font-weight: 600; background: transparent; }
-QPushButton[nav="true"]:hover { background: rgba(255,255,255,0.10); color: #FFFFFF; }
-QPushButton[nav="true"]:checked { background: qlineargradient(x1:0,y1:0,x2:1,y2:0, stop:0 #12A87B, stop:1 #2DBE7E); color: #FFFFFF; }
-QPushButton[nav="logout"] { color: #FFD9A0; text-align: left; padding: 12px 18px; border: 1px solid rgba(247,168,35,0.7); border-radius: 12px; font-weight: 700; background: transparent; }
-QPushButton[nav="logout"]:hover { background: #F7A823; color: #1B2735; }
+QLabel[role=&quot;roleBadge&quot;] { background: #F7A823; color: #1B2735; border-radius: 10px; padding: 4px 12px; font-weight: 800; letter-spacing: 2px; }
+QFrame#sidebarUser QLabel[role=&quot;roleBadge&quot;], QFrame#sidebarAdmin QLabel[role=&quot;roleBadge&quot;] { color: #1B2735; }
+QLabel[role=&quot;menuHint&quot;] { color: #9FC3CB; font-size: 9pt; }
+QPushButton[nav=&quot;true&quot;] { color: #CFE3E6; text-align: left; padding: 13px 18px; border: none; border-radius: 12px; font-weight: 600; background: transparent; }
+QPushButton[nav=&quot;true&quot;]:hover { background: rgba(255,255,255,0.10); color: #FFFFFF; }
+QPushButton[nav=&quot;true&quot;]:checked { background: qlineargradient(x1:0,y1:0,x2:1,y2:0, stop:0 #12A87B, stop:1 #2DBE7E); color: #FFFFFF; }
+QPushButton[nav=&quot;logout&quot;] { color: #FFD9A0; text-align: left; padding: 12px 18px; border: 1px solid rgba(247,168,35,0.7); border-radius: 12px; font-weight: 700; background: transparent; }
+QPushButton[nav=&quot;logout&quot;]:hover { background: #F7A823; color: #1B2735; }
 
-QFrame[card="white"] { background: #FFFFFF; border: 1px solid #E1ECE9; border-radius: 18px; }
-QFrame[card="mint"] { background: qlineargradient(x1:0,y1:0,x2:1,y2:1, stop:0 #E3F7EF, stop:1 #D2EEF3); border: none; border-radius: 18px; }
-QFrame[card="green"] { background: qlineargradient(x1:0,y1:0,x2:1,y2:1, stop:0 #12A87B, stop:1 #2DBE7E); border-radius: 18px; }
-QFrame[card="navy"] { background: qlineargradient(x1:0,y1:0,x2:1,y2:1, stop:0 #1B2735, stop:1 #0B5D73); border-radius: 18px; }
-QFrame[card="orange"] { background: qlineargradient(x1:0,y1:0,x2:1,y2:1, stop:0 #F7A823, stop:1 #FFC857); border-radius: 18px; }
-QFrame[card="teal"] { background: qlineargradient(x1:0,y1:0,x2:1,y2:1, stop:0 #0B5D73, stop:1 #12A87B); border-radius: 18px; }
-QFrame[card="green"] QLabel, QFrame[card="navy"] QLabel, QFrame[card="teal"] QLabel { color: #FFFFFF; }
-QFrame[card="orange"] QLabel { color: #1B2735; }
+QFrame[card=&quot;white&quot;] { background: #FFFFFF; border: 1px solid #E1ECE9; border-radius: 18px; }
+QFrame[card=&quot;mint&quot;] { background: qlineargradient(x1:0,y1:0,x2:1,y2:1, stop:0 #E3F7EF, stop:1 #D2EEF3); border: none; border-radius: 18px; }
+QFrame[card=&quot;green&quot;] { background: qlineargradient(x1:0,y1:0,x2:1,y2:1, stop:0 #12A87B, stop:1 #2DBE7E); border-radius: 18px; }
+QFrame[card=&quot;navy&quot;] { background: qlineargradient(x1:0,y1:0,x2:1,y2:1, stop:0 #1B2735, stop:1 #0B5D73); border-radius: 18px; }
+QFrame[card=&quot;orange&quot;] { background: qlineargradient(x1:0,y1:0,x2:1,y2:1, stop:0 #F7A823, stop:1 #FFC857); border-radius: 18px; }
+QFrame[card=&quot;teal&quot;] { background: qlineargradient(x1:0,y1:0,x2:1,y2:1, stop:0 #0B5D73, stop:1 #12A87B); border-radius: 18px; }
+QFrame[card=&quot;green&quot;] QLabel, QFrame[card=&quot;navy&quot;] QLabel, QFrame[card=&quot;teal&quot;] QLabel { color: #FFFFFF; }
+QFrame[card=&quot;orange&quot;] QLabel { color: #1B2735; }
 
-QLabel[role="title"] { font-size: 22pt; font-weight: 800; color: #1B2735; }
-QLabel[role="subtitle"] { font-size: 10.5pt; color: #6B7B8C; }
-QLabel[role="section"] { font-size: 13pt; font-weight: 700; color: #1B2735; }
-QLabel[role="statlabel"] { font-size: 10pt; font-weight: 600; }
-QLabel[role="statvalue"] { font-size: 22pt; font-weight: 800; }
-QLabel[role="statsub"] { font-size: 9pt; }
-QLabel[role="price"] { font-size: 14pt; font-weight: 800; color: #12A87B; }
-QLabel[role="roomname"] { font-size: 12pt; font-weight: 700; color: #1B2735; }
-QLabel[role="muted"] { color: #6B7B8C; }
-QLabel[role="error"] { background: #FDECEC; color: #D64545; border-radius: 10px; padding: 8px 12px; font-weight: 600; }
-QLabel[role="fieldlabel"] { font-weight: 600; color: #1B2735; }
-QLabel[role="emoji"] { font-size: 40pt; }
-QLabel[role="chip_mint"] { background: #DFF5EC; color: #0B6B55; border-radius: 12px; padding: 6px 12px; font-weight: 600; }
-QLabel[role="chip_green"] { background: #12A87B; color: #FFFFFF; border-radius: 12px; padding: 5px 12px; font-weight: 700; }
-QLabel[role="chip_orange"] { background: #FFF0D2; color: #A8680A; border-radius: 12px; padding: 5px 12px; font-weight: 700; }
-QLabel[role="chip_navy"] { background: #E4EAF0; color: #1B2735; border-radius: 12px; padding: 5px 12px; font-weight: 700; }
-QFrame[card="roomimg"] { background: qlineargradient(x1:0,y1:0,x2:1,y2:1, stop:0 #D9F3EA, stop:1 #BFE6EE); border-radius: 14px; border: none; }
-QFrame[card="roomimg"] QLabel { color: #0B5D73; }
+QLabel[role=&quot;title&quot;] { font-size: 22pt; font-weight: 800; color: #1B2735; }
+QLabel[role=&quot;subtitle&quot;] { font-size: 10.5pt; color: #6B7B8C; }
+QLabel[role=&quot;section&quot;] { font-size: 13pt; font-weight: 700; color: #1B2735; }
+QLabel[role=&quot;statlabel&quot;] { font-size: 10pt; font-weight: 600; }
+QLabel[role=&quot;statvalue&quot;] { font-size: 22pt; font-weight: 800; }
+QLabel[role=&quot;statsub&quot;] { font-size: 9pt; }
+QLabel[role=&quot;price&quot;] { font-size: 14pt; font-weight: 800; color: #12A87B; }
+QLabel[role=&quot;roomname&quot;] { font-size: 12pt; font-weight: 700; color: #1B2735; }
+QLabel[role=&quot;muted&quot;] { color: #6B7B8C; }
+QLabel[role=&quot;error&quot;] { background: #FDECEC; color: #D64545; border-radius: 10px; padding: 8px 12px; font-weight: 600; }
+QLabel[role=&quot;fieldlabel&quot;] { font-weight: 600; color: #1B2735; }
+QLabel[role=&quot;emoji&quot;] { font-size: 40pt; }
+QLabel[role=&quot;chip_mint&quot;] { background: #DFF5EC; color: #0B6B55; border-radius: 12px; padding: 6px 12px; font-weight: 600; }
+QLabel[role=&quot;chip_green&quot;] { background: #12A87B; color: #FFFFFF; border-radius: 12px; padding: 5px 12px; font-weight: 700; }
+QLabel[role=&quot;chip_orange&quot;] { background: #FFF0D2; color: #A8680A; border-radius: 12px; padding: 5px 12px; font-weight: 700; }
+QLabel[role=&quot;chip_navy&quot;] { background: #E4EAF0; color: #1B2735; border-radius: 12px; padding: 5px 12px; font-weight: 700; }
+QFrame[card=&quot;roomimg&quot;] { background: qlineargradient(x1:0,y1:0,x2:1,y2:1, stop:0 #D9F3EA, stop:1 #BFE6EE); border-radius: 14px; border: none; }
+QFrame[card=&quot;roomimg&quot;] QLabel { color: #0B5D73; }
 
-QPushButton[variant="primary"] { background: qlineargradient(x1:0,y1:0,x2:1,y2:0, stop:0 #0B5D73, stop:1 #12A87B); color: #FFFFFF; border: none; border-radius: 12px; padding: 11px 22px; font-weight: 700; }
-QPushButton[variant="primary"]:hover { background: qlineargradient(x1:0,y1:0,x2:1,y2:0, stop:0 #0E7390, stop:1 #1FC490); }
-QPushButton[variant="accent"] { background: #F7A823; color: #1B2735; border: none; border-radius: 12px; padding: 11px 22px; font-weight: 700; }
-QPushButton[variant="accent"]:hover { background: #FFB93F; }
-QPushButton[variant="danger"] { background: #FDECEC; color: #D64545; border: 1px solid #F5BCBC; border-radius: 12px; padding: 11px 22px; font-weight: 700; }
-QPushButton[variant="danger"]:hover { background: #D64545; color: #FFFFFF; }
-QPushButton[variant="ghost"] { background: transparent; color: #0B5D73; border: 1.5px solid #0B5D73; border-radius: 12px; padding: 10px 22px; font-weight: 700; }
-QPushButton[variant="ghost"]:hover { background: #0B5D73; color: #FFFFFF; }
-QPushButton[variant="link"] { background: transparent; color: #12A87B; border: none; font-weight: 700; }
-QPushButton[variant="link"]:hover { color: #0B5D73; text-decoration: underline; }
+QPushButton[variant=&quot;primary&quot;] { background: qlineargradient(x1:0,y1:0,x2:1,y2:0, stop:0 #0B5D73, stop:1 #12A87B); color: #FFFFFF; border: none; border-radius: 12px; padding: 11px 22px; font-weight: 700; }
+QPushButton[variant=&quot;primary&quot;]:hover { background: qlineargradient(x1:0,y1:0,x2:1,y2:0, stop:0 #0E7390, stop:1 #1FC490); }
+QPushButton[variant=&quot;accent&quot;] { background: #F7A823; color: #1B2735; border: none; border-radius: 12px; padding: 11px 22px; font-weight: 700; }
+QPushButton[variant=&quot;accent&quot;]:hover { background: #FFB93F; }
+QPushButton[variant=&quot;danger&quot;] { background: #FDECEC; color: #D64545; border: 1px solid #F5BCBC; border-radius: 12px; padding: 11px 22px; font-weight: 700; }
+QPushButton[variant=&quot;danger&quot;]:hover { background: #D64545; color: #FFFFFF; }
+QPushButton[variant=&quot;ghost&quot;] { background: transparent; color: #0B5D73; border: 1.5px solid #0B5D73; border-radius: 12px; padding: 10px 22px; font-weight: 700; }
+QPushButton[variant=&quot;ghost&quot;]:hover { background: #0B5D73; color: #FFFFFF; }
+QPushButton[variant=&quot;link&quot;] { background: transparent; color: #12A87B; border: none; font-weight: 700; }
+QPushButton[variant=&quot;link&quot;]:hover { color: #0B5D73; text-decoration: underline; }
 
 QLineEdit, QComboBox, QSpinBox, QDateEdit, QTextEdit { background: #FFFFFF; border: 1.5px solid #D5E3E0; border-radius: 12px; padding: 10px 14px; selection-background-color: #12A87B; }
 QLineEdit:focus, QComboBox:focus, QSpinBox:focus, QDateEdit:focus, QTextEdit:focus { border: 1.5px solid #12A87B; }
@@ -96,8 +96,8 @@ QListWidget::item { padding: 14px; border-bottom: 1px solid #EEF3F2; border-radi
 QListWidget::item:selected { background: #D9F3EA; color: #1B2735; }
 QProgressBar { background: rgba(255,255,255,0.25); border: none; border-radius: 6px; }
 QProgressBar::chunk { background: #F7A823; border-radius: 6px; }
-QFrame[card="white"] QProgressBar { background: #E1ECE9; }
-QFrame[card="white"] QProgressBar::chunk { background: #12A87B; }
+QFrame[card=&quot;white&quot;] QProgressBar { background: #E1ECE9; }
+QFrame[card=&quot;white&quot;] QProgressBar::chunk { background: #12A87B; }
 QScrollBar:vertical { background: transparent; width: 10px; }
 QScrollBar::handle:vertical { background: #BFD6D1; border-radius: 5px; min-height: 30px; }
 QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }
@@ -129,6 +129,12 @@ QScrollArea#scrollMain QScrollBar::add-line, QScrollArea#scrollMain QScrollBar::
     </property>
     <item>
      <widget class="QFrame" name="sidebarAdmin">
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Fixed" vsizetype="Expanding">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
       <property name="minimumSize">
        <size>
         <width>256</width>
@@ -140,12 +146,6 @@ QScrollArea#scrollMain QScrollBar::add-line, QScrollArea#scrollMain QScrollBar::
         <width>256</width>
         <height>16777215</height>
        </size>
-      </property>
-      <property name="sizePolicy">
-       <sizepolicy hsizetype="Fixed" vsizetype="Expanding">
-        <horstretch>0</horstretch>
-        <verstretch>0</verstretch>
-       </sizepolicy>
       </property>
       <layout class="QVBoxLayout" name="sidebarLayout" stretch="0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0">
        <property name="spacing">
@@ -165,17 +165,17 @@ QScrollArea#scrollMain QScrollBar::add-line, QScrollArea#scrollMain QScrollBar::
        </property>
        <item>
         <widget class="QFrame" name="logoCard">
-         <property name="minimumSize">
-          <size>
-           <width>0</width>
-           <height>143</height>
-          </size>
-         </property>
          <property name="sizePolicy">
           <sizepolicy hsizetype="Preferred" vsizetype="Minimum">
            <horstretch>0</horstretch>
            <verstretch>0</verstretch>
           </sizepolicy>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>143</height>
+          </size>
          </property>
          <layout class="QVBoxLayout" name="lay365">
           <property name="spacing">
@@ -208,7 +208,7 @@ QScrollArea#scrollMain QScrollBar::add-line, QScrollArea#scrollMain QScrollBar::
              </size>
             </property>
             <property name="text">
-             <string />
+             <string/>
             </property>
             <property name="pixmap">
              <pixmap>../images/logo.png</pixmap>
@@ -239,6 +239,12 @@ QScrollArea#scrollMain QScrollBar::add-line, QScrollArea#scrollMain QScrollBar::
        </item>
        <item alignment="Qt::AlignLeft">
         <widget class="QLabel" name="label366">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
          <property name="minimumSize">
           <size>
            <width>81</width>
@@ -250,12 +256,6 @@ QScrollArea#scrollMain QScrollBar::add-line, QScrollArea#scrollMain QScrollBar::
            <width>16777215</width>
            <height>25</height>
           </size>
-         </property>
-         <property name="sizePolicy">
-          <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
-           <horstretch>0</horstretch>
-           <verstretch>0</verstretch>
-          </sizepolicy>
          </property>
          <property name="text">
           <string>ADMIN</string>
@@ -286,17 +286,17 @@ QScrollArea#scrollMain QScrollBar::add-line, QScrollArea#scrollMain QScrollBar::
        </item>
        <item>
         <widget class="QLabel" name="label367">
-         <property name="minimumSize">
-          <size>
-           <width>0</width>
-           <height>16</height>
-          </size>
-         </property>
          <property name="sizePolicy">
           <sizepolicy hsizetype="Preferred" vsizetype="Minimum">
            <horstretch>0</horstretch>
            <verstretch>0</verstretch>
           </sizepolicy>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>16</height>
+          </size>
          </property>
          <property name="text">
           <string>Menu setelah login</string>
@@ -324,6 +324,12 @@ QScrollArea#scrollMain QScrollBar::add-line, QScrollArea#scrollMain QScrollBar::
        </item>
        <item>
         <widget class="QPushButton" name="btnAdminDashboard">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
          <property name="minimumSize">
           <size>
            <width>132</width>
@@ -335,12 +341,6 @@ QScrollArea#scrollMain QScrollBar::add-line, QScrollArea#scrollMain QScrollBar::
            <width>16777215</width>
            <height>43</height>
           </size>
-         </property>
-         <property name="sizePolicy">
-          <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
-           <horstretch>0</horstretch>
-           <verstretch>0</verstretch>
-          </sizepolicy>
          </property>
          <property name="cursor">
           <cursorShape>PointingHandCursor</cursorShape>
@@ -380,6 +380,12 @@ QScrollArea#scrollMain QScrollBar::add-line, QScrollArea#scrollMain QScrollBar::
        </item>
        <item>
         <widget class="QPushButton" name="btnAdminKamar">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
          <property name="minimumSize">
           <size>
            <width>148</width>
@@ -391,12 +397,6 @@ QScrollArea#scrollMain QScrollBar::add-line, QScrollArea#scrollMain QScrollBar::
            <width>16777215</width>
            <height>43</height>
           </size>
-         </property>
-         <property name="sizePolicy">
-          <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
-           <horstretch>0</horstretch>
-           <verstretch>0</verstretch>
-          </sizepolicy>
          </property>
          <property name="cursor">
           <cursorShape>PointingHandCursor</cursorShape>
@@ -433,6 +433,12 @@ QScrollArea#scrollMain QScrollBar::add-line, QScrollArea#scrollMain QScrollBar::
        </item>
        <item>
         <widget class="QPushButton" name="btnAdminUser">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
          <property name="minimumSize">
           <size>
            <width>136</width>
@@ -444,12 +450,6 @@ QScrollArea#scrollMain QScrollBar::add-line, QScrollArea#scrollMain QScrollBar::
            <width>16777215</width>
            <height>43</height>
           </size>
-         </property>
-         <property name="sizePolicy">
-          <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
-           <horstretch>0</horstretch>
-           <verstretch>0</verstretch>
-          </sizepolicy>
          </property>
          <property name="cursor">
           <cursorShape>PointingHandCursor</cursorShape>
@@ -486,6 +486,12 @@ QScrollArea#scrollMain QScrollBar::add-line, QScrollArea#scrollMain QScrollBar::
        </item>
        <item>
         <widget class="QPushButton" name="btnAdminValidasi">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
          <property name="minimumSize">
           <size>
            <width>195</width>
@@ -497,12 +503,6 @@ QScrollArea#scrollMain QScrollBar::add-line, QScrollArea#scrollMain QScrollBar::
            <width>16777215</width>
            <height>43</height>
           </size>
-         </property>
-         <property name="sizePolicy">
-          <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
-           <horstretch>0</horstretch>
-           <verstretch>0</verstretch>
-          </sizepolicy>
          </property>
          <property name="cursor">
           <cursorShape>PointingHandCursor</cursorShape>
@@ -539,6 +539,12 @@ QScrollArea#scrollMain QScrollBar::add-line, QScrollArea#scrollMain QScrollBar::
        </item>
        <item>
         <widget class="QPushButton" name="btnAdminLaporan">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
          <property name="minimumSize">
           <size>
            <width>116</width>
@@ -550,12 +556,6 @@ QScrollArea#scrollMain QScrollBar::add-line, QScrollArea#scrollMain QScrollBar::
            <width>16777215</width>
            <height>43</height>
           </size>
-         </property>
-         <property name="sizePolicy">
-          <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
-           <horstretch>0</horstretch>
-           <verstretch>0</verstretch>
-          </sizepolicy>
          </property>
          <property name="cursor">
           <cursorShape>PointingHandCursor</cursorShape>
@@ -592,6 +592,12 @@ QScrollArea#scrollMain QScrollBar::add-line, QScrollArea#scrollMain QScrollBar::
        </item>
        <item>
         <widget class="QPushButton" name="btnAdminNotif">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
          <property name="minimumSize">
           <size>
            <width>162</width>
@@ -603,12 +609,6 @@ QScrollArea#scrollMain QScrollBar::add-line, QScrollArea#scrollMain QScrollBar::
            <width>16777215</width>
            <height>43</height>
           </size>
-         </property>
-         <property name="sizePolicy">
-          <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
-           <horstretch>0</horstretch>
-           <verstretch>0</verstretch>
-          </sizepolicy>
          </property>
          <property name="cursor">
           <cursorShape>PointingHandCursor</cursorShape>
@@ -645,6 +645,12 @@ QScrollArea#scrollMain QScrollBar::add-line, QScrollArea#scrollMain QScrollBar::
        </item>
        <item>
         <widget class="QPushButton" name="btnAdminLogout">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
          <property name="minimumSize">
           <size>
            <width>109</width>
@@ -656,12 +662,6 @@ QScrollArea#scrollMain QScrollBar::add-line, QScrollArea#scrollMain QScrollBar::
            <width>16777215</width>
            <height>43</height>
           </size>
-         </property>
-         <property name="sizePolicy">
-          <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
-           <horstretch>0</horstretch>
-           <verstretch>0</verstretch>
-          </sizepolicy>
          </property>
          <property name="cursor">
           <cursorShape>PointingHandCursor</cursorShape>
@@ -686,6 +686,14 @@ QScrollArea#scrollMain QScrollBar::add-line, QScrollArea#scrollMain QScrollBar::
        <bool>true</bool>
       </property>
       <widget class="StyledContent" name="contentMain">
+       <property name="geometry">
+        <rect>
+         <x>0</x>
+         <y>0</y>
+         <width>924</width>
+         <height>720</height>
+        </rect>
+       </property>
        <property name="minimumSize">
         <size>
          <width>640</width>
@@ -744,17 +752,17 @@ QScrollArea#scrollMain QScrollBar::add-line, QScrollArea#scrollMain QScrollBar::
             </property>
             <item>
              <widget class="QLabel" name="label356">
-              <property name="minimumSize">
-               <size>
-                <width>0</width>
-                <height>40</height>
-               </size>
-              </property>
               <property name="sizePolicy">
                <sizepolicy hsizetype="Preferred" vsizetype="Minimum">
                 <horstretch>0</horstretch>
                 <verstretch>0</verstretch>
                </sizepolicy>
+              </property>
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>40</height>
+               </size>
               </property>
               <property name="text">
                <string>Dashboard Admin 🛡️</string>
@@ -782,17 +790,17 @@ QScrollArea#scrollMain QScrollBar::add-line, QScrollArea#scrollMain QScrollBar::
             </item>
             <item>
              <widget class="QLabel" name="label357">
-              <property name="minimumSize">
-               <size>
-                <width>0</width>
-                <height>19</height>
-               </size>
-              </property>
               <property name="sizePolicy">
                <sizepolicy hsizetype="Preferred" vsizetype="Minimum">
                 <horstretch>0</horstretch>
                 <verstretch>0</verstretch>
                </sizepolicy>
+              </property>
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>19</height>
+               </size>
               </property>
               <property name="text">
                <string>Pantau kamar, penyewa, pembayaran, dan pemasukan KOSTAY.</string>
@@ -822,6 +830,12 @@ QScrollArea#scrollMain QScrollBar::add-line, QScrollArea#scrollMain QScrollBar::
           </item>
           <item alignment="Qt::AlignVCenter">
            <widget class="QLabel" name="label361">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
             <property name="minimumSize">
              <size>
               <width>89</width>
@@ -834,14 +848,8 @@ QScrollArea#scrollMain QScrollBar::add-line, QScrollArea#scrollMain QScrollBar::
               <height>130</height>
              </size>
             </property>
-            <property name="sizePolicy">
-             <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
-              <horstretch>0</horstretch>
-              <verstretch>0</verstretch>
-             </sizepolicy>
-            </property>
             <property name="text">
-             <string />
+             <string/>
             </property>
             <property name="pixmap">
              <pixmap>../images/mascot_5.png</pixmap>
@@ -870,7 +878,7 @@ QScrollArea#scrollMain QScrollBar::add-line, QScrollArea#scrollMain QScrollBar::
          </spacer>
         </item>
         <item>
-         <layout class="QHBoxLayout" name="ly18" stretch="187,0,186,0,216,0,193">
+         <layout class="QHBoxLayout" name="ly18" stretch="187,0,0,216,0,193">
           <property name="spacing">
            <number>0</number>
           </property>
@@ -888,17 +896,17 @@ QScrollArea#scrollMain QScrollBar::add-line, QScrollArea#scrollMain QScrollBar::
           </property>
           <item>
            <widget class="QFrame" name="frame333">
-            <property name="minimumSize">
-             <size>
-              <width>0</width>
-              <height>108</height>
-             </size>
-            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Minimum">
               <horstretch>0</horstretch>
               <verstretch>0</verstretch>
              </sizepolicy>
+            </property>
+            <property name="minimumSize">
+             <size>
+              <width>0</width>
+              <height>108</height>
+             </size>
             </property>
             <property name="card" stdset="0">
              <string>navy</string>
@@ -969,72 +977,6 @@ QScrollArea#scrollMain QScrollBar::add-line, QScrollArea#scrollMain QScrollBar::
            </spacer>
           </item>
           <item>
-           <widget class="QFrame" name="frame338">
-            <property name="minimumSize">
-             <size>
-              <width>0</width>
-              <height>108</height>
-             </size>
-            </property>
-            <property name="sizePolicy">
-             <sizepolicy hsizetype="Preferred" vsizetype="Minimum">
-              <horstretch>0</horstretch>
-              <verstretch>0</verstretch>
-             </sizepolicy>
-            </property>
-            <property name="card" stdset="0">
-             <string>green</string>
-            </property>
-            <layout class="QVBoxLayout" name="lay337">
-             <property name="spacing">
-              <number>2</number>
-             </property>
-             <property name="leftMargin">
-              <number>20</number>
-             </property>
-             <property name="topMargin">
-              <number>16</number>
-             </property>
-             <property name="rightMargin">
-              <number>20</number>
-             </property>
-             <property name="bottomMargin">
-              <number>16</number>
-             </property>
-             <item>
-              <widget class="QLabel" name="label334">
-               <property name="text">
-                <string>✅  Kamar Terisi</string>
-               </property>
-               <property name="role" stdset="0">
-                <string>statlabel</string>
-               </property>
-              </widget>
-             </item>
-             <item>
-              <widget class="QLabel" name="label335">
-               <property name="text">
-                <string>18</string>
-               </property>
-               <property name="role" stdset="0">
-                <string>statvalue</string>
-               </property>
-              </widget>
-             </item>
-             <item>
-              <widget class="QLabel" name="label336">
-               <property name="text">
-                <string>75% okupansi</string>
-               </property>
-               <property name="role" stdset="0">
-                <string>statsub</string>
-               </property>
-              </widget>
-             </item>
-            </layout>
-           </widget>
-          </item>
-          <item>
            <spacer name="sp20">
             <property name="orientation">
              <enum>Qt::Horizontal</enum>
@@ -1052,17 +994,17 @@ QScrollArea#scrollMain QScrollBar::add-line, QScrollArea#scrollMain QScrollBar::
           </item>
           <item>
            <widget class="QFrame" name="frame343">
-            <property name="minimumSize">
-             <size>
-              <width>0</width>
-              <height>108</height>
-             </size>
-            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Minimum">
               <horstretch>0</horstretch>
               <verstretch>0</verstretch>
              </sizepolicy>
+            </property>
+            <property name="minimumSize">
+             <size>
+              <width>0</width>
+              <height>108</height>
+             </size>
             </property>
             <property name="card" stdset="0">
              <string>orange</string>
@@ -1134,17 +1076,17 @@ QScrollArea#scrollMain QScrollBar::add-line, QScrollArea#scrollMain QScrollBar::
           </item>
           <item>
            <widget class="QFrame" name="frame348">
-            <property name="minimumSize">
-             <size>
-              <width>0</width>
-              <height>108</height>
-             </size>
-            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Minimum">
               <horstretch>0</horstretch>
               <verstretch>0</verstretch>
              </sizepolicy>
+            </property>
+            <property name="minimumSize">
+             <size>
+              <width>0</width>
+              <height>108</height>
+             </size>
             </property>
             <property name="card" stdset="0">
              <string>teal</string>
@@ -1235,17 +1177,17 @@ QScrollArea#scrollMain QScrollBar::add-line, QScrollArea#scrollMain QScrollBar::
           </property>
           <item>
            <widget class="QFrame" name="cardRecent">
-            <property name="minimumSize">
-             <size>
-              <width>0</width>
-              <height>351</height>
-             </size>
-            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Minimum">
               <horstretch>0</horstretch>
               <verstretch>0</verstretch>
              </sizepolicy>
+            </property>
+            <property name="minimumSize">
+             <size>
+              <width>0</width>
+              <height>351</height>
+             </size>
             </property>
             <property name="card" stdset="0">
              <string>white</string>
@@ -1316,17 +1258,17 @@ QScrollArea#scrollMain QScrollBar::add-line, QScrollArea#scrollMain QScrollBar::
           </item>
           <item>
            <widget class="QFrame" name="cardPending">
-            <property name="minimumSize">
-             <size>
-              <width>0</width>
-              <height>220</height>
-             </size>
-            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Expanding">
               <horstretch>0</horstretch>
               <verstretch>0</verstretch>
              </sizepolicy>
+            </property>
+            <property name="minimumSize">
+             <size>
+              <width>0</width>
+              <height>220</height>
+             </size>
             </property>
             <property name="card" stdset="0">
              <string>white</string>
@@ -1349,17 +1291,17 @@ QScrollArea#scrollMain QScrollBar::add-line, QScrollArea#scrollMain QScrollBar::
              </property>
              <item>
               <widget class="QLabel" name="label352">
-               <property name="minimumSize">
-                <size>
-                 <width>0</width>
-                 <height>23</height>
-                </size>
-               </property>
                <property name="sizePolicy">
                 <sizepolicy hsizetype="Preferred" vsizetype="Minimum">
                  <horstretch>0</horstretch>
                  <verstretch>0</verstretch>
                 </sizepolicy>
+               </property>
+               <property name="minimumSize">
+                <size>
+                 <width>0</width>
+                 <height>23</height>
+                </size>
                </property>
                <property name="text">
                 <string>Pembayaran Menunggu</string>
@@ -1387,17 +1329,17 @@ QScrollArea#scrollMain QScrollBar::add-line, QScrollArea#scrollMain QScrollBar::
              </item>
              <item>
               <widget class="QTableWidget" name="tblPending">
-               <property name="minimumSize">
-                <size>
-                 <width>220</width>
-                 <height>140</height>
-                </size>
-               </property>
                <property name="sizePolicy">
                 <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
                  <horstretch>0</horstretch>
                  <verstretch>0</verstretch>
                 </sizepolicy>
+               </property>
+               <property name="minimumSize">
+                <size>
+                 <width>220</width>
+                 <height>140</height>
+                </size>
                </property>
                <property name="editTriggers">
                 <set>QAbstractItemView::NoEditTriggers</set>
@@ -1423,9 +1365,9 @@ QScrollArea#scrollMain QScrollBar::add-line, QScrollArea#scrollMain QScrollBar::
                <attribute name="verticalHeaderDefaultSectionSize">
                 <number>44</number>
                </attribute>
-               <row />
-               <row />
-               <row />
+               <row/>
+               <row/>
+               <row/>
                <column>
                 <property name="text">
                  <string>ID</string>
@@ -1506,6 +1448,12 @@ QScrollArea#scrollMain QScrollBar::add-line, QScrollArea#scrollMain QScrollBar::
              </item>
              <item alignment="Qt::AlignLeft">
               <widget class="QPushButton" name="btnBukaValidasi">
+               <property name="sizePolicy">
+                <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+                 <horstretch>0</horstretch>
+                 <verstretch>0</verstretch>
+                </sizepolicy>
+               </property>
                <property name="minimumSize">
                 <size>
                  <width>148</width>
@@ -1517,12 +1465,6 @@ QScrollArea#scrollMain QScrollBar::add-line, QScrollArea#scrollMain QScrollBar::
                  <width>16777215</width>
                  <height>41</height>
                 </size>
-               </property>
-               <property name="sizePolicy">
-                <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
-                 <horstretch>0</horstretch>
-                 <verstretch>0</verstretch>
-                </sizepolicy>
                </property>
                <property name="cursor">
                 <cursorShape>PointingHandCursor</cursorShape>
@@ -1555,6 +1497,6 @@ QScrollArea#scrollMain QScrollBar::add-line, QScrollArea#scrollMain QScrollBar::
    <container>1</container>
   </customwidget>
  </customwidgets>
- <resources />
- <connections />
+ <resources/>
+ <connections/>
 </ui>
