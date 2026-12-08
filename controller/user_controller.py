@@ -482,7 +482,7 @@ class UserController:
                         '⚠️',
                     )
                     return
-                if confirm(w, 'Buat penyewaan dan lanjutkan ke pembayaran simulasi?'):
+                if confirm(w, 'Buat penyewaan dan lanjutkan ke pembayaran'):
                     try:
                         rid, amount = self.sewa.create(
                             self.uid,
@@ -636,12 +636,38 @@ class UserController:
             u.cardBayar.layout().setContentsMargins(22, 14, 22, 14)
             u.cmbPilihSewa.setMinimumHeight(38)
             u.cmbPilihSewa.setMaximumHeight(38)
-            u.cmbMetode.setMinimumHeight(38)
-            u.cmbMetode.setMaximumHeight(38)
+            u.cmbMetode.setMinimumHeight(42)
+            u.cmbMetode.setMaximumHeight(42)
             u.cardJumlah.setFixedHeight(66)
             u.cardJumlah.layout().setContentsMargins(16, 8, 16, 8)
             u.lblJumlahBayar.setMinimumHeight(0)
             u.btnBayar.setFixedHeight(42)
+
+            # Pastikan opsi E-Wallet tidak ada, hanya Transfer Bank dan Tunai
+            idx_ewallet = u.cmbMetode.findText('E-Wallet', Qt.MatchContains)
+            if idx_ewallet >= 0:
+                u.cmbMetode.removeItem(idx_ewallet)
+
+            lblRekening = QLabel(
+                'No. Rekening: BCA 1234567890 a.n. KOsSTAY',
+                u.cardBayar,
+            )
+            lblRekening.setProperty('role', 'muted')
+            lblRekening.setWordWrap(True)
+            lblRekening.setVisible(False)
+
+            ly_bayar = u.cardBayar.layout()
+            idx_ly21 = ly_bayar.indexOf(u.ly21)
+            if idx_ly21 >= 0:
+                ly_bayar.insertWidget(idx_ly21 + 1, lblRekening)
+            else:
+                ly_bayar.addWidget(lblRekening)
+
+            def toggle_rekening(teks):
+                lblRekening.setVisible('transfer bank' in teks.lower())
+
+            u.cmbMetode.currentTextChanged.connect(toggle_rekening)
+            toggle_rekening(u.cmbMetode.currentText())
 
             for f in u.lblJumlahBayar.findChildren(LabelFitter):
                 f.start = 16
@@ -662,7 +688,7 @@ class UserController:
                     self.bayar.pay(self.uid, rid, per, u.cmbMetode.currentText())
                     info(
                         w,
-                        'Pembayaran simulasi berhasil dicatat dan menunggu validasi admin.',
+                        'Pembayaran berhasil dicatat dan menunggu validasi admin.',
                     )
                     self.router.open_page('user_pembayaran')
                 except Exception as e:
@@ -672,7 +698,7 @@ class UserController:
         except Exception as e:
             error(w, e)
         return w
-
+        
     def notifikasi(self):  # Menampilkan halaman notifikasi milik user
         w, u = self.page('user_notifikasi', Ui_Win_user_notifikasi)
         try:
