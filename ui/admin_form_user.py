@@ -18,7 +18,7 @@ class Ui_Win_admin_form_user(object):
         Win_admin_form_user.setMinimumSize(QtCore.QSize(900, 560))
         Win_admin_form_user.resize(1180, 720)
         Win_admin_form_user.setStyleSheet("\n"
-"* { font-family: \'Segoe UI\', \'Inter\', sans-serif; font-size: 10pt; color: #243040; }\n"
+"* { font-family: 'Segoe UI', 'Inter', sans-serif; font-size: 10pt; color: #243040; }\n"
 "QMainWindow, QWidget#centralwidget { background: #F4F8F7; }\n"
 "QLabel { background: transparent; }\n"
 "QCheckBox { background: transparent; spacing: 8px; }\n"
@@ -102,7 +102,7 @@ class Ui_Win_admin_form_user(object):
 "QWidget#contentMain { background: transparent; }\n"
 "QScrollArea#scrollMain QScrollBar:vertical { background: transparent; width: 10px; margin: 0; }\n"
 "QScrollArea#scrollMain QScrollBar::handle:vertical { background: #C3D3D1; border-radius: 5px; min-height: 30px; }\n"
-"QScrollArea#scrollMain QScrollBar:horizontal { background: transparent; height: 10px; margin: 0; }\n"
+"QScrollArea#scrollMain QScrollBar::horizontal { background: transparent; height: 10px; margin: 0; }\n"
 "QScrollArea#scrollMain QScrollBar::handle:horizontal { background: #C3D3D1; border-radius: 5px; min-width: 30px; }\n"
 "QScrollArea#scrollMain QScrollBar::add-line, QScrollArea#scrollMain QScrollBar::sub-line { width: 0; height: 0; }\n"
 "")
@@ -432,20 +432,6 @@ class Ui_Win_admin_form_user(object):
         self.label446.setSizePolicy(sizePolicy)
         self.label446.setObjectName("label446")
         self.ly18.addWidget(self.label446, 0, QtCore.Qt.AlignVCenter)
-        spacerItem17 = QtWidgets.QSpacerItem(10, 20, QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Minimum)
-        self.ly18.addItem(spacerItem17)
-        self.label448 = QtWidgets.QLabel(self.cardFormUser)
-        self.label448.setMinimumSize(QtCore.QSize(27, 17))
-        self.label448.setMaximumSize(QtCore.QSize(16777215, 17))
-        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Fixed)
-        sizePolicy.setHorizontalStretch(0)
-        sizePolicy.setVerticalStretch(0)
-        sizePolicy.setHeightForWidth(self.label448.sizePolicy().hasHeightForWidth())
-        self.label448.setSizePolicy(sizePolicy)
-        self.label448.setObjectName("label448")
-        self.ly18.addWidget(self.label448, 0, QtCore.Qt.AlignVCenter)
-        self.ly18.setStretch(0, 439)
-        self.ly18.setStretch(1, 1)
         self.ly11.addLayout(self.ly18)
         spacerItem18 = QtWidgets.QSpacerItem(20, 13, QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Fixed)
         self.ly11.addItem(spacerItem18)
@@ -461,24 +447,9 @@ class Ui_Win_admin_form_user(object):
         sizePolicy.setVerticalStretch(0)
         sizePolicy.setHeightForWidth(self.txtTeleponUser.sizePolicy().hasHeightForWidth())
         self.txtTeleponUser.setSizePolicy(sizePolicy)
+        self.txtTeleponUser.setValidator(QtGui.QRegExpValidator(QtCore.QRegExp("[0-9]*"), self.txtTeleponUser))
         self.txtTeleponUser.setObjectName("txtTeleponUser")
         self.ly21.addWidget(self.txtTeleponUser, 0, QtCore.Qt.AlignVCenter)
-        spacerItem19 = QtWidgets.QSpacerItem(24, 20, QtWidgets.QSizePolicy.Fixed, QtWidgets.QSizePolicy.Minimum)
-        self.ly21.addItem(spacerItem19)
-        self.cmbRoleUser = QtWidgets.QComboBox(self.cardFormUser)
-        self.cmbRoleUser.setMinimumSize(QtCore.QSize(256, 43))
-        self.cmbRoleUser.setMaximumSize(QtCore.QSize(16777215, 43))
-        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Fixed)
-        sizePolicy.setHorizontalStretch(0)
-        sizePolicy.setVerticalStretch(0)
-        sizePolicy.setHeightForWidth(self.cmbRoleUser.sizePolicy().hasHeightForWidth())
-        self.cmbRoleUser.setSizePolicy(sizePolicy)
-        self.cmbRoleUser.setObjectName("cmbRoleUser")
-        self.cmbRoleUser.addItem("")
-        self.cmbRoleUser.addItem("")
-        self.ly21.addWidget(self.cmbRoleUser, 0, QtCore.Qt.AlignVCenter)
-        self.ly21.setStretch(0, 439)
-        self.ly21.setStretch(2, 321)
         self.ly11.addLayout(self.ly21)
         spacerItem20 = QtWidgets.QSpacerItem(20, 27, QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Fixed)
         self.ly11.addItem(spacerItem20)
@@ -590,11 +561,7 @@ class Ui_Win_admin_form_user(object):
         self.txtUsernameUser.setPlaceholderText(_translate("Win_admin_form_user", "Username"))
         self.label446.setText(_translate("Win_admin_form_user", "No. Telepon"))
         self.label446.setProperty("role", _translate("Win_admin_form_user", "fieldlabel"))
-        self.label448.setText(_translate("Win_admin_form_user", "Role"))
-        self.label448.setProperty("role", _translate("Win_admin_form_user", "fieldlabel"))
         self.txtTeleponUser.setPlaceholderText(_translate("Win_admin_form_user", "08xxxxxxxxxx"))
-        self.cmbRoleUser.setItemText(0, _translate("Win_admin_form_user", "User"))
-        self.cmbRoleUser.setItemText(1, _translate("Win_admin_form_user", "Admin"))
         self.label451.setText(_translate("Win_admin_form_user", "Password"))
         self.label451.setProperty("role", _translate("Win_admin_form_user", "fieldlabel"))
         self.txtPasswordUser.setPlaceholderText(_translate("Win_admin_form_user", "Password"))

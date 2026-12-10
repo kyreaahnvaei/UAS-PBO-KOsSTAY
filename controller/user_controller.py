@@ -113,7 +113,13 @@ class UserController:
                 lambda checked=False, t=target: self.router.open_page(t)
             )
 
-        u.btnUserLogout.clicked.connect(self.router.logout)
+        u.btnUserLogout.clicked.connect(
+            lambda checked=False, win=w: (
+                self.router.logout()
+                if confirm(win, 'Apakah Anda yakin ingin logout?')
+                else None
+            )
+        )
 
         try:
             set_badge(u.btnUserNotifikasi, self.notif.count_unread(self.uid))
@@ -439,15 +445,46 @@ class UserController:
             )
             u.label170.setText(r.get('deskripsi') or '-')
 
-            u.label165.setText(r.get('fasilitas') or '-')
-            u.label165.setWordWrap(True)
-            u.label165.setMinimumSize(0, 0)
-            u.label165.setMaximumWidth(16777215)
-            u.label165.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Preferred)
-            for f in u.label165.findChildren(LabelFitter):
-                f.min = min(f.min, 10)
-                f._last = None
-                f.schedule()
+            for attr in ('label164', 'label165', 'label166', 'label167'):
+                if hasattr(u, attr):
+                    lbl_old = getattr(u, attr)
+                    lbl_old.hide()
+                    lbl_old.setParent(None)
+                    lbl_old.deleteLater()
+
+            while u.ly14.count():
+                item = u.ly14.takeAt(0)
+                if item.widget():
+                    item.widget().hide()
+                    item.widget().setParent(None)
+                    item.widget().deleteLater()
+
+            raw_fac = r.get('fasilitas') or ''
+            seen_fac = set()
+            fac_items = []
+            for part in raw_fac.split(','):
+                clean = ' '.join(part.strip().split())
+                key = clean.lower()
+                if clean and key not in seen_fac:
+                    seen_fac.add(key)
+                    fac_items.append(clean)
+
+            if not fac_items:
+                fac_items = ['-']
+
+            for idx, fac_text in enumerate(fac_items):
+                if idx > 0:
+                    u.ly14.addSpacing(8)
+                chip = QLabel(fac_text, u.cardDetailKiri)
+                chip.setMinimumHeight(29)
+                chip.setMaximumHeight(29)
+                chip.setAlignment(Qt.AlignCenter)
+                chip.setProperty('role', 'chip_mint')
+                chip.style().unpolish(chip)
+                chip.style().polish(chip)
+                u.ly14.addWidget(chip, 0, Qt.AlignVCenter)
+
+            u.ly14.addStretch(1)
 
             for f in u.lblTotalHarga.findChildren(LabelFitter):
                 f.start = 20

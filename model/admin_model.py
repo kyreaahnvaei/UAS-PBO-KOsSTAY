@@ -113,6 +113,7 @@ class AdminModel(BaseModel):
         )
 
     def save_user(self, data, user_id=None):
+        role_val = (data.get('role') or 'user').lower()
         if user_id:
             if data.get('password'):
                 self.execute(
@@ -121,7 +122,7 @@ class AdminModel(BaseModel):
                         data['nama'],
                         data['username'],
                         data.get('no_telepon'),
-                        data['role'],
+                        role_val,
                         hashlib.sha256(data['password'].encode()).hexdigest(),
                         user_id,
                     ),
@@ -129,7 +130,7 @@ class AdminModel(BaseModel):
             else:
                 self.execute(
                     "UPDATE users SET nama=%s,username=%s,no_telepon=%s,role=%s WHERE id_user=%s",
-                    (data['nama'], data['username'], data.get('no_telepon'), data['role'], user_id),
+                    (data['nama'], data['username'], data.get('no_telepon'), role_val, user_id),
                 )
             return user_id
         if not data.get('password'):
@@ -140,7 +141,7 @@ class AdminModel(BaseModel):
                 data['nama'],
                 data['username'],
                 data.get('no_telepon'),
-                data['role'],
+                role_val,
                 hashlib.sha256(data['password'].encode()).hexdigest(),
             ),
         )[0]

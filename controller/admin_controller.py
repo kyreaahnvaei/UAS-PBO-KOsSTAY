@@ -1,6 +1,6 @@
 import os
-from PyQt5.QtCore import Qt, QDate
-from PyQt5.QtGui import QPixmap
+from PyQt5.QtCore import Qt, QDate, QRegExp
+from PyQt5.QtGui import QPixmap, QRegExpValidator
 from PyQt5.QtWidgets import (
     QMainWindow, QDialog, QVBoxLayout, QHBoxLayout, QLabel, QLineEdit,
     QComboBox, QSpinBox, QTextEdit, QDialogButtonBox, QFileDialog,
@@ -70,7 +70,13 @@ class AdminController:
                 lambda checked=False, t=target: self.router.open_page(t)
             )
 
-        ui.btnAdminLogout.clicked.connect(self.router.logout)
+        ui.btnAdminLogout.clicked.connect(
+            lambda checked=False, win=w: (
+                self.router.logout()
+                if confirm(win, 'Apakah Anda yakin ingin logout?')
+                else None
+            )
+        )
 
         try:
             pending_pay = int(self.model.get_payment_stats()['pending'] or 0)
@@ -401,22 +407,27 @@ class AdminController:
 
         def form(row=None):  # Membuka form tambah atau edit user
             fw, fu = self.page('admin_form_user', Ui_Win_admin_form_user)
+            fu.txtTeleponUser.setValidator(QRegExpValidator(QRegExp(r'[0-9]*'), fu.txtTeleponUser))
+
             if row:
                 fu.txtNamaUser.setText(row['nama'])
                 fu.txtUsernameUser.setText(row['username'])
                 fu.txtTeleponUser.setText(row.get('no_telepon') or '')
-                fu.cmbRoleUser.setCurrentText(row['role'].capitalize())
 
-            fu.label448.setAlignment(Qt.AlignLeft | Qt.AlignVCenter)
             fu.btnBatal.clicked.connect(lambda: self.router.open_page('admin_user'))
 
             def save():  # Menyimpan data user yang telah diisi
                 try:
+                    no_telp = fu.txtTeleponUser.text().strip()
+                    if no_telp and not no_telp.isdigit():
+                        raise ValueError('No. Telepon hanya boleh berisi angka.')
+
+                    role_val = (row.get('role') if row else 'user') or 'user'
                     d = {
                         'nama': fu.txtNamaUser.text().strip(),
                         'username': fu.txtUsernameUser.text().strip(),
-                        'no_telepon': fu.txtTeleponUser.text().strip(),
-                        'role': fu.cmbRoleUser.currentText().lower(),
+                        'no_telepon': no_telp,
+                        'role': str(role_val).lower(),
                         'password': fu.txtPasswordUser.text(),
                     }
                     if not d['nama'] or not d['username']:
