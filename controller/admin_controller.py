@@ -57,6 +57,9 @@ class AdminController:
         responsive.apply(w)
         self.router.show_window(key, w)
 
+        if hasattr(ui, 'btnAdminValidasi'):
+            ui.btnAdminValidasi.setText("💳   Validasi Sewa")
+
         nav_targets = [
             ('btnAdminDashboard', 'admin_dashboard'),
             ('btnAdminKamar', 'admin_kamar'),
@@ -66,22 +69,25 @@ class AdminController:
             ('btnAdminNotif', 'admin_notifikasi'),
         ]
         for name, target in nav_targets:
-            getattr(ui, name).clicked.connect(
-                lambda checked=False, t=target: self.router.open_page(t)
-            )
+            if hasattr(ui, name):
+                getattr(ui, name).clicked.connect(
+                    lambda checked=False, t=target: self.router.open_page(t)
+                )
 
-        ui.btnAdminLogout.clicked.connect(
-            lambda checked=False, win=w: (
-                self.router.logout()
-                if confirm(win, 'Apakah Anda yakin ingin logout?')
-                else None
+        if hasattr(ui, 'btnAdminLogout'):
+            ui.btnAdminLogout.clicked.connect(
+                lambda checked=False, win=w: (
+                    self.router.logout()
+                    if confirm(win, 'Apakah Anda yakin ingin logout?')
+                    else None
+                )
             )
-        )
 
         try:
             pending_pay = int(self.model.get_payment_stats()['pending'] or 0)
             pending_cancel = self._pending_cancel_count()
-            set_badge(ui.btnAdminValidasi, pending_pay + pending_cancel)
+            if hasattr(ui, 'btnAdminValidasi'):
+                set_badge(ui.btnAdminValidasi, pending_pay + pending_cancel)
         except Exception:
             pass
 
@@ -477,21 +483,65 @@ class AdminController:
         load()
         return w
 
-    def validasi(self):  # Menampilkan halaman validasi pembayaran admin
+    def validasi(self):  # Menampilkan halaman validasi sewa dan pembatalan admin
         w, u = self.page('admin_validasi', Ui_Win_admin_validasi)
+
+        u.btnAdminValidasi.setText("💳   Validasi Sewa")
+        u.label489.setText("Validasi Sewa & Pembatalan 💳")
+        u.label490.setText(
+            "Periksa pembayaran masuk serta pengajuan pembatalan penyewaan, lalu terima atau tolak."
+        )
+
+        u.contentLayout.setSpacing(10)
+        u.ly24.setSpacing(16)
+
+        lbl_bayar = QLabel("Pembayaran Menunggu Validasi", u.contentMain)
+        lbl_bayar.setProperty("role", "section")
+
+        idx_tbl_bayar = u.contentLayout.indexOf(u.tblValidasi)
+        if idx_tbl_bayar >= 0:
+            u.contentLayout.insertWidget(idx_tbl_bayar, lbl_bayar)
+            u.contentLayout.insertSpacing(idx_tbl_bayar + 1, 8)
+        else:
+            u.contentLayout.addWidget(lbl_bayar)
+            u.contentLayout.addSpacing(8)
+            u.contentLayout.addWidget(u.tblValidasi)
+
+        lbl_bayar.show()
+        u.tblValidasi.show()
+        u.tblValidasi.setFocusPolicy(Qt.NoFocus)
+        u.tblValidasi.setSelectionMode(QTableWidget.SingleSelection)
+        u.tblValidasi.setMinimumHeight(180)
+        u.btnTolakBayar.setMinimumHeight(40)
+        u.btnTerimaBayar.setMinimumHeight(40)
+
+        def update_bold_bayar():  # Menebalkan baris pembayaran yang dipilih
+            selected_row = u.tblValidasi.currentRow()
+            for r in range(u.tblValidasi.rowCount()):
+                is_selected = (r == selected_row)
+                for c in range(u.tblValidasi.columnCount()):
+                    item = u.tblValidasi.item(r, c)
+                    if item is not None:
+                        font = item.font()
+                        font.setBold(is_selected)
+                        item.setFont(font)
+
+        u.tblValidasi.itemSelectionChanged.connect(update_bold_bayar)
 
         lbl_batal = QLabel("Pembatalan Penyewaan Menunggu Validasi", u.contentMain)
         lbl_batal.setProperty("role", "section")
 
         tbl_batal = QTableWidget(u.contentMain)
         tbl_batal.setFocusPolicy(Qt.NoFocus)
-        tbl_batal.setMinimumSize(220, 140)
+        tbl_batal.setMinimumSize(220, 150)
         tbl_batal.setEditTriggers(QTableWidget.NoEditTriggers)
         tbl_batal.setAlternatingRowColors(True)
         tbl_batal.setSelectionBehavior(QTableWidget.SelectRows)
         tbl_batal.setSelectionMode(QTableWidget.SingleSelection)
         tbl_batal.setShowGrid(False)
         tbl_batal.verticalHeader().setVisible(False)
+        tbl_batal.horizontalHeader().setStretchLastSection(True)
+        tbl_batal.verticalHeader().setDefaultSectionSize(46)
         tbl_batal.setColumnCount(6)
         tbl_batal.setHorizontalHeaderLabels([
             'ID Sewa', 'Penyewa', 'Kamar', 'Tgl Mulai', 'Status Sebelumnya', 'Status'
@@ -514,200 +564,270 @@ class AdminController:
         btn_tolak_batal = QPushButton("✖  Tolak Pembatalan", u.contentMain)
         btn_tolak_batal.setProperty("variant", "danger")
         btn_tolak_batal.setCursor(Qt.PointingHandCursor)
+        btn_tolak_batal.setMinimumHeight(40)
 
         btn_terima_batal = QPushButton("✔  Setujui Pembatalan", u.contentMain)
         btn_terima_batal.setProperty("variant", "primary")
         btn_terima_batal.setCursor(Qt.PointingHandCursor)
+        btn_terima_batal.setMinimumHeight(40)
 
         row_batal_btn = QHBoxLayout()
+        row_batal_btn.setContentsMargins(0, 4, 0, 0)
         row_batal_btn.setSpacing(16)
-        row_batal_btn.addWidget(btn_tolak_batal)
-        row_batal_btn.addWidget(btn_terima_batal)
+        row_batal_btn.addWidget(btn_tolak_batal, 0, Qt.AlignVCenter)
+        row_batal_btn.addWidget(btn_terima_batal, 0, Qt.AlignVCenter)
         row_batal_btn.addStretch(1)
 
-        u.contentLayout.addSpacing(28)
+        u.contentLayout.addSpacing(12)
         u.contentLayout.addWidget(lbl_batal)
-        u.contentLayout.addSpacing(10)
+        u.contentLayout.addSpacing(8)
         u.contentLayout.addWidget(tbl_batal)
-        u.contentLayout.addSpacing(14)
         u.contentLayout.addLayout(row_batal_btn)
 
-        def load():  # Memuat data pembayaran dan pembatalan menunggu
-            stats = self.model.get_payment_stats()
-            u.label475.setText(str(stats['pending'] or 0))
-            u.label479.setText(str(stats['diterima'] or 0))
-            u.label483.setText(str(stats['ditolak'] or 0))
+        filter_state = {'status': None}
 
-            rows = self.model.list_pending_payments()
-            u.tblValidasi.setRowCount(0)
+        def _selected_row_id(tbl):  # Mengambil ID pada baris tabel yang sedang dipilih
+            row = tbl.currentRow()
+            if row < 0:
+                return None
+            item = tbl.item(row, 0)
+            if not item:
+                return None
+            raw = item.text().strip().lstrip('#')
+            try:
+                return int(raw)
+            except ValueError:
+                return raw
 
-            for data in rows:
-                r = u.tblValidasi.rowCount()
-                u.tblValidasi.insertRow(r)
-                values = [
-                    data.get('id_pembayaran', ''),
-                    data.get('nama', ''),
-                    data.get('nama_kamar', ''),
-                    data.get('jumlah', ''),
-                    data.get('tanggal_bayar', ''),
-                    data.get('status', ''),
-                ]
-                for col, value in enumerate(values):
-                    u.tblValidasi.setItem(r, col, QTableWidgetItem(str(value or '')))
+        def load(status_filter=None):  # Memuat ulang kartu kuning/hijau/biru dan tabel sesuai kondisi data
+            if status_filter is not None:
+                if filter_state['status'] == status_filter:
+                    filter_state['status'] = None
+                else:
+                    filter_state['status'] = status_filter
+
+            all_pay_rows = self.model.fetch_all("""
+                SELECT p.id_pembayaran, usr.nama, k.nama_kamar,
+                       p.jumlah, p.tanggal_bayar, p.status
+                FROM pembayaran p
+                JOIN penyewaan s ON p.id_penyewaan = s.id_penyewaan
+                JOIN users usr ON s.id_user = usr.id_user
+                JOIN kamar k ON s.id_kamar = k.id_kamar
+                ORDER BY p.id_pembayaran DESC
+            """) or []
+
+            pending_rows = [r for r in all_pay_rows if r.get('status') == 'Menunggu Validasi']
+            diterima_rows = [r for r in all_pay_rows if r.get('status') == 'Lunas']
+            ditolak_rows = [r for r in all_pay_rows if r.get('status') == 'Ditolak']
+
+            if filter_state['status'] == 'pending':
+                displayed_rows = pending_rows
+                lbl_bayar.setText("Pembayaran Menunggu Validasi")
+            elif filter_state['status'] == 'diterima':
+                displayed_rows = diterima_rows
+                lbl_bayar.setText("Pembayaran Diterima (Lunas)")
+            elif filter_state['status'] == 'ditolak':
+                displayed_rows = ditolak_rows
+                lbl_bayar.setText("Pembayaran Ditolak")
+            else:
+                if pending_rows:
+                    displayed_rows = pending_rows
+                    lbl_bayar.setText("Pembayaran Menunggu Validasi")
+                else:
+                    displayed_rows = all_pay_rows
+                    lbl_bayar.setText("Riwayat Pembayaran")
+
+            # Sinkronkan kartu kuning (Pending), hijau (Diterima), dan biru (Ditolak)
+            # dengan kondisi data yang tampil pada tabel di bawahnya
+            if pending_rows:
+                n_pending = len(pending_rows)
+                n_diterima = len(diterima_rows)
+                n_ditolak = len(ditolak_rows)
+            else:
+                n_pending = 0
+                n_diterima = len(diterima_rows)
+                n_ditolak = len(ditolak_rows)
+
+            u.label475.setText(str(n_pending))
+            u.label479.setText(str(n_diterima))
+            u.label483.setText(str(n_ditolak))
+
+            fill_table(
+                u.tblValidasi,
+                displayed_rows,
+                [
+                    ('id_pembayaran', 'ID Bayar'),
+                    ('nama', 'Penyewa'),
+                    ('nama_kamar', 'Kamar'),
+                    ('jumlah', 'Jumlah'),
+                    ('tanggal_bayar', 'Tgl Bayar'),
+                    ('status', 'Status'),
+                ],
+            )
+            u.tblValidasi.show()
+            update_bold_bayar()
 
             cancel_rows = self.model.fetch_all("""
-                SELECT s.id_penyewaan, u.nama, k.nama_kamar, s.tanggal_mulai,
-                       s.status_sebelum_batal, s.status
+                SELECT s.id_penyewaan, u.nama, k.nama_kamar,
+                       s.tanggal_mulai, s.status_sebelum_batal, s.status
                 FROM penyewaan s
                 JOIN users u ON s.id_user = u.id_user
                 JOIN kamar k ON s.id_kamar = k.id_kamar
                 WHERE s.status = 'Menunggu Pembatalan'
                 ORDER BY s.id_penyewaan DESC
             """)
-            tbl_batal.setRowCount(0)
-
-            for data in cancel_rows:
-                r = tbl_batal.rowCount()
-                tbl_batal.insertRow(r)
-                values = [
-                    data.get('id_penyewaan', ''),
-                    data.get('nama', ''),
-                    data.get('nama_kamar', ''),
-                    data.get('tanggal_mulai', ''),
-                    data.get('status_sebelum_batal') or '-',
-                    data.get('status', ''),
-                ]
-                for col, value in enumerate(values):
-                    tbl_batal.setItem(r, col, QTableWidgetItem(str(value or '')))
-
-            update_bold_batal()
-            set_badge(u.btnAdminValidasi, len(rows) + len(cancel_rows))
-
-        def proses_pembatalan(accepted):  # Memproses persetujuan atau penolakan pembatalan
-            rent_id = selected_id(tbl_batal)
-            if not rent_id:
-                info(w, 'Pilih pengajuan pembatalan terlebih dahulu.')
-                return
-
-            pesan_konfirmasi = (
-                'Apakah kamu yakin ingin menyetujui pembatalan penyewaan ini?'
-                if accepted else
-                'Apakah kamu yakin ingin menolak pembatalan penyewaan ini?'
+            fill_table(
+                tbl_batal,
+                cancel_rows,
+                [
+                    ('id_penyewaan', 'ID Sewa'),
+                    ('nama', 'Penyewa'),
+                    ('nama_kamar', 'Kamar'),
+                    ('tanggal_mulai', 'Tgl Mulai'),
+                    ('status_sebelum_batal', 'Status Sebelumnya'),
+                    ('status', 'Status'),
+                ],
             )
-            if confirm(w, pesan_konfirmasi):
-                try:
-                    self.model.validate_cancellation(rent_id, accepted)
-                    info(
-                        w,
-                        'Pembatalan penyewaan berhasil disetujui.'
-                        if accepted else
-                        'Pembatalan penyewaan berhasil ditolak.',
-                    )
-                    load()
-                except Exception as e:
-                    error(w, e)
+            tbl_batal.show()
+            update_bold_batal()
 
-        load()
-
-        u.btnTerimaBayar.clicked.connect(lambda: self.terima_pembayaran(u, load))
-        u.btnTolakBayar.clicked.connect(lambda: self.tolak_pembayaran(u, load))
-        btn_terima_batal.clicked.connect(lambda: proses_pembatalan(True))
-        btn_tolak_batal.clicked.connect(lambda: proses_pembatalan(False))
-
-        return w
-
-    def terima_pembayaran(self, u, load):  # Menerima dan memvalidasi pembayaran terpilih
-        payment_id = selected_id(u.tblValidasi)
-        if not payment_id:
-            info(u.tblValidasi, 'Pilih pembayaran terlebih dahulu.')
-            return
-
-        if confirm(u.tblValidasi, 'Apakah kamu yakin ingin menerima pembayaran ini?'):
             try:
-                self.model.validate_payment(payment_id, True)
-                info(u.tblValidasi, 'Pembayaran berhasil diterima dan divalidasi.')
-                load()
-            except Exception as e:
-                error(u.tblValidasi, e)
+                pending_cancel = self._pending_cancel_count()
+                set_badge(u.btnAdminValidasi, n_pending + pending_cancel)
+            except Exception:
+                pass
 
-    def tolak_pembayaran(self, u, load):  # Menolak pembayaran yang dipilih admin
-        payment_id = selected_id(u.tblValidasi)
-        if not payment_id:
-            info(u.tblValidasi, 'Pilih pembayaran terlebih dahulu.')
-            return
+        # Klik pada label angka/teks kartu kuning, hijau, dan biru untuk memfilter tabel
+        for widget_name, st_key in (
+            ('label475', 'pending'),
+            ('label479', 'diterima'),
+            ('label483', 'ditolak'),
+        ):
+            if hasattr(u, widget_name):
+                lbl_card = getattr(u, widget_name)
+                lbl_card.setCursor(Qt.PointingHandCursor)
+                lbl_card.mousePressEvent = lambda event, k=st_key: load(k)
 
-        if confirm(u.tblValidasi, 'Apakah kamu yakin ingin menolak pembayaran ini?'):
+        def act_bayar(accepted):  # Memproses terima atau tolak pembayaran terpilih
+            pid = _selected_row_id(u.tblValidasi)
+            if pid is None:
+                info(w, 'Pilih data pembayaran terlebih dahulu.')
+                return
+            aksi_label = 'menerima' if accepted else 'menolak'
+            if not confirm(w, f'Yakin ingin {aksi_label} pembayaran #{pid}?'):
+                return
             try:
-                self.model.validate_payment(payment_id, False)
-                info(u.tblValidasi, 'Pembayaran berhasil ditolak.')
-                load()
-            except Exception as e:
-                error(u.tblValidasi, e)
-
-    def laporan(self):  # Menampilkan halaman laporan penyewaan admin
-        w, u = self.page('admin_laporan', Ui_Win_admin_laporan)
-        today = QDate.currentDate()
-        u.dateDari.setDate(QDate(today.year(), today.month(), 1))
-        u.dateSampai.setDate(today)
-
-        u.cmbStatusLaporan.clear()
-        u.cmbStatusLaporan.addItems(['Aktif', 'Selesai'])
-
-        def load():  # Memuat data laporan sesuai filter tanggal
-            try:
-                rows = self.model.report(
-                    u.dateDari.date().toString('yyyy-MM-dd'),
-                    u.dateSampai.date().toString('yyyy-MM-dd'),
-                    u.cmbStatusLaporan.currentText(),
+                self.model.validate_payment(pid, accepted)
+                info(
+                    w,
+                    'Pembayaran berhasil diterima.' if accepted else 'Pembayaran berhasil ditolak.',
                 )
-                fill_table(
-                    u.tblLaporan,
-                    rows,
-                    [
-                        ('id_penyewaan', 'ID'),
-                        ('nama', 'Penyewa'),
-                        ('nama_kamar', 'Kamar'),
-                        ('tanggal_mulai', 'Mulai'),
-                        ('durasi_bulan', 'Durasi'),
-                        ('total_harga', 'Total'),
-                        ('status', 'Status'),
-                        ('pemasukan', 'Pemasukan'),
-                    ],
-                )
-                total = sum(float(x['pemasukan'] or 0) for x in rows)
-                u.lblTotalMasukValue.setText('Rp {:,.0f}'.format(total).replace(',', '.'))
+                filter_state['status'] = None
+                load()
             except Exception as e:
                 error(w, e)
+
+        def act_batal(accepted):  # Memproses setujui atau tolak pembatalan penyewaan terpilih
+            sid = _selected_row_id(tbl_batal)
+            if sid is None:
+                info(w, 'Pilih pengajuan pembatalan penyewaan terlebih dahulu.')
+                return
+            aksi_label = 'menyetujui' if accepted else 'menolak'
+            if not confirm(w, f'Yakin ingin {aksi_label} pembatalan penyewaan #{sid}?'):
+                return
+            try:
+                self.model.validate_cancellation(sid, accepted)
+                info(
+                    w,
+                    'Pembatalan penyewaan disetujui.' if accepted else 'Pembatalan penyewaan ditolak.',
+                )
+                load()
+            except Exception as e:
+                error(w, e)
+
+        u.btnTerimaBayar.clicked.connect(lambda: act_bayar(True))
+        u.btnTolakBayar.clicked.connect(lambda: act_bayar(False))
+        btn_terima_batal.clicked.connect(lambda: act_batal(True))
+        btn_tolak_batal.clicked.connect(lambda: act_batal(False))
+
+        load()
+        return w
+
+    def laporan(self):  # Menampilkan halaman laporan penyewaan dan pemasukan admin
+        w, u = self.page('admin_laporan', Ui_Win_admin_laporan)
+
+        if u.cmbStatusLaporan.count() == 0:
+            u.cmbStatusLaporan.addItems([
+                'Semua', 'Aktif', 'Menunggu Validasi',
+                'Menunggu Pembatalan', 'Dibatalkan', 'Selesai'
+            ])
+        elif 'Semua' not in [u.cmbStatusLaporan.itemText(i) for i in range(u.cmbStatusLaporan.count())]:
+            u.cmbStatusLaporan.insertItem(0, 'Semua')
+            u.cmbStatusLaporan.setCurrentIndex(0)
+
+        def load():  # Memuat data laporan sesuai filter tanggal dan status
+            tgl_dari = u.dateDari.date().toString('yyyy-MM-dd')
+            tgl_sampai = u.dateSampai.date().toString('yyyy-MM-dd')
+            status = u.cmbStatusLaporan.currentText().strip() or 'Semua'
+
+            rows = self.model.report(tgl_dari, tgl_sampai, status)
+            u.tblLaporan.clearContents()
+            u.tblLaporan.setRowCount(0)
+            u.tblLaporan.setColumnCount(7)
+            u.tblLaporan.setHorizontalHeaderLabels([
+                'ID Sewa', 'Penyewa', 'Kamar', 'Tgl Mulai', 'Durasi', 'Status', 'Pemasukan'
+            ])
+
+            for r in rows or []:
+                idx = u.tblLaporan.rowCount()
+                u.tblLaporan.insertRow(idx)
+                pemasukan_fmt = 'Rp {:,.0f}'.format(r.get('pemasukan') or 0).replace(',', '.')
+                vals = [
+                    r.get('id_penyewaan'),
+                    r.get('nama'),
+                    r.get('nama_kamar'),
+                    r.get('tanggal_mulai'),
+                    f"{r.get('durasi_bulan')} bln",
+                    r.get('status'),
+                    pemasukan_fmt,
+                ]
+                for col, val in enumerate(vals):
+                    u.tblLaporan.setItem(idx, col, QTableWidgetItem(str(val)))
 
         u.btnCariLaporan.clicked.connect(load)
         load()
         return w
 
-    def notifikasi(self):  # Menampilkan halaman kirim notifikasi admin
+    def notifikasi(self):  # Menampilkan halaman kirim notifikasi admin ke user
         w, u = self.page('admin_notifikasi', Ui_Win_admin_notifikasi)
+
+        users = self.model.list_users('') or []
         u.cmbTujuan.clear()
         u.cmbTujuan.addItem('Semua User', 'Semua User')
+        for usr in users:
+            label = f"{usr.get('nama')} ({usr.get('username')})"
+            u.cmbTujuan.addItem(label, str(usr.get('id_user')))
 
-        try:
-            for r in self.model.list_users():
-                u.cmbTujuan.addItem(r['nama'], str(r['id_user']))
-        except Exception as e:
-            error(w, e)
+        def kirim():  # Memvalidasi dan mengirim notifikasi ke target user terpilih
+            title = u.txtJudulNotif.text().strip()
+            message = u.txtPesanNotif.toPlainText().strip()
+            if not title:
+                info(w, 'Judul notifikasi wajib diisi.')
+                return
+            if not message:
+                info(w, 'Isi pesan notifikasi wajib diisi.')
+                return
 
-        def send():  # Mengirim notifikasi ke user yang dipilih
+            target_data = u.cmbTujuan.currentData()
+            target = str(target_data) if target_data is not None else 'Semua User'
+
             try:
-                title = u.txtJudulNotif.text().strip()
-                msg = u.txtPesanNotif.toPlainText().strip()
-                if not title or not msg:
-                    raise ValueError('Judul dan pesan wajib diisi.')
-                self.model.send_notification(
-                    title, msg, u.cmbTujuan.currentData() or 'Semua User'
-                )
+                self.model.send_notification(title, message, target=target)
                 info(w, 'Notifikasi berhasil dikirim.')
                 u.txtJudulNotif.clear()
                 u.txtPesanNotif.clear()
             except Exception as e:
                 error(w, e)
 
-        u.btnKirimNotif.clicked.connect(send)
+        u.btnKirimNotif.clicked.connect(kirim)
         return w
