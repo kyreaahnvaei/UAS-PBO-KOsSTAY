@@ -348,24 +348,25 @@ class AdminModel(BaseModel):
             conn.close()
 
     def report(self, start_date, end_date, status='Semua'):
-        sql = (
-            "SELECT s.id_penyewaan,u.nama,k.nama_kamar,s.tanggal_mulai,s.durasi_bulan,s.total_harga,s.status,"
-            "COALESCE(SUM(CASE WHEN p.status='Lunas' AND DATE(p.tanggal_bayar) BETWEEN %s AND %s THEN p.jumlah ELSE 0 END),0) AS pemasukan "
-            "FROM penyewaan s JOIN users u ON s.id_user=u.id_user JOIN kamar k ON s.id_kamar=k.id_kamar "
-            "LEFT JOIN pembayaran p ON p.id_penyewaan=s.id_penyewaan "
-            "WHERE (DATE(s.created_at) BETWEEN %s AND %s OR EXISTS ("
-            "SELECT 1 FROM pembayaran px WHERE px.id_penyewaan=s.id_penyewaan AND px.status='Lunas' "
-            "AND DATE(px.tanggal_bayar) BETWEEN %s AND %s))"
-        )
-        params = [start_date, end_date, start_date, end_date, start_date, end_date]
-        if status != 'Semua':
-            sql += " AND s.status=%s"
-            params.append(status)
-        sql += (
-            " GROUP BY s.id_penyewaan,u.nama,k.nama_kamar,s.tanggal_mulai,s.durasi_bulan,s.total_harga,s.status,s.created_at "
-            "ORDER BY s.created_at DESC"
-        )
-        return self.fetch_all(sql, tuple(params))
+            sql = (
+                "SELECT s.id_penyewaan,u.nama,k.nama_kamar,s.tanggal_mulai,s.durasi_bulan,s.total_harga,s.status,"
+                "(SELECT COUNT(*) FROM pembayaran pl WHERE pl.id_penyewaan=s.id_penyewaan AND pl.status='Lunas') AS bulan_lunas,"
+                "COALESCE(SUM(CASE WHEN p.status='Lunas' AND DATE(p.tanggal_bayar) BETWEEN %s AND %s THEN p.jumlah ELSE 0 END),0) AS pemasukan "
+                "FROM penyewaan s JOIN users u ON s.id_user=u.id_user JOIN kamar k ON s.id_kamar=k.id_kamar "
+                "LEFT JOIN pembayaran p ON p.id_penyewaan=s.id_penyewaan "
+                "WHERE (DATE(s.created_at) BETWEEN %s AND %s OR EXISTS ("
+                "SELECT 1 FROM pembayaran px WHERE px.id_penyewaan=s.id_penyewaan AND px.status='Lunas' "
+                "AND DATE(px.tanggal_bayar) BETWEEN %s AND %s))"
+            )
+            params = [start_date, end_date, start_date, end_date, start_date, end_date]
+            if status != 'Semua':
+                sql += " AND s.status=%s"
+                params.append(status)
+            sql += (
+                " GROUP BY s.id_penyewaan,u.nama,k.nama_kamar,s.tanggal_mulai,s.durasi_bulan,s.total_harga,s.status,s.created_at "
+                "ORDER BY s.created_at DESC"
+            )
+            return self.fetch_all(sql, tuple(params))
 
     def send_notification(self, title, message, target='Semua User'):
         users = self.fetch_all("SELECT id_user FROM users WHERE role='user' AND aktif=1")

@@ -264,7 +264,6 @@ class Ui_Win_login(object):
         self.label23.setText(_translate("Win_login", "Password"))
         self.label23.setProperty("role", _translate("Win_login", "fieldlabel"))
         self.txtPassword.setPlaceholderText(_translate("Win_login", "🔒  Masukkan password"))
-        self.chkRemember.setText(_translate("Win_login", "Ingat saya"))
         self.btnLogin.setText(_translate("Win_login", "Login"))
         self.btnLogin.setProperty("variant", _translate("Win_login", "primary"))
         self.lblNoAccount.setText(_translate("Win_login", "Belum punya akun?"))

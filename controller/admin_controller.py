@@ -738,61 +738,83 @@ class AdminController:
         return w
 
     def laporan(self):  # Menampilkan halaman laporan penyewaan dan pemasukan admin
-        w, u = self.page('admin_laporan', Ui_Win_admin_laporan)
+            w, u = self.page('admin_laporan', Ui_Win_admin_laporan)
 
-        if u.cmbStatusLaporan.count() == 0:
-            u.cmbStatusLaporan.addItems([
-                'Semua', 'Aktif', 'Menunggu Validasi',
-                'Menunggu Pembatalan', 'Dibatalkan', 'Selesai'
-            ])
-        elif 'Semua' not in [u.cmbStatusLaporan.itemText(i) for i in range(u.cmbStatusLaporan.count())]:
-            u.cmbStatusLaporan.insertItem(0, 'Semua')
-            u.cmbStatusLaporan.setCurrentIndex(0)
+            if u.cmbStatusLaporan.count() == 0:
+                u.cmbStatusLaporan.addItems([
+                    'Semua', 'Aktif', 'Menunggu Validasi',
+                    'Menunggu Pembatalan', 'Dibatalkan', 'Selesai',
+                ])
+            elif 'Semua' not in [
+                u.cmbStatusLaporan.itemText(i) for i in range(u.cmbStatusLaporan.count())
+            ]:
+                u.cmbStatusLaporan.insertItem(0, 'Semua')
+                u.cmbStatusLaporan.setCurrentIndex(0)
 
-        def load():  # Memuat data laporan sesuai filter tanggal dan status
-            tgl_dari = u.dateDari.date().toString('yyyy-MM-dd')
-            tgl_sampai = u.dateSampai.date().toString('yyyy-MM-dd')
-            status = u.cmbStatusLaporan.currentText().strip() or 'Semua'
+            # Set rentang tanggal default ke awal bulan berjalan s/d hari ini (sekali saja saat init)
+            if not getattr(w, '_tanggal_diinisialisasi', False):
+                today = QDate.currentDate()
+                first_of_month = QDate(today.year(), today.month(), 1)
+                u.dateDari.setDate(first_of_month)
+                u.dateSampai.setDate(today)
+                w._tanggal_diinisialisasi = True
 
-            rows = self.model.report(tgl_dari, tgl_sampai, status) or []
-            u.tblLaporan.clearContents()
-            u.tblLaporan.setRowCount(0)
-            u.tblLaporan.setColumnCount(7)
-            u.tblLaporan.setHorizontalHeaderLabels([
-                'ID Sewa', 'Penyewa', 'Kamar', 'Tgl Mulai', 'Durasi', 'Status', 'Pemasukan'
-            ])
+            def format_durasi(row):
+                durasi = int(row.get('durasi_bulan') or 0)
+                lunas = int(row.get('bulan_lunas') or 0)
+                lunas_tampil = min(lunas, durasi) if durasi > 0 else lunas
+                return f"{lunas_tampil}/{durasi}"
 
-            total_pemasukan = 0
-            for r in rows:
-                idx = u.tblLaporan.rowCount()
-                u.tblLaporan.insertRow(idx)
-                nominal = r.get('pemasukan') or 0
-                total_pemasukan += float(nominal)
-                pemasukan_fmt = 'Rp {:,.0f}'.format(nominal).replace(',', '.')
-                vals = [
-                    r.get('id_penyewaan'),
-                    r.get('nama'),
-                    r.get('nama_kamar'),
-                    r.get('tanggal_mulai'),
-                    f"{r.get('durasi_bulan')} bln",
-                    r.get('status'),
-                    pemasukan_fmt,
-                ]
-                for col, val in enumerate(vals):
-                    u.tblLaporan.setItem(idx, col, QTableWidgetItem(str(val)))
+            def format_rupiah(nominal):
+                return 'Rp {:,.0f}'.format(float(nominal or 0)).replace(',', '.')
 
-            total_fmt = 'Rp {:,.0f}'.format(total_pemasukan).replace(',', '.')
-            for attr_name in dir(u):
-                widget = getattr(u, attr_name, None)
-                if isinstance(widget, QLabel) and (
-                    '24.000.000' in widget.text()
-                    or widget.text().strip().startswith('Rp ')
-                ):
-                    widget.setText(total_fmt)
+            def load():  # Memuat data laporan sesuai filter tanggal dan status
+                tgl_dari = u.dateDari.date().toString('yyyy-MM-dd')
+                tgl_sampai = u.dateSampai.date().toString('yyyy-MM-dd')
+                status = u.cmbStatusLaporan.currentText().strip() or 'Semua'
 
-        u.btnCariLaporan.clicked.connect(load)
-        load()
-        return w
+                rows = self.model.report(tgl_dari, tgl_sampai, status) or []
+                u.tblLaporan.clearContents()
+                u.tblLaporan.setRowCount(0)
+                u.tblLaporan.setColumnCount(7)
+                u.tblLaporan.setHorizontalHeaderLabels([
+                    'ID Sewa', 'Penyewa', 'Kamar', 'Tgl Mulai', 'Durasi', 'Status', 'Pemasukan',
+                ])
+
+                total_pemasukan = 0.0
+                for r in rows:
+                    idx = u.tblLaporan.rowCount()
+                    u.tblLaporan.insertRow(idx)
+
+                    nominal = float(r.get('pemasukan') or 0)
+                    total_pemasukan += nominal
+
+                    vals = [
+                        r.get('id_penyewaan'),
+                        r.get('nama'),
+                        r.get('nama_kamar'),
+                        r.get('tanggal_mulai'),
+                        format_durasi(r),
+                        r.get('status'),
+                        format_rupiah(nominal),
+                    ]
+                    for col, val in enumerate(vals):
+                        u.tblLaporan.setItem(idx, col, QTableWidgetItem(str(val)))
+
+                total_fmt = format_rupiah(total_pemasukan)
+                for attr_name in dir(u):
+                    widget = getattr(u, attr_name, None)
+                    if isinstance(widget, QLabel):
+                        txt = widget.text().strip()
+                        if '24.000.000' in txt or txt.startswith('Rp ') or txt == 'Rp 0':
+                            widget.setText(total_fmt)
+
+            if not getattr(w, '_cari_terhubung', False):
+                u.btnCariLaporan.clicked.connect(load)
+                w._cari_terhubung = True
+
+            load()
+            return w
 
     def notifikasi(self):  # Menampilkan halaman kirim notifikasi admin ke user
         w, u = self.page('admin_notifikasi', Ui_Win_admin_notifikasi)

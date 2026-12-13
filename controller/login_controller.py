@@ -1,9 +1,16 @@
 from PyQt5.QtCore import Qt, QEvent
-from PyQt5.QtWidgets import QMainWindow, QMessageBox, QLabel, QAbstractButton
+from PyQt5.QtWidgets import (
+    QMainWindow,
+    QMessageBox,
+    QLabel,
+    QAbstractButton,
+    QCheckBox,
+)
 from ui.login_baru import Ui_Win_login
 from model.admin_model import AdminModel
 from model.user_model import UserModel
 from controller.helpers import error
+
 
 class LoginWindow(QMainWindow):
     def __init__(self, router):  # Menginisialisasi jendela login dengan router
@@ -12,12 +19,17 @@ class LoginWindow(QMainWindow):
         self.ui = Ui_Win_login()
         self.ui.setupUi(self)
 
+        # Menyembunyikan checkbox "Ingat saya" jika ada di UI
+        for chk in self.findChildren(QCheckBox):
+            chk.hide()
+            chk.setVisible(False)
+
         # Mengosongkan label error saat pertama kali dibuka
         self.ui.lblError.setText("")
 
         self.ui.btnLogin.clicked.connect(self.login)
         self.ui.txtPassword.returnPressed.connect(self.login)
-        
+
         # Panggil method baru dengan eventFilter
         self._hubungkan_tombol_daftar()
 
@@ -25,8 +37,14 @@ class LoginWindow(QMainWindow):
         self._daftar_widgets = []
         for w in self.findChildren(QLabel) + self.findChildren(QAbstractButton):
             if 'daftar' in w.text().lower():
-                print('Widget daftar:', type(w).__name__, w.objectName(),
-                      'enabled =', w.isEnabled(), repr(w.text()))
+                print(
+                    'Widget daftar:',
+                    type(w).__name__,
+                    w.objectName(),
+                    'enabled =',
+                    w.isEnabled(),
+                    repr(w.text()),
+                )
                 w.setAttribute(Qt.WA_TransparentForMouseEvents, False)
                 w.setCursor(Qt.PointingHandCursor)
                 w.installEventFilter(self)
@@ -35,9 +53,11 @@ class LoginWindow(QMainWindow):
             print('Widget "Daftar di sini" TIDAK ditemukan')
 
     def eventFilter(self, obj, event):  # Menangani klik pada widget daftar
-        if (obj in getattr(self, '_daftar_widgets', [])
-                and event.type() == QEvent.MouseButtonRelease
-                and event.button() == Qt.LeftButton):
+        if (
+            obj in getattr(self, '_daftar_widgets', [])
+            and event.type() == QEvent.MouseButtonRelease
+            and event.button() == Qt.LeftButton
+        ):
             self.buka_registrasi()
             return True
         return super().eventFilter(obj, event)
