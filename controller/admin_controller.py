@@ -397,7 +397,7 @@ class AdminController:
     def users(self):  # Mengelola halaman daftar user admin
         w, u = self.page('admin_user', Ui_Win_admin_user)
 
-        def load():  # Memuat ulang data user ke tabel
+        def load():  # Memuat ulang data user ke tabel tanpa kolom role
             fill_table(
                 u.tblUser,
                 self.model.list_users(u.txtCariUser.text()),
@@ -406,7 +406,6 @@ class AdminController:
                     ('nama', 'Nama'),
                     ('username', 'Username'),
                     ('no_telepon', 'Telepon'),
-                    ('role', 'Role'),
                     ('aktif', 'Aktif'),
                 ],
             )
@@ -599,7 +598,7 @@ class AdminController:
             except ValueError:
                 return raw
 
-        def load(status_filter=None):  # Memuat ulang kartu kuning/hijau/biru dan tabel sesuai kondisi data
+        def load(status_filter=None):  # Memuat ulang kartu statistik dan antrean pembayaran
             if status_filter is not None:
                 if filter_state['status'] == status_filter:
                     filter_state['status'] = None
@@ -620,33 +619,19 @@ class AdminController:
             diterima_rows = [r for r in all_pay_rows if r.get('status') == 'Lunas']
             ditolak_rows = [r for r in all_pay_rows if r.get('status') == 'Ditolak']
 
-            if filter_state['status'] == 'pending':
-                displayed_rows = pending_rows
-                lbl_bayar.setText("Pembayaran Menunggu Validasi")
-            elif filter_state['status'] == 'diterima':
+            n_pending = len(pending_rows)
+            n_diterima = len(diterima_rows)
+            n_ditolak = len(ditolak_rows)
+
+            if filter_state['status'] == 'diterima':
                 displayed_rows = diterima_rows
                 lbl_bayar.setText("Pembayaran Diterima (Lunas)")
             elif filter_state['status'] == 'ditolak':
                 displayed_rows = ditolak_rows
                 lbl_bayar.setText("Pembayaran Ditolak")
             else:
-                if pending_rows:
-                    displayed_rows = pending_rows
-                    lbl_bayar.setText("Pembayaran Menunggu Validasi")
-                else:
-                    displayed_rows = all_pay_rows
-                    lbl_bayar.setText("Riwayat Pembayaran")
-
-            # Sinkronkan kartu kuning (Pending), hijau (Diterima), dan biru (Ditolak)
-            # dengan kondisi data yang tampil pada tabel di bawahnya
-            if pending_rows:
-                n_pending = len(pending_rows)
-                n_diterima = len(diterima_rows)
-                n_ditolak = len(ditolak_rows)
-            else:
-                n_pending = 0
-                n_diterima = len(diterima_rows)
-                n_ditolak = len(ditolak_rows)
+                displayed_rows = pending_rows
+                lbl_bayar.setText("Pembayaran Menunggu Validasi")
 
             u.label475.setText(str(n_pending))
             u.label479.setText(str(n_diterima))
@@ -697,7 +682,6 @@ class AdminController:
             except Exception:
                 pass
 
-        # Klik pada label angka/teks kartu kuning, hijau, dan biru untuk memfilter tabel
         for widget_name, st_key in (
             ('label475', 'pending'),
             ('label479', 'diterima'),
@@ -770,7 +754,7 @@ class AdminController:
             tgl_sampai = u.dateSampai.date().toString('yyyy-MM-dd')
             status = u.cmbStatusLaporan.currentText().strip() or 'Semua'
 
-            rows = self.model.report(tgl_dari, tgl_sampai, status)
+            rows = self.model.report(tgl_dari, tgl_sampai, status) or []
             u.tblLaporan.clearContents()
             u.tblLaporan.setRowCount(0)
             u.tblLaporan.setColumnCount(7)
@@ -778,10 +762,13 @@ class AdminController:
                 'ID Sewa', 'Penyewa', 'Kamar', 'Tgl Mulai', 'Durasi', 'Status', 'Pemasukan'
             ])
 
-            for r in rows or []:
+            total_pemasukan = 0
+            for r in rows:
                 idx = u.tblLaporan.rowCount()
                 u.tblLaporan.insertRow(idx)
-                pemasukan_fmt = 'Rp {:,.0f}'.format(r.get('pemasukan') or 0).replace(',', '.')
+                nominal = r.get('pemasukan') or 0
+                total_pemasukan += float(nominal)
+                pemasukan_fmt = 'Rp {:,.0f}'.format(nominal).replace(',', '.')
                 vals = [
                     r.get('id_penyewaan'),
                     r.get('nama'),
@@ -793,6 +780,15 @@ class AdminController:
                 ]
                 for col, val in enumerate(vals):
                     u.tblLaporan.setItem(idx, col, QTableWidgetItem(str(val)))
+
+            total_fmt = 'Rp {:,.0f}'.format(total_pemasukan).replace(',', '.')
+            for attr_name in dir(u):
+                widget = getattr(u, attr_name, None)
+                if isinstance(widget, QLabel) and (
+                    '24.000.000' in widget.text()
+                    or widget.text().strip().startswith('Rp ')
+                ):
+                    widget.setText(total_fmt)
 
         u.btnCariLaporan.clicked.connect(load)
         load()

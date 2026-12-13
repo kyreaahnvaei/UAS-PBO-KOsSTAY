@@ -622,7 +622,7 @@ class Ui_Win_admin_laporan(object):
         self.cardTotalMasuk.setProperty("card", _translate("Win_admin_laporan", "green"))
         self.label508.setText(_translate("Win_admin_laporan", "💰  Total Pemasukan"))
         self.label508.setProperty("role", _translate("Win_admin_laporan", "statlabel"))
-        self.lblTotalMasukValue.setText(_translate("Win_admin_laporan", "Rp 24.000.000"))
+        self.lblTotalMasukValue.setText(_translate("Win_admin_laporan", "Rp 0"))
         self.lblTotalMasukValue.setProperty("role", _translate("Win_admin_laporan", "statvalue"))
 from ui.aspect_label import StyledContent
 

@@ -541,89 +541,98 @@ class UserController:
         return w
 
     def penyewaan(self):  # Menampilkan halaman riwayat penyewaan user
-        w, u = self.page('user_penyewaan', Ui_Win_user_penyewaan)
-        try:
-            action_row = QHBoxLayout()
-            lbl_hint = QLabel(
-                "Pilih penyewaan berstatus 'Menunggu Validasi' atau 'Aktif' untuk mengajukan pembatalan.",
-                u.contentMain,
-            )
-            lbl_hint.setProperty("role", "muted")
-
-            btn_batal = QPushButton("✖  Batalkan Penyewaan", u.contentMain)
-            btn_batal.setProperty("variant", "danger")
-            btn_batal.setCursor(Qt.PointingHandCursor)
-            btn_batal.setEnabled(False)
-
-            action_row.addWidget(lbl_hint, 1)
-            action_row.addWidget(btn_batal, 0)
-            u.contentLayout.addSpacing(14)
-            u.contentLayout.addLayout(action_row)
-
-            rows = []
-
-            def load():  # Memuat ulang data penyewaan ke tabel
-                nonlocal rows
-                rows = self.sewa.list_user(self.uid)
-                fill_table(
-                    u.tblPenyewaan,
-                    rows,
-                    [
-                        ('id_penyewaan', 'ID'),
-                        ('nama_kamar', 'Kamar'),
-                        ('tipe', 'Tipe'),
-                        ('tanggal_mulai', 'Mulai'),
-                        ('durasi_bulan', 'Durasi (bulan)'),
-                        ('total_harga', 'Total'),
-                        ('status', 'Status'),
-                    ],
+            w, u = self.page('user_penyewaan', Ui_Win_user_penyewaan)
+            try:
+                action_row = QHBoxLayout()
+                lbl_hint = QLabel(
+                    "Pilih penyewaan berstatus 'Menunggu Validasi' atau 'Aktif' untuk mengajukan pembatalan.",
+                    u.contentMain,
                 )
-                u.label214.setText(str(len([r for r in rows if r['status'] == 'Selesai'])))
-                u.label206.setText(str(len(rows)))
-                u.label210.setText(str(len([r for r in rows if r['status'] == 'Aktif'])))
-                update_cancel_button()
+                lbl_hint.setProperty("role", "muted")
 
-            def update_cancel_button():  # Memperbarui status aktif tombol pembatalan
-                r_idx = u.tblPenyewaan.currentRow()
-                if 0 <= r_idx < len(rows):
-                    st = rows[r_idx]['status']
-                    btn_batal.setEnabled(st in ('Menunggu Validasi', 'Aktif'))
-                else:
-                    btn_batal.setEnabled(False)
+                btn_batal = QPushButton("✖  Batalkan Penyewaan", u.contentMain)
+                btn_batal.setProperty("variant", "danger")
+                btn_batal.setCursor(Qt.PointingHandCursor)
+                btn_batal.setEnabled(False)
 
-            def batalkan():  # Mengajukan pembatalan penyewaan terpilih
-                r_idx = u.tblPenyewaan.currentRow()
-                if r_idx < 0 or r_idx >= len(rows):
-                    info(w, 'Pilih penyewaan terlebih dahulu.')
-                    return
-                selected = rows[r_idx]
-                if selected['status'] not in ('Menunggu Validasi', 'Aktif'):
-                    info(
-                        w,
-                        'Hanya penyewaan berstatus Menunggu Validasi atau Aktif yang bisa dibatalkan.',
+                action_row.addWidget(lbl_hint, 1)
+                action_row.addWidget(btn_batal, 0)
+                u.contentLayout.addSpacing(14)
+                u.contentLayout.addLayout(action_row)
+
+                rows = []
+
+                def load():  # Memuat ulang data penyewaan ke tabel
+                    nonlocal rows
+                    rows = self.sewa.list_user(self.uid) or []
+                    display_rows = []
+                    for r in rows:
+                        item = dict(r)
+                        durasi = int(item.get('durasi_bulan') or 0)
+                        lunas = int(item.get('bulan_lunas') or 0)
+                        lunas_tampil = min(lunas, durasi) if durasi > 0 else lunas
+                        item['durasi_progres'] = f"{lunas_tampil}/{durasi}"
+                        display_rows.append(item)
+
+                    fill_table(
+                        u.tblPenyewaan,
+                        display_rows,
+                        [
+                            ('id_penyewaan', 'ID'),
+                            ('nama_kamar', 'Kamar'),
+                            ('tipe', 'Tipe'),
+                            ('tanggal_mulai', 'Mulai'),
+                            ('durasi_progres', 'Durasi (bulan)'),
+                            ('total_harga', 'Total'),
+                            ('status', 'Status'),
+                        ],
                     )
-                    return
-                if confirm(
-                    w,
-                    f"Ajukan pembatalan penyewaan untuk {selected['nama_kamar']}?\n"
-                    "Pembatalan akan menunggu validasi dari admin.",
-                ):
-                    try:
-                        self.sewa.request_cancel(self.uid, selected['id_penyewaan'])
+                    u.label214.setText(str(len([r for r in rows if r['status'] == 'Selesai'])))
+                    u.label206.setText(str(len(rows)))
+                    u.label210.setText(str(len([r for r in rows if r['status'] == 'Aktif'])))
+                    update_cancel_button()
+
+                def update_cancel_button():  # Memperbarui status aktif tombol pembatalan
+                    r_idx = u.tblPenyewaan.currentRow()
+                    if 0 <= r_idx < len(rows):
+                        st = rows[r_idx]['status']
+                        btn_batal.setEnabled(st in ('Menunggu Validasi', 'Aktif'))
+                    else:
+                        btn_batal.setEnabled(False)
+
+                def batalkan():  # Mengajukan pembatalan penyewaan terpilih
+                    r_idx = u.tblPenyewaan.currentRow()
+                    if r_idx < 0 or r_idx >= len(rows):
+                        info(w, 'Pilih penyewaan terlebih dahulu.')
+                        return
+                    selected = rows[r_idx]
+                    if selected['status'] not in ('Menunggu Validasi', 'Aktif'):
                         info(
                             w,
-                            'Pengajuan pembatalan berhasil dikirim dan sedang menunggu validasi admin.',
+                            'Hanya penyewaan berstatus Menunggu Validasi atau Aktif yang bisa dibatalkan.',
                         )
-                        load()
-                    except Exception as e:
-                        error(w, e)
+                        return
+                    if confirm(
+                        w,
+                        f"Ajukan pembatalan penyewaan untuk {selected['nama_kamar']}?\n"
+                        "Pembatalan akan menunggu validasi dari admin.",
+                    ):
+                        try:
+                            self.sewa.request_cancel(self.uid, selected['id_penyewaan'])
+                            info(
+                                w,
+                                'Pengajuan pembatalan berhasil dikirim dan sedang menunggu validasi admin.',
+                            )
+                            load()
+                        except Exception as e:
+                            error(w, e)
 
-            u.tblPenyewaan.itemSelectionChanged.connect(update_cancel_button)
-            btn_batal.clicked.connect(batalkan)
-            load()
-        except Exception as e:
-            error(w, e)
-        return w
+                u.tblPenyewaan.itemSelectionChanged.connect(update_cancel_button)
+                btn_batal.clicked.connect(batalkan)
+                load()
+            except Exception as e:
+                error(w, e)
+            return w
 
     def pembayaran(self):  # Menampilkan halaman pembayaran tagihan user
         w, u = self.page('user_pembayaran', Ui_Win_user_pembayaran)

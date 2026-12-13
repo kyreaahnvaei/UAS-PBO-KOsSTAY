@@ -12,15 +12,17 @@ class PenyewaanModel(BaseModel):
     }
 
     def list_user(self, user_id):
-        return self.fetch_all(
-            "SELECT s.*, k.nama_kamar, k.tipe "
-            "FROM penyewaan s "
-            "JOIN kamar k ON s.id_kamar = k.id_kamar "
-            "WHERE s.id_user = %s "
-            "ORDER BY s.created_at DESC",
-            (user_id,),
-        )
-
+            return self.fetch_all(
+                "SELECT s.*, k.nama_kamar, k.tipe, "
+                "(SELECT COUNT(*) FROM pembayaran p "
+                " WHERE p.id_penyewaan = s.id_penyewaan AND p.status = 'Lunas') AS bulan_lunas "
+                "FROM penyewaan s "
+                "JOIN kamar k ON s.id_kamar = k.id_kamar "
+                "WHERE s.id_user = %s "
+                "ORDER BY s.created_at DESC",
+                (user_id,),
+            )
+        
     def create(self, user_id, room_id, start_date, duration):
         try:
             duration = int(duration)

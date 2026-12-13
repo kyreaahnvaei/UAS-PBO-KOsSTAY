@@ -1,9 +1,11 @@
+import hashlib
+from PyQt5.QtCore import QRegExp
+from PyQt5.QtGui import QPixmap, QRegExpValidator
 from PyQt5.QtWidgets import QWidget, QMessageBox
 from ui.register_ui import Ui_RegisterWindow
-import hashlib
 from model.connectiondb import ConnectionDB
-from PyQt5.QtGui import QPixmap
 from ui.assets import icon_path
+
 
 class RegisterWindow(QWidget):
     def __init__(self, router):  # Menginisialisasi jendela registrasi dengan router
@@ -11,11 +13,14 @@ class RegisterWindow(QWidget):
         self.router = router
         self.ui = Ui_RegisterWindow()
         self.ui.setupUi(self)
-        self.ui.lblMascot.setPixmap(QPixmap(icon_path('mascot_6.png')))   # path lama 'mascot.png' tidak ketemu
+        self.ui.lblMascot.setPixmap(QPixmap(icon_path('mascot_6.png')))  # path lama 'mascot.png' tidak ketemu
+
+        # Batasi input No. HP hanya angka (0-9)
+        self.ui.inputHp.setValidator(QRegExpValidator(QRegExp(r'[0-9]*'), self.ui.inputHp))
 
         # Hubungkan tombol daftar
         self.ui.btnDaftar.clicked.connect(self.daftar)
-        
+
         # Hubungkan tombol/link "Sudah punya akun? Login"
         # Menggunakan try-except jaga-jaga jika nama widget di UI berbeda
         try:
@@ -47,15 +52,19 @@ class RegisterWindow(QWidget):
         if not all([nama, username, email, hp, pw, pw2]):
             QMessageBox.warning(self, 'Peringatan', 'Semua field wajib diisi.')
             return
-        
+
+        if not hp.isdigit():
+            QMessageBox.warning(self, 'Peringatan', 'No. HP hanya boleh berisi angka.')
+            return
+
         if len(pw) < 8:
             QMessageBox.warning(self, 'Peringatan', 'Password minimal 8 karakter.')
             return
-            
+
         if pw != pw2:
             QMessageBox.warning(self, 'Peringatan', 'Konfirmasi password tidak cocok.')
             return
-            
+
         if not self.ui.chkSetuju.isChecked():
             QMessageBox.warning(self, 'Peringatan', 'Setujui Syarat & Ketentuan dulu.')
             return
@@ -65,7 +74,7 @@ class RegisterWindow(QWidget):
         try:
             conn = ConnectionDB.connect()
             cur = conn.cursor()
-            
+
             # Cek apakah username atau email sudah terdaftar
             cur.execute("SELECT id_user FROM users WHERE username=%s OR email=%s", (username, email))
             if cur.fetchone():
@@ -84,7 +93,7 @@ class RegisterWindow(QWidget):
             conn.commit()
 
             QMessageBox.information(self, 'Registrasi Berhasil', 'Akun berhasil dibuat. Silakan login.')
-            
+
             # Kosongkan form
             self.ui.inputNama.clear()
             self.ui.inputUsername.clear()
@@ -93,7 +102,7 @@ class RegisterWindow(QWidget):
             self.ui.inputPassword.clear()
             self.ui.inputPassword2.clear()
             self.ui.chkSetuju.setChecked(False)
-            
+
             # Kembali ke halaman login
             self.buka_login()
 

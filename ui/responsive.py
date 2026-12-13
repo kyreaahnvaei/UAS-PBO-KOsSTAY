@@ -200,7 +200,12 @@ def make_elided(label):
 def _relax_sizes(root):
     for w in root.findChildren(QWidget):
         name = w.objectName() or ""
-        if isinstance(w, (QLineEdit, QComboBox, QSpinBox, QDateEdit)):
+        if isinstance(w, QComboBox):
+            w.setMinimumWidth(max(145, min(w.minimumWidth(), 180)))
+            w.setSizeAdjustPolicy(QComboBox.AdjustToContents)
+            if w.view() is not None:
+                w.view().setMinimumWidth(max(145, w.minimumWidth()))
+        elif isinstance(w, (QLineEdit, QSpinBox, QDateEdit)):
             if w.minimumWidth() > 110:
                 w.setMinimumWidth(110)
             if isinstance(w, QSpinBox) and w.maximum() >= 100000:
