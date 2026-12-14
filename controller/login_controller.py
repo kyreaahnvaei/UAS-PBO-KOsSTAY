@@ -19,7 +19,6 @@ class LoginWindow(QMainWindow):
         self.ui = Ui_Win_login()
         self.ui.setupUi(self)
 
-        # Menyembunyikan checkbox "Ingat saya" jika ada di UI
         for chk in self.findChildren(QCheckBox):
             chk.hide()
             chk.setVisible(False)
